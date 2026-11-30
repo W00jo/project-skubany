@@ -113,3 +113,8 @@ piraci.slnx
 .idea/.idea.piraci/.idea/inspectionProfiles/Project_Default.xml
 .idea/.idea.piraci/.idea/workspace.xml
 .idea/.idea.piraci/.idea/workspace.xml
+
+# dawid macos
+.DS_Store
+.AppleDouble
+.LSOverride
