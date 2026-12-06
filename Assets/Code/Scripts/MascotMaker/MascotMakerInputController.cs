@@ -1,0 +1,28 @@
+using System;
+using UnityEngine;
+using UnityEngine.Events;
+
+public class MascotMakerInputController : AInputController
+{
+    [SerializeField] private string rotateTrigger;
+    [SerializeField] private string rotateDelta;
+
+    private bool _rotating;
+
+    public UnityEvent<Vector2> OnRotate;
+    
+    protected override void EnableInputActions()
+    {
+        RegisterInputAction(rotateTrigger, _ => _rotating = true, _ => _rotating = false);
+    }
+
+    private void Update()
+    {
+        if(_rotating)
+        {
+            var value = Map[rotateDelta].ReadValue<Vector2>();
+
+            OnRotate.Invoke(value);
+        }
+    }
+}
