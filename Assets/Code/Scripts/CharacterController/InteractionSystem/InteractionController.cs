@@ -24,6 +24,7 @@ public class InteractionController : MonoBehaviour
 
     public Vector2 MouseDelta { get; set; }
     public Vector2 MousePos { get; set; }
+    public IInteractable CurrentInteractable => _currentInteractable;
 
     public UnityEvent onInteractionStart;
     public UnityEvent onInteractionEnd;
@@ -38,7 +39,8 @@ public class InteractionController : MonoBehaviour
         {
             InteractionTag.Default,
             InteractionTag.Psychics,
-            InteractionTag.Pickable
+            InteractionTag.Pickable,
+            InteractionTag.Dialogue
         });
     }
 
@@ -55,11 +57,10 @@ public class InteractionController : MonoBehaviour
         if (_camera == null)
             return;
 
-        if (Physics.SphereCast(_camera.position, 0.05f, _camera.forward, out _hit, _detectionlength,
+        if (Physics.SphereCast(_camera.position, 0.08f, _camera.forward, out _hit, _detectionlength,
                 _interactableLayer))
         {
-            if (_hit.rigidbody &&
-                _hit.rigidbody.TryGetComponent(out IInteractable interactable) &&
+            if (TryResolveInteractable(_hit, out IInteractable interactable) &&
                 _activeTags.Contains(interactable.Tag))
                 GetInteractable(interactable, _hit.transform);
             else
@@ -69,6 +70,24 @@ public class InteractionController : MonoBehaviour
         {
             LostInteractable();
         }
+    }
+
+    private static bool TryResolveInteractable(RaycastHit hit, out IInteractable interactable)
+    {
+        if (hit.collider != null && hit.collider.TryGetComponent(out interactable))
+            return true;
+
+        if (hit.rigidbody != null && hit.rigidbody.TryGetComponent(out interactable))
+            return true;
+
+        if (hit.collider != null)
+        {
+            interactable = hit.collider.GetComponentInParent<IInteractable>();
+            return interactable != null;
+        }
+
+        interactable = null;
+        return false;
     }
 
     private void UpdateInteractable()

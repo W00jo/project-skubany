@@ -1,0 +1,239 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-7640550754050357157
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2555eb96e6b6243a7bb59e1acd4507cd, type: 3}
+  m_Name: Answer_Tren_3
+  m_EditorClassIdentifier: Assembly-CSharp::cherrydev.AnswerNode
+  connectedNodesList: []
+  nodeGraph: {fileID: 11400000}
+  rect:
+    serializedVersion: 2
+    x: 1720
+    y: 260
+    width: 240
+    height: 170
+  isDragging: 0
+  isSelected: 0
+  ChildNodes:
+  - {fileID: -357959119259439457}
+  amountOfAnswers: 2
+  answers:
+  - answer: "Wielkie\u015B mi uczyni\u0142a pustki w domu moim, Moja droga Orszulo,
+      tym zniknienim swoim."
+    showOnCondition: 0
+    conditionName: 
+    conditionValue: 0
+    comparisonType: 0
+  - answer: "Zako\u0144cz"
+    showOnCondition: 0
+    conditionName: 
+    conditionValue: 0
+    comparisonType: 0
+  parentSentenceNode: {fileID: 0}
+--- !u!114 &-6815587481663315446
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00208d336d4ea47c3bcfaf43f48908b9, type: 3}
+  m_Name: Sentence_Tren_3
+  m_EditorClassIdentifier: Assembly-CSharp::cherrydev.SentenceNode
+  connectedNodesList: []
+  nodeGraph: {fileID: 11400000}
+  rect:
+    serializedVersion: 2
+    x: 1360
+    y: 260
+    width: 300
+    height: 210
+  isDragging: 0
+  isSelected: 0
+  ChildNodes:
+  - {fileID: -7640550754050357157}
+  sentence:
+    characterName: Patyczak
+    text: "Teraz wszytko umilk\u0142o, szczere pustki w domu,\nNie masz zabawki,
+      nie masz ro\u015Bmia\u0107 sie nikomu.\nZ ka\u017Cdego k\u0105ta \u017Ca\u0142o\u015B\u0107
+      cz\u0142owieka ujmuje,\nA serce swej pociechy darmo upatruje."
+    characterSprite: {fileID: 0}
+  isExternalFunc: 0
+  externalFunctionName: 
+--- !u!114 &-6560996716459204058
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00208d336d4ea47c3bcfaf43f48908b9, type: 3}
+  m_Name: Sentence_Tren_2
+  m_EditorClassIdentifier: Assembly-CSharp::cherrydev.SentenceNode
+  connectedNodesList: []
+  nodeGraph: {fileID: 11400000}
+  rect:
+    serializedVersion: 2
+    x: 700
+    y: 120
+    width: 300
+    height: 210
+  isDragging: 0
+  isSelected: 0
+  ChildNodes:
+  - {fileID: 8687263292046925157}
+  sentence:
+    characterName: Patyczak
+    text: "Ty\u015B za wszytki m\xF3wi\u0142a, za wszytki \u015Bpiewa\u0142a,\nWszytki\u015B
+      w domu k\u0105ciki zaw\u017Cdy pobiega\u0142a.\nNie dopu\u015Bci\u0142a\u015B
+      nigdy matce sie frasowa\u0107\nAni ojcu my\u015Bleniem zbytnim g\u0142owy psowa\u0107,"
+    characterSprite: {fileID: 0}
+  isExternalFunc: 0
+  externalFunctionName: 
+--- !u!114 &-6471507820622490734
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2555eb96e6b6243a7bb59e1acd4507cd, type: 3}
+  m_Name: Answer_Tren_1
+  m_EditorClassIdentifier: Assembly-CSharp::cherrydev.AnswerNode
+  connectedNodesList: []
+  nodeGraph: {fileID: 11400000}
+  rect:
+    serializedVersion: 2
+    x: 400
+    y: 200
+    width: 240
+    height: 190
+  isDragging: 0
+  isSelected: 0
+  ChildNodes:
+  - {fileID: -6560996716459204058}
+  - {fileID: -6815587481663315446}
+  amountOfAnswers: 3
+  answers:
+  - answer: "Pe\u0142no nas, a jakoby nikogo nie by\u0142o: Jedn\u0105 maluczk\u0105
+      dusz\u0105 tak wiele uby\u0142o."
+    showOnCondition: 0
+    conditionName: 
+    conditionValue: 0
+    comparisonType: 0
+  - answer: "Teraz wszytko umilk\u0142o, szczere pustki w domu, Nie masz zabawki,
+      nie masz ro\u015Bmia\u0107 sie nikomu."
+    showOnCondition: 0
+    conditionName: 
+    conditionValue: 0
+    comparisonType: 0
+  - answer: Anuluj
+    showOnCondition: 0
+    conditionName: 
+    conditionValue: 0
+    comparisonType: 0
+  parentSentenceNode: {fileID: 0}
+--- !u!114 &-357959119259439457
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00208d336d4ea47c3bcfaf43f48908b9, type: 3}
+  m_Name: Sentence_Tren_1
+  m_EditorClassIdentifier: Assembly-CSharp::cherrydev.SentenceNode
+  connectedNodesList: []
+  nodeGraph: {fileID: 11400000}
+  rect:
+    serializedVersion: 2
+    x: 40
+    y: 200
+    width: 300
+    height: 180
+  isDragging: 0
+  isSelected: 0
+  ChildNodes:
+  - {fileID: -6471507820622490734}
+  sentence:
+    characterName: Patyczak
+    text: "Wielkie\u015B mi uczyni\u0142a pustki w domu moim,\nMoja droga Orszulo,
+      tym zniknienim swoim."
+    characterSprite: {fileID: 0}
+  isExternalFunc: 0
+  externalFunctionName: 
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e45b78ec785ba4b0094510ded9407812, type: 3}
+  m_Name: PatyczakTrenVIII
+  m_EditorClassIdentifier: Assembly-CSharp::cherrydev.DialogNodeGraph
+  nodesList:
+  - {fileID: -357959119259439457}
+  - {fileID: -6471507820622490734}
+  - {fileID: -6560996716459204058}
+  - {fileID: 8687263292046925157}
+  - {fileID: -6815587481663315446}
+  - {fileID: -7640550754050357157}
+  nodeToDrawLineFrom: {fileID: 0}
+  linePosition: {x: 0, y: 0}
+--- !u!114 &8687263292046925157
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2555eb96e6b6243a7bb59e1acd4507cd, type: 3}
+  m_Name: Answer_Tren_2
+  m_EditorClassIdentifier: Assembly-CSharp::cherrydev.AnswerNode
+  connectedNodesList: []
+  nodeGraph: {fileID: 11400000}
+  rect:
+    serializedVersion: 2
+    x: 1060
+    y: 120
+    width: 240
+    height: 170
+  isDragging: 0
+  isSelected: 0
+  ChildNodes:
+  - {fileID: -6815587481663315446}
+  amountOfAnswers: 2
+  answers:
+  - answer: "To tego, to owego wdzi\u0119cznie ob\u0142apiaj\u0105c I onym swym uciesznym
+      \u015Bmiechem zabawiaj\u0105c."
+    showOnCondition: 0
+    conditionName: 
+    conditionValue: 0
+    comparisonType: 0
+  - answer: Anuluj
+    showOnCondition: 0
+    conditionName: 
+    conditionValue: 0
+    comparisonType: 0
+  parentSentenceNode: {fileID: 0}
