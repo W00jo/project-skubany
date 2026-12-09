@@ -4,25 +4,41 @@ using UnityEngine;
 
 public class PartPlacementValidator
 {
-    public static bool CanPlace(AnimalPart part)
+    private Collider[] _colliders;
+    private LayerMask _layerMask;
+
+    public PartPlacementValidator(int bufferSize, LayerMask layerMask)
+    {
+        _colliders = new Collider[bufferSize];
+        _layerMask = layerMask;
+    }
+    
+    public bool CanPlace(AnimalPart part)
     {
         Physics.SyncTransforms();
         
-        var nearbyColliders = new Collider[10];
-        
         foreach (var newCollider in part.Colliders)
         {
-            var n = Physics.OverlapBoxNonAlloc(
+            var count = Physics.OverlapBoxNonAlloc(
                 newCollider.bounds.center,
                 newCollider.bounds.extents,
-                nearbyColliders,
+                _colliders,
                 Quaternion.identity,
-                ~0,
+                _layerMask,
                 QueryTriggerInteraction.Collide);
 
-            for (var i = 0; i < n; i++)
+            if (count == _colliders.Length)
             {
-                var existingCollider = nearbyColliders[i];
+                Debug.LogWarning("Overlap buffer may be full.");
+            }
+
+            for (var i = 0; i < count; i++)
+            {
+                var existingCollider = _colliders[i];
+
+                if (existingCollider.transform.parent ==
+                    part.transform.parent)
+                    continue;
 
                 if (existingCollider.transform ==
                     part.transform.parent)

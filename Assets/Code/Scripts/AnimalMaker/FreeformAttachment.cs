@@ -9,7 +9,7 @@ public class FreeformAttachment
         _mainCamera = Camera.main;
     }
 
-    public T TryPlaceObject<T>(T objectToPlace, LayerMask layerMask) 
+    public bool TryPlaceObject<T>(T objectToPlace, LayerMask layerMask, out T newObject, out T parent) 
         where T : MonoBehaviour
     {
         Ray ray = _mainCamera.ScreenPointToRay(
@@ -17,19 +17,26 @@ public class FreeformAttachment
         );
 
         if (!Physics.Raycast(ray, out RaycastHit hit, layerMask))
-            return null;
+        {
+            parent = null;
+            newObject = null;
 
-        var newObject = Object.Instantiate(objectToPlace);
+            return false;
+        }
+
+        newObject = Object.Instantiate(objectToPlace);
 
         var rotation = Quaternion.FromToRotation(
             Vector3.up,
             hit.normal
         );
 
-        newObject.transform.SetPositionAndRotation(hit.point, rotation);
-        newObject.transform.SetParent(hit.transform, true);
+        parent = hit.transform.gameObject.GetComponentInParent<T>();
 
-        return newObject;
+        newObject.transform.SetPositionAndRotation(hit.point, rotation);
+        newObject.transform.SetParent(parent ? parent.transform : hit.transform, true);
+
+        return true;
     }
 
     public bool CheckPlacement(LayerMask layerMask, out Vector3 position, out Quaternion rotation)

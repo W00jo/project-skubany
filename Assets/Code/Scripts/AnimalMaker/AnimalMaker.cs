@@ -1,70 +1,44 @@
-using UnityEngine;
-using System.Collections.Generic;
 using System.Collections;
+using System.Collections.Generic;
+using UnityEditor.Experimental.GraphView;
+using UnityEngine;
 
 public class AnimalMaker : MonoBehaviour
 {
-    [SerializeField] private PartPreview partPreview;
+    [SerializeField] private PreviewController previewController;
     [SerializeField] private AnimalPartData currentPart;
+    [SerializeField] private StateMachine stateMachine;
     [SerializeField] private LayerMask partLayer;
 
+    private AddObjectState _addObjectState;
+
+
     private FreeformAttachment _attachment;
-    private readonly Dictionary<AnimalPart, List<AnimalPart>> _partsHierarchy = new();
+    private readonly Dictionary<AnimalPart, HashSet<AnimalPart>> _parts = new();
 
     private AnimalPartData _currentPart;
-
-    private int c = 0;
+    private PartPlacementValidator _validator;
 
     private void Awake()
     {
         _attachment = new FreeformAttachment();
+        _validator = new PartPlacementValidator(16, partLayer);
+
+        _addObjectState = new AddObjectState(_validator, _attachment, previewController, partLayer, _parts);
     }
 
     private void Start()
     {
-        ChangePartData(currentPart);
-    }
+        previewController.Initialize(_attachment, _validator, partLayer);
 
-    private void Update()
-    {
-        if(_attachment.CheckPlacement(partLayer, out var position, out var rotation))
-        {
-            partPreview.gameObject.SetActive(true);
-            partPreview.transform.SetPositionAndRotation(position, rotation);
-        }
-        else
-        {
-            partPreview.gameObject.SetActive(false);
-        }
-    }
-
-    public void PlaceNewPart()
-    {
-        if (_currentPart == null)
-            return;
+        stateMachine.SwitchState(_addObjectState);
         
-        var part = _attachment.TryPlaceObject(_currentPart.Part, partLayer);
-
-        if (!part)
-            return;
-
-        if (PartPlacementValidator.CanPlace(part))
-        {
-            part.name = $"Part {c++}";
-        }
-        else
-        {
-            Destroy(part.gameObject);
-        }
+        _addObjectState.ChangeCurrentPart(currentPart);
     }
 
-    public void ChangePartData(AnimalPartData data)
+    public void DoAction()
     {
-        _currentPart = data;
-
-        partPreview.MeshFilter.mesh = data.Part.MeshFilter.sharedMesh;
-
-        partPreview.MeshFilter.transform.localScale = data.Part.MeshFilter.transform.localScale;
-        partPreview.MeshFilter.transform.localPosition = data.Part.MeshFilter.transform.localPosition;
+        if (stateMachine.CurrentState is IMakerState makerState)
+            makerState.DoAction();
     }
 }
