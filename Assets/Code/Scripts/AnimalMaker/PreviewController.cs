@@ -88,4 +88,6 @@ public class PreviewController : MonoBehaviour
     {
         partPreview.transform.SetPositionAndRotation(position, rotation);
     }
+
+    public void ToggleVisibility(bool visible) => partPreview.MeshRenderer.enabled = visible;
 }

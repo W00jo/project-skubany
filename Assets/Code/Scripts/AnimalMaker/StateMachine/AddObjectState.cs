@@ -6,6 +6,7 @@ using UnityEngine.UIElements;
 public class AddObjectState : IState, IMakerState
 {
     private AnimalPartData _currentPart;
+    private AnimalPart _rootPart;
     private readonly PartPlacementValidator _validator;
     private readonly FreeformAttachment _attachment;
     private readonly PreviewController _previewController;
@@ -30,12 +31,22 @@ public class AddObjectState : IState, IMakerState
         _previewController.ChangePreviewMesh(data);
     }
 
+    public void ChangeRootPart(AnimalPart part)
+    {
+        _rootPart = part;
+    }
 
-    public void Start() { }
+    public void Start() 
+    { 
+        _previewController.ToggleVisibility(true); 
+    }
 
     public void Update() { }
 
-    public void End() { }
+    public void End() 
+    { 
+        _previewController.ToggleVisibility(false); 
+    }
 
     public void DoAction() => PlaceNewPart();
 
@@ -65,12 +76,14 @@ public class AddObjectState : IState, IMakerState
     {
         part.MeshRenderer.enabled = true;
 
-        if (!parent)
+        if (!parent || parent == _rootPart)
         {
             _parts.Add(part, new HashSet<AnimalPart>());
             part.name = $"Part {_parts.Keys.Count}";
             return;
         }
+
+        _parts.Add(part, new HashSet<AnimalPart>());
 
         if (_parts.TryGetValue(parent, out var set))
         {

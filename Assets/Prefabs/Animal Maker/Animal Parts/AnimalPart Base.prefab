@@ -46,6 +46,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 246f72ef6c7334e40b0a08c99024875c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AnimalPart
+  <CanBeDestroyed>k__BackingField: 1
   <MeshRenderer>k__BackingField: {fileID: 7027374833386657208}
   <MeshFilter>k__BackingField: {fileID: 8927213909195484112}
   <Colliders>k__BackingField: []

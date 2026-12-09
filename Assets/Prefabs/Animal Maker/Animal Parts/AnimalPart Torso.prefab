@@ -50,7 +50,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2687710743304036953, guid: 40a95400e9a50e64984a508393f8cfdd, type: 3}
       propertyPath: m_Name
-      value: AnimalPart Base
+      value: AnimalPart Torso
+      objectReference: {fileID: 0}
+    - target: {fileID: 6051419175270872097, guid: 40a95400e9a50e64984a508393f8cfdd, type: 3}
+      propertyPath: <CanBeDestroyed>k__BackingField
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
