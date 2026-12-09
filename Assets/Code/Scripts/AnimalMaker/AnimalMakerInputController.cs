@@ -7,11 +7,13 @@ public class AnimalMakerInputController : AInputController
     [SerializeField] private string placeObject;
     [SerializeField] private string rotateTrigger;
     [SerializeField] private string rotateDelta;
+    [SerializeField] private string scroll;
 
     private bool _rotating;
 
     public UnityEvent OnPlaceObject;
     public UnityEvent<Vector2> OnRotate;
+    public UnityEvent<float> OnScroll;
     
     protected override void EnableInputActions()
     {
@@ -27,5 +29,7 @@ public class AnimalMakerInputController : AInputController
 
             OnRotate.Invoke(value);
         }
+
+        OnScroll.Invoke(Map[scroll].ReadValue<Vector2>().y);
     }
 }
