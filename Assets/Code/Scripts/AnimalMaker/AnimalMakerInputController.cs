@@ -2,17 +2,20 @@ using System;
 using UnityEngine;
 using UnityEngine.Events;
 
-public class MascotMakerInputController : AInputController
+public class AnimalMakerInputController : AInputController
 {
+    [SerializeField] private string placeObject;
     [SerializeField] private string rotateTrigger;
     [SerializeField] private string rotateDelta;
 
     private bool _rotating;
 
+    public UnityEvent OnPlaceObject;
     public UnityEvent<Vector2> OnRotate;
     
     protected override void EnableInputActions()
     {
+        RegisterInputAction(placeObject, _ => OnPlaceObject.Invoke());
         RegisterInputAction(rotateTrigger, _ => _rotating = true, _ => _rotating = false);
     }
 

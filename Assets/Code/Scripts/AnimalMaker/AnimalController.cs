@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class MascotController : MonoBehaviour
+public class AnimalController : MonoBehaviour
 {
     [SerializeField] private ObjectRotationController objectRotationController;
     [SerializeField] private float rotationSpeed;
