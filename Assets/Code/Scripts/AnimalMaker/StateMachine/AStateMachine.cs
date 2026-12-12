@@ -1,10 +1,10 @@
 using UnityEngine;
 
-public class StateMachine : MonoBehaviour
+public abstract class AStateMachine : MonoBehaviour
 {
     public IState CurrentState { get; private set; }
 
-    public void SwitchState(IState state)
+    protected void SwitchState(IState state)
     {
         CurrentState?.End();
 

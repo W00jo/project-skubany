@@ -48,7 +48,8 @@ public class AddObjectState : IState, IMakerState
         _previewController.ToggleVisibility(false); 
     }
 
-    public void DoAction() => PlaceNewPart();
+    public void StartAction() => PlaceNewPart();
+    public void EndAction() { }
 
     public void PlaceNewPart()
     {

@@ -14,14 +14,14 @@ public class RemoveObjectState : IState, IMakerState
         _main = Camera.main;
         _partLayer = partsLayer;
     }
-    
+
     public void Start() { }
 
     public void Update() { }
 
     public void End() { }
 
-    public void DoAction()
+    public void StartAction()
     {
         var ray = _main.ScreenPointToRay(Input.mousePosition);
 
@@ -41,6 +41,8 @@ public class RemoveObjectState : IState, IMakerState
 
         RemovePart(part);
     }
+
+    public void EndAction() { }
 
     private void RemovePart(AnimalPart part)
     {

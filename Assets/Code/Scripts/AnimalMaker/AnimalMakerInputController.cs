@@ -11,13 +11,14 @@ public class AnimalMakerInputController : AInputController
 
     private bool _rotating;
 
-    public UnityEvent OnPlaceObject;
+    public UnityEvent OnStartAction;
+    public UnityEvent OnEndAction;
     public UnityEvent<Vector2> OnRotate;
     public UnityEvent<float> OnScroll;
     
     protected override void EnableInputActions()
     {
-        RegisterInputAction(placeObject, _ => OnPlaceObject.Invoke());
+        RegisterInputAction(placeObject, _ => OnStartAction.Invoke(), _ => OnEndAction.Invoke());
         RegisterInputAction(rotateTrigger, _ => _rotating = true, _ => _rotating = false);
     }
 

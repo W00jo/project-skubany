@@ -2,5 +2,6 @@ using UnityEngine;
 
 public interface IMakerState
 {
-    public void DoAction();
+    public void StartAction();
+    public void EndAction();
 }

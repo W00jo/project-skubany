@@ -329,8 +329,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1821271584}
-        m_TargetAssemblyTypeName: AnimalMaker, Assembly-CSharp
+      - m_Target: {fileID: 1958793082}
+        m_TargetAssemblyTypeName: MakerStateMachine, Assembly-CSharp
         m_MethodName: SwitchToAddObject
         m_Mode: 1
         m_Arguments:
@@ -663,8 +663,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1821271584}
-        m_TargetAssemblyTypeName: AnimalMaker, Assembly-CSharp
+      - m_Target: {fileID: 1958793082}
+        m_TargetAssemblyTypeName: MakerStateMachine, Assembly-CSharp
         m_MethodName: SwitchToRemoveObject
         m_Mode: 1
         m_Arguments:
@@ -1572,12 +1572,27 @@ MonoBehaviour:
   rotateTrigger: Rotate
   rotateDelta: Move
   scroll: Zoom
-  OnPlaceObject:
+  OnStartAction:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1821271584}
         m_TargetAssemblyTypeName: AnimalMaker, Assembly-CSharp
-        m_MethodName: DoAction
+        m_MethodName: StartAction
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  OnEndAction:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1821271584}
+        m_TargetAssemblyTypeName: AnimalMaker, Assembly-CSharp
+        m_MethodName: EndAction
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1636,7 +1651,6 @@ MonoBehaviour:
   partLayer:
     serializedVersion: 2
     m_Bits: 64
-  stateName: {fileID: 1314947878}
 --- !u!114 &1821271585
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1693,9 +1707,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 1958793080}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 954d79127d580fb458972851a65fb6c3, type: 3}
+  m_Script: {fileID: 11500000, guid: 4a1adc9b2500fd94597302df55ceb17d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::StateMachine
+  m_EditorClassIdentifier: Assembly-CSharp::MakerStateMachine
+  stateName: {fileID: 1314947878}
 --- !u!1 &1997631949
 GameObject:
   m_ObjectHideFlags: 0
