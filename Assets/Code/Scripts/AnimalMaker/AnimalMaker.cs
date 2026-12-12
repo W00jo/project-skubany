@@ -12,21 +12,24 @@ public class AnimalMaker : MonoBehaviour
     
 
     private FreeformAttachment _attachment;
-    private readonly Dictionary<AnimalPart, HashSet<AnimalPart>> _parts = new();
+    private PartPlacementValidator _validator;
+    private ComponentRaycaster _raycaster;
+    private readonly PartsHierarchy _hierarchy = new();
 
     private AnimalPartData _currentPart;
-    private PartPlacementValidator _validator;
 
     private void Awake()
     {
-        _attachment = new FreeformAttachment();
+        _raycaster = new ComponentRaycaster();
+        _attachment = new FreeformAttachment(_raycaster);
         _validator = new PartPlacementValidator(16, partLayer);
-        
+
+        _hierarchy.Add(rootPart, null);
     }
 
     private void Start()
     {
-        stateMachine.Initialize(_validator, _attachment, previewController, partLayer, _parts);
+        stateMachine.Initialize(_raycaster, _validator, _attachment, previewController, partLayer, _hierarchy);
         previewController.Initialize(_attachment, _validator, partLayer);
         stateMachine.AddObjectState.ChangeCurrentPart(currentPart);
         stateMachine.AddObjectState.ChangeRootPart(rootPart);

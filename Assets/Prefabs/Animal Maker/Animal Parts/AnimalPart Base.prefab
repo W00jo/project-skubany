@@ -47,6 +47,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AnimalPart
   <CanBeDestroyed>k__BackingField: 1
+  <CanBeMoved>k__BackingField: 1
   <MeshRenderer>k__BackingField: {fileID: 7027374833386657208}
   <MeshFilter>k__BackingField: {fileID: 8927213909195484112}
   <Colliders>k__BackingField: []

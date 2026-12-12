@@ -2,23 +2,20 @@ using UnityEngine;
 
 public class FreeformAttachment
 {
-    private readonly Camera _mainCamera;
+    private ComponentRaycaster _raycaster;
 
-    public FreeformAttachment()
+    public FreeformAttachment(ComponentRaycaster raycaster)
     {
-        _mainCamera = Camera.main;
+        _raycaster = raycaster;
     }
 
     public bool TryPlaceObject<T>(T objectToPlace, LayerMask layerMask, out T newObject, out T parent) 
         where T : MonoBehaviour
     {
-        Ray ray = _mainCamera.ScreenPointToRay(
-            Input.mousePosition
-        );
+        parent = _raycaster.GetObject<T>(layerMask, out var hit);
 
-        if (!Physics.Raycast(ray, out RaycastHit hit, layerMask))
+        if (!parent)
         {
-            parent = null;
             newObject = null;
 
             return false;
@@ -41,11 +38,9 @@ public class FreeformAttachment
 
     public bool CheckPlacement(LayerMask layerMask, out Vector3 position, out Quaternion rotation)
     {
-        Ray ray = _mainCamera.ScreenPointToRay(
-            Input.mousePosition
-        );
+        var gameObject = _raycaster.GetGameObject(layerMask, out var hit);
 
-        if (!Physics.Raycast(ray, out RaycastHit hit, layerMask))
+        if (!gameObject)
         {
             position = Vector3.zero;
             rotation = Quaternion.identity;

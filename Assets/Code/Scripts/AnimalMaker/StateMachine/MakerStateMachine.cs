@@ -5,7 +5,8 @@ using UnityEngine;
 public enum MakerState
 {
     AddObject = 0,
-    RemoveObject = 1
+    RemoveObject = 1,
+    MoveObject = 2
 }
 
 public class MakerStateMachine : AStateMachine
@@ -14,19 +15,22 @@ public class MakerStateMachine : AStateMachine
 
     public AddObjectState AddObjectState { get; private set; }
     public RemoveObjectState RemoveObjectState { get; private set; }
+    public MoveObjectState MoveObjectState{ get; private set; }
 
     public void Initialize(
-        PartPlacementValidator validator, FreeformAttachment attachment, 
+        ComponentRaycaster raycaster, PartPlacementValidator validator, FreeformAttachment attachment, 
         PreviewController previewController, LayerMask partLayer, 
-        Dictionary<AnimalPart, HashSet<AnimalPart>> parts)
+        PartsHierarchy hierarchy)
     {
-        AddObjectState = new AddObjectState(validator, attachment, previewController, partLayer, parts);
-        RemoveObjectState = new RemoveObjectState(parts, partLayer);
+        AddObjectState = new AddObjectState(validator, attachment, previewController, partLayer, hierarchy);
+        RemoveObjectState = new RemoveObjectState(hierarchy, partLayer);
+        MoveObjectState = new MoveObjectState(raycaster, validator, hierarchy, partLayer);
     }
 
 
     public void SwitchToAddObject() => SwitchTo(MakerState.AddObject);
     public void SwitchToRemoveObject() => SwitchTo(MakerState.RemoveObject);
+    public void SwitchToMoveObject() => SwitchTo(MakerState.MoveObject);
 
     public void SwitchTo(MakerState state)
     {
@@ -39,6 +43,9 @@ public class MakerStateMachine : AStateMachine
                 break;
             case MakerState.RemoveObject:
                 SwitchState(RemoveObjectState);
+                break;
+            case MakerState.MoveObject:
+                SwitchState(MoveObjectState);
                 break;
         }
     }

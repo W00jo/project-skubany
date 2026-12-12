@@ -11,11 +11,11 @@ public class AddObjectState : IState, IMakerState
     private readonly FreeformAttachment _attachment;
     private readonly PreviewController _previewController;
     private readonly LayerMask _partLayer;
-    private readonly Dictionary<AnimalPart, HashSet<AnimalPart>> _parts;
+    private readonly PartsHierarchy _parts;
 
     public AddObjectState(PartPlacementValidator validator, FreeformAttachment attachment, 
         PreviewController previewController, LayerMask partLayer,
-        Dictionary<AnimalPart, HashSet<AnimalPart>> parts)
+        PartsHierarchy parts)
     {
         _validator = validator;
         _attachment = attachment;
@@ -77,25 +77,14 @@ public class AddObjectState : IState, IMakerState
     {
         part.MeshRenderer.enabled = true;
 
-        if (!parent || parent == _rootPart)
+        _parts.Add(part, parent);
+
+        if (!parent)
         {
-            _parts.Add(part, new HashSet<AnimalPart>());
-            part.name = $"Part {_parts.Keys.Count}";
+            part.name = $"Root";
             return;
         }
 
-        _parts.Add(part, new HashSet<AnimalPart>());
-
-        if (_parts.TryGetValue(parent, out var set))
-        {
-            set.Add(part);
-        }
-        else
-        {
-            _parts.Add(parent, new HashSet<AnimalPart>() { part });
-        }
-        part.name = $"P_{_parts[parent].Count}-{parent.name}";
+        part.name = $"P_{_parts.GetChildrenCount(parent)}-{parent.name}";
     }
-
-    
 }

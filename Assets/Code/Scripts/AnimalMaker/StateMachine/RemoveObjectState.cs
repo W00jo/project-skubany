@@ -3,12 +3,12 @@ using UnityEngine;
 
 public class RemoveObjectState : IState, IMakerState
 {
-    private readonly Dictionary<AnimalPart, HashSet<AnimalPart>> _parts;
+    private readonly PartsHierarchy _parts;
     private readonly Camera _main;
     private readonly LayerMask _partLayer;
 
     public RemoveObjectState(
-        Dictionary<AnimalPart, HashSet<AnimalPart>> parts, LayerMask partsLayer)
+        PartsHierarchy parts, LayerMask partsLayer)
     {
         _parts = parts;
         _main = Camera.main;
@@ -46,17 +46,16 @@ public class RemoveObjectState : IState, IMakerState
 
     private void RemovePart(AnimalPart part)
     {
-        if (_parts.TryGetValue(part, out var set))
-        {
-            RemoveChildrenParts(set);
+        var children = _parts.GetChildren(part);
 
-            _parts.Remove(part);
-        }
+        _parts.Remove(part);
 
         Object.Destroy(part.gameObject);
+
+        RemoveChildrenParts(children);
     }
 
-    private void RemoveChildrenParts(HashSet<AnimalPart> children)
+    private void RemoveChildrenParts(IEnumerable<AnimalPart> children)
     {
         foreach (var part in children)
         {
