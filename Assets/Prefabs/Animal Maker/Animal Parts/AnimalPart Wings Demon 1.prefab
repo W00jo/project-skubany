@@ -48,33 +48,57 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1692570489652386401, guid: 40a95400e9a50e64984a508393f8cfdd, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2687710743304036953, guid: 40a95400e9a50e64984a508393f8cfdd, type: 3}
       propertyPath: m_Name
-      value: AnimalPart 1
+      value: AnimalPart Wings Demon 1
       objectReference: {fileID: 0}
     - target: {fileID: 6051419175270872097, guid: 40a95400e9a50e64984a508393f8cfdd, type: 3}
       propertyPath: <Colliders>k__BackingField.Array.size
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 6051419175270872097, guid: 40a95400e9a50e64984a508393f8cfdd, type: 3}
-      propertyPath: '<Colliders>k__BackingField.Array.data[0]'
+    - target: {fileID: 6412217144147096055, guid: 40a95400e9a50e64984a508393f8cfdd, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 6412217144147096055, guid: 40a95400e9a50e64984a508393f8cfdd, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 6412217144147096055, guid: 40a95400e9a50e64984a508393f8cfdd, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 6412217144147096055, guid: 40a95400e9a50e64984a508393f8cfdd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7027374833386657208, guid: 40a95400e9a50e64984a508393f8cfdd, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 4605779765670195580}
+      objectReference: {fileID: 2100000, guid: 6101ae704da1582438f9a1e41c9dfcd5, type: 2}
     - target: {fileID: 8751446628579484068, guid: 40a95400e9a50e64984a508393f8cfdd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.4
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8751446628579484068, guid: 40a95400e9a50e64984a508393f8cfdd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.4
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8751446628579484068, guid: 40a95400e9a50e64984a508393f8cfdd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.4
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8751446628579484068, guid: 40a95400e9a50e64984a508393f8cfdd, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.0039
       objectReference: {fileID: 0}
     - target: {fileID: 8751446628579484068, guid: 40a95400e9a50e64984a508393f8cfdd, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.3
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8751446628579484068, guid: 40a95400e9a50e64984a508393f8cfdd, type: 3}
       propertyPath: m_ConstrainProportionsScale
@@ -83,22 +107,22 @@ PrefabInstance:
     - target: {fileID: 8927213909195484112, guid: 40a95400e9a50e64984a508393f8cfdd, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+      objectReference: {fileID: 8664373469294599787, guid: eb469b4f8611d4a42bb6915f43dd7537, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 4801005825052586419, guid: 40a95400e9a50e64984a508393f8cfdd, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 4605779765670195580}
+      addedObject: {fileID: 6236093911751799391}
   m_SourcePrefab: {fileID: 100100000, guid: 40a95400e9a50e64984a508393f8cfdd, type: 3}
 --- !u!1 &5778121887689783001 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4801005825052586419, guid: 40a95400e9a50e64984a508393f8cfdd, type: 3}
   m_PrefabInstance: {fileID: 1337738836477708138}
   m_PrefabAsset: {fileID: 0}
---- !u!136 &4605779765670195580
-CapsuleCollider:
+--- !u!65 &6236093911751799391
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -115,8 +139,6 @@ CapsuleCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.2
-  m_Height: 1
-  m_Direction: 1
-  m_Center: {x: 0, y: 0.4, z: 0}
+  serializedVersion: 3
+  m_Size: {x: 0.8, y: 0.1, z: 0.1}
+  m_Center: {x: 0, y: 0.05, z: 0}

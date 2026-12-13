@@ -1913,7 +1913,7 @@ MonoBehaviour:
   previewController: {fileID: 1314184404}
   uiController: {fileID: 1697909115}
   rootPart: {fileID: 2127989633}
-  currentPart: {fileID: 11400000, guid: 1615123129df2124fb7bda12a12bc4b3, type: 2}
+  currentPart: {fileID: 11400000, guid: c1deb8f8bf5c6fe448443fee2d9f50f0, type: 2}
   stateMachine: {fileID: 1958793082}
   partLayer:
     serializedVersion: 2
