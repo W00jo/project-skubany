@@ -12,7 +12,7 @@ public class AnimalPart : MonoBehaviour
     {
         foreach(var c in Colliders)
         {
-            c.enabled = active;
+            c.isTrigger = !active;
         }
     }
 

@@ -5,6 +5,7 @@ using UnityEngine;
 public class AnimalMaker : MonoBehaviour
 {
     [SerializeField] private PreviewController previewController;
+    [SerializeField] private MakerUI uiController;
     [SerializeField] private AnimalPart rootPart;
     [SerializeField] private AnimalPartData currentPart;
     [SerializeField] private MakerStateMachine stateMachine;
@@ -31,6 +32,8 @@ public class AnimalMaker : MonoBehaviour
     {
         stateMachine.Initialize(_raycaster, _validator, _attachment, previewController, partLayer, _hierarchy);
         previewController.Initialize(_attachment, _validator, partLayer);
+        uiController.Initialize(stateMachine.MoveObjectState);
+
         stateMachine.AddObjectState.ChangeCurrentPart(currentPart);
         stateMachine.AddObjectState.ChangeRootPart(rootPart);
 

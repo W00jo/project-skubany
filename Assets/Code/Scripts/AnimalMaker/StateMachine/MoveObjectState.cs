@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEditor.PackageManager;
 using UnityEditor.Rendering;
 using UnityEngine;
@@ -8,18 +10,22 @@ public class MoveObjectState : IState, IMakerState
 {
     private const float DRAG_HEIGHT_ADDITION = 0.06f;
     
-    private ComponentRaycaster _raycaster;
-    private PartPlacementValidator _validator;
-    private PartsHierarchy _hierarchy;
-    private LayerMask _partsLayer;
+    private readonly ComponentRaycaster _raycaster;
+    private readonly PartPlacementValidator _validator;
+    private readonly PartsHierarchy _hierarchy;
+    private readonly LayerMask _partsLayer;
 
     private bool _dragging;
+    private bool _canBePlaced;
     private Vector3 _lastValidHitPoint;
     private IEnumerable<AnimalPart> _children;
     private AnimalPart _draggingPart;
     private AnimalPart _originalParent;
     private Vector3 _originalPosition;
     private Quaternion _originalRotation;
+
+    public event Action<bool> OnCanPlaceStateChanged;
+    public event Action OnDragEnd;
 
     public MoveObjectState(ComponentRaycaster raycaster, PartPlacementValidator validator, PartsHierarchy hierarchy, LayerMask partsLayer)
     {
@@ -38,39 +44,24 @@ public class MoveObjectState : IState, IMakerState
         }
 
         _lastValidHitPoint = hitInfo.point;
-        var position = hitInfo.point + DRAG_HEIGHT_ADDITION * hitInfo.normal;
-        var rotation = Quaternion.FromToRotation(
-            Vector3.up,
-            hitInfo.normal
-        );
 
-        _draggingPart.transform.SetPositionAndRotation(position, rotation);
+        ObjectPlacer.FromRaycastWithParent(_draggingPart.transform, hitInfo, DRAG_HEIGHT_ADDITION);
+        CheckIfCanBePlaced();
     }
 
-    public void Start()
-    {
-        
-    }
+    public void Start() { }
 
-    public void End()
-    {
-        
-    }
+    public void End() { }
 
     public void StartAction()
     {
-        _draggingPart = _raycaster.GetObject<AnimalPart>(_partsLayer, out var hit);
-
+        _draggingPart = _raycaster.GetObject<AnimalPart>(_partsLayer, out _);
         _dragging = _draggingPart && _draggingPart.CanBeMoved && _hierarchy.GetChildrenCount(_draggingPart) == 0;
 
-        if (!_dragging )
+        if (!_dragging)
             return;
 
-        _originalParent = _hierarchy.GetParent(_draggingPart);
-        _originalPosition = _draggingPart.transform.position;
-        _originalRotation = _draggingPart.transform.rotation;
-
-        _children = _hierarchy.GetChildren(_draggingPart);
+        GetOriginData();
 
         _hierarchy.Remove(_draggingPart);
         _draggingPart.ToggleColliders(false);
@@ -83,19 +74,11 @@ public class MoveObjectState : IState, IMakerState
 
         var parent = _raycaster.GetObject<AnimalPart>(_lastValidHitPoint, _partsLayer, out var hitInfo);
 
+        _draggingPart.ToggleColliders(true);
+
         if(parent)
         {
-            var position = hitInfo.point;
-            var rotation = Quaternion.FromToRotation(
-                Vector3.up,
-                hitInfo.normal
-            );
-
-            _draggingPart.ToggleColliders(true);
-            _draggingPart.transform.SetPositionAndRotation(position, rotation);
-            _draggingPart.transform.SetParent(parent.transform, true);
-
-            _hierarchy.Add(_draggingPart, parent, _children);
+            PlacePart(hitInfo, parent);
 
             if (!_validator.CanPlace(_draggingPart))
             {    
@@ -104,11 +87,11 @@ public class MoveObjectState : IState, IMakerState
         }
         else
         {
-            _draggingPart.ToggleColliders(true);
             ResetDrag();
         }
 
         _dragging = false;
+        OnDragEnd?.Invoke();
     }
 
     private void ResetDrag()
@@ -117,5 +100,34 @@ public class MoveObjectState : IState, IMakerState
         _draggingPart.transform.SetParent(_originalParent.transform, true);
 
         _hierarchy.Add(_draggingPart, _originalParent, _children);
+    }
+
+    private void CheckIfCanBePlaced()
+    {
+        var canPlace = _validator.CanPlace(_draggingPart);
+
+        if (canPlace != _canBePlaced)
+        {
+            _canBePlaced = canPlace;
+            OnCanPlaceStateChanged?.Invoke(_canBePlaced);
+        }
+    }
+
+    private void GetOriginData()
+    {
+        _originalParent = _hierarchy.GetParent(_draggingPart);
+        _originalPosition = _draggingPart.transform.position;
+        _originalRotation = _draggingPart.transform.rotation;
+
+        _children = _hierarchy.GetChildren(_draggingPart);
+    }
+
+    private void PlacePart(RaycastHit hitInfo, AnimalPart parent)
+    {
+        ObjectPlacer.FromRaycast(_draggingPart.transform, hitInfo);
+
+        _draggingPart.transform.SetParent(parent.transform, true);
+
+        _hierarchy.Add(_draggingPart, parent, _children);
     }
 }

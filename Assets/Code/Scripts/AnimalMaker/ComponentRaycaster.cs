@@ -8,6 +8,7 @@ public class ComponentRaycaster
     public ComponentRaycaster()
     {
         _mainCamera = Camera.main;
+        Physics.queriesHitTriggers = false;
     }
 
 

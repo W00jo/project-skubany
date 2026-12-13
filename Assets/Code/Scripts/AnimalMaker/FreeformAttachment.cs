@@ -22,15 +22,10 @@ public class FreeformAttachment
         }
 
         newObject = Object.Instantiate(objectToPlace);
-
-        var rotation = Quaternion.FromToRotation(
-            Vector3.up,
-            hit.normal
-        );
-
         parent = hit.transform.gameObject.GetComponentInParent<T>();
 
-        newObject.transform.SetPositionAndRotation(hit.point, rotation);
+        ObjectPlacer.FromRaycast(newObject.transform, hit);
+
         newObject.transform.SetParent(parent ? parent.transform : hit.transform, true);
 
         return true;
