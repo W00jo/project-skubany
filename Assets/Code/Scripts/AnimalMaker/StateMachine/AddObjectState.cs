@@ -61,7 +61,7 @@ public class AddObjectState : IState, IMakerState
         if (!part)
             return;
 
-        part.MeshRenderer.enabled = false;
+        part.ToggleMeshRenderers(false);
 
         if (!_validator.CanPlace(part))
         {
@@ -75,7 +75,7 @@ public class AddObjectState : IState, IMakerState
 
     private void InitializeNewPart(AnimalPart part, AnimalPart parent)
     {
-        part.MeshRenderer.enabled = true;
+        part.ToggleMeshRenderers(true);
 
         _parts.Add(part, parent);
 

@@ -17,7 +17,7 @@ public class PreviewController : MonoBehaviour
         WrongPlacement = 0
     }
     
-    [SerializeField] private AnimalPart partPreview;
+    [SerializeField] private PartPreview partPreview;
     [SerializeField] private Material previewMaterial;
     [SerializeField] private PreviewColors colors;
     [SerializeField] private float refreshRate;
@@ -39,10 +39,7 @@ public class PreviewController : MonoBehaviour
 
     public void ChangePreviewMesh(AnimalPartData data)
     {
-        partPreview.MeshFilter.mesh = data.Part.MeshFilter.sharedMesh;
-
-        partPreview.MeshFilter.transform.localScale = data.Part.MeshFilter.transform.localScale;
-        partPreview.MeshFilter.transform.localPosition = data.Part.MeshFilter.transform.localPosition;
+        partPreview.Copy(data.Part);
     }
 
     private IEnumerator HandleUpdate()
@@ -89,5 +86,11 @@ public class PreviewController : MonoBehaviour
         partPreview.transform.SetPositionAndRotation(position, rotation);
     }
 
-    public void ToggleVisibility(bool visible) => partPreview.MeshRenderer.enabled = visible;
+    public void ToggleVisibility(bool visible)
+    {
+        foreach(var renderer in partPreview.MeshRenderers)
+        {
+            renderer.enabled = visible;
+        }
+    }
 }
