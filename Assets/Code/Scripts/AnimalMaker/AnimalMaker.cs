@@ -5,9 +5,10 @@ using UnityEngine;
 public class AnimalMaker : MonoBehaviour
 {
     [SerializeField] private PreviewController previewController;
+    [SerializeField] private PartsBankController partsBank;
     [SerializeField] private MakerUI uiController;
     [SerializeField] private AnimalPart rootPart;
-    [SerializeField] private AnimalPartData currentPart;
+    [SerializeField] private AnimalPartData[] DEBUGpartsToAdd;
     [SerializeField] private MakerStateMachine stateMachine;
     [SerializeField] private LayerMask partLayer;
     
@@ -16,8 +17,6 @@ public class AnimalMaker : MonoBehaviour
     private PartPlacementValidator _validator;
     private ComponentRaycaster _raycaster;
     private readonly PartsHierarchy _hierarchy = new();
-
-    private AnimalPartData _currentPart;
 
     private void Awake()
     {
@@ -33,8 +32,14 @@ public class AnimalMaker : MonoBehaviour
         stateMachine.Initialize(_raycaster, _validator, _attachment, previewController, partLayer, _hierarchy);
         previewController.Initialize(_attachment, _validator, partLayer);
         uiController.Initialize(stateMachine.MoveObjectState);
+        partsBank.Initialize();
 
-        stateMachine.AddObjectState.ChangeCurrentPart(currentPart);
+        foreach(var data in DEBUGpartsToAdd)
+            partsBank.AddPart(data, 10);
+
+        partsBank.OnPartDataSelected += OnPartDataSelected;
+        stateMachine.AddObjectState.OnPartPlaced += partsBank.DecreaseAmount;
+        
         stateMachine.AddObjectState.ChangeRootPart(rootPart);
 
         stateMachine.SwitchTo(MakerState.AddObject);
@@ -50,5 +55,12 @@ public class AnimalMaker : MonoBehaviour
     {
         if (stateMachine.CurrentState is IMakerState makerState)
             makerState.EndAction();
+    }
+
+    private void OnPartDataSelected(AnimalPartData partData)
+    {
+        stateMachine.AddObjectState.ChangeCurrentPart(partData);
+
+        stateMachine.SwitchTo(partData == null ? MakerState.Idle : MakerState.AddObject);
     }
 }

@@ -12,4 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 93bf89916d73b264eb9995806ed4efce, type: 3}
   m_Name: AP_W Demon 2
   m_EditorClassIdentifier: Assembly-CSharp::AnimalPartData
-  Part: {fileID: 4713702898326729547, guid: d572c0671b740c3498f8cfa651285498, type: 3}
+  <Name>k__BackingField: Wings Demon 2
+  <Part>k__BackingField: {fileID: 4713702898326729547, guid: d572c0671b740c3498f8cfa651285498, type: 3}

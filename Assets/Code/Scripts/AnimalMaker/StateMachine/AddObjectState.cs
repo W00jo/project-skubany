@@ -1,7 +1,5 @@
-using System.Collections.Generic;
-using System.Net.Mail;
+using System;
 using UnityEngine;
-using UnityEngine.UIElements;
 
 public class AddObjectState : IState, IMakerState
 {
@@ -12,6 +10,8 @@ public class AddObjectState : IState, IMakerState
     private readonly PreviewController _previewController;
     private readonly LayerMask _partLayer;
     private readonly PartsHierarchy _parts;
+
+    public Action<AnimalPartData> OnPartPlaced;
 
     public AddObjectState(PartPlacementValidator validator, FreeformAttachment attachment, 
         PreviewController previewController, LayerMask partLayer,
@@ -28,7 +28,8 @@ public class AddObjectState : IState, IMakerState
     {
         _currentPart = data;
 
-        _previewController.ChangePreviewMesh(data);
+        if(_currentPart)
+            _previewController.ChangePreviewMesh(data);
     }
 
     public void ChangeRootPart(AnimalPart part)
@@ -38,7 +39,8 @@ public class AddObjectState : IState, IMakerState
 
     public void Start() 
     { 
-        _previewController.ToggleVisibility(true); 
+        if(_currentPart)
+            _previewController.ToggleVisibility(true); 
     }
 
     public void Update() { }
@@ -66,10 +68,11 @@ public class AddObjectState : IState, IMakerState
         if (!_validator.CanPlace(part))
         {
             _previewController.DoPing(PreviewController.Ping.WrongPlacement);
-            Object.Destroy(part.gameObject);
+            UnityEngine.Object.Destroy(part.gameObject);
             return;
         }
 
+        OnPartPlaced?.Invoke(_currentPart);
         InitializeNewPart(part, parent);
     }
 

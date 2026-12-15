@@ -3,15 +3,17 @@ using UnityEngine;
 
 public enum MakerState
 {
-    AddObject = 0,
-    RemoveObject = 1,
-    MoveObject = 2
+    Idle = 0,
+    AddObject = 1,
+    RemoveObject = 2,
+    MoveObject = 3
 }
 
 public class MakerStateMachine : AStateMachine
 {
     [SerializeField] private TextMeshProUGUI stateName;
 
+    public IdleState IdleState { get; private set; }
     public AddObjectState AddObjectState { get; private set; }
     public RemoveObjectState RemoveObjectState { get; private set; }
     public MoveObjectState MoveObjectState{ get; private set; }
@@ -21,6 +23,7 @@ public class MakerStateMachine : AStateMachine
         PreviewController previewController, LayerMask partLayer, 
         PartsHierarchy hierarchy)
     {
+        IdleState = new IdleState();
         AddObjectState = new AddObjectState(validator, attachment, previewController, partLayer, hierarchy);
         RemoveObjectState = new RemoveObjectState(hierarchy, partLayer);
         MoveObjectState = new MoveObjectState(raycaster, validator, hierarchy, partLayer);
@@ -37,6 +40,9 @@ public class MakerStateMachine : AStateMachine
 
         switch (state)
         {
+            case MakerState.Idle:
+                SwitchState(IdleState);
+                break;
             case MakerState.AddObject:
                 SwitchState(AddObjectState);
                 break;

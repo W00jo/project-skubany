@@ -12,4 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 93bf89916d73b264eb9995806ed4efce, type: 3}
   m_Name: AP_H Dog
   m_EditorClassIdentifier: Assembly-CSharp::AnimalPartData
-  Part: {fileID: 4713702898326729547, guid: 3b77495d56de9854cb297913f0d4742f, type: 3}
+  <Name>k__BackingField: Head Dog
+  <Part>k__BackingField: {fileID: 4713702898326729547, guid: 3b77495d56de9854cb297913f0d4742f, type: 3}
