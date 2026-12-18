@@ -11,6 +11,7 @@ public class AnimalMaker : MonoBehaviour
     [SerializeField] private AnimalPartData[] DEBUGpartsToAdd;
     [SerializeField] private MakerStateMachine stateMachine;
     [SerializeField] private LayerMask partLayer;
+    [SerializeField] private float rotationValueModifier = 1;
     
 
     private FreeformAttachment _attachment;
@@ -56,6 +57,9 @@ public class AnimalMaker : MonoBehaviour
         if (stateMachine.CurrentState is IMakerState makerState)
             makerState.EndAction();
     }
+
+    public void ModifyRotation(float value) 
+        => stateMachine.Dispatch<IChangeRotationActionReceiver>(receiver => receiver.ChangeRotation(rotationValueModifier * value));
 
     private void OnPartDataSelected(AnimalPartData partData)
     {

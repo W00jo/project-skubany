@@ -1,8 +1,10 @@
 using System;
 using UnityEngine;
 
-public class AddObjectState : IState, IMakerState
+public class AddObjectState : IState, IMakerState, IChangeRotationActionReceiver
 {
+    private const string ROTATE_ACTION_NAME = "Rotate Part";
+    
     private AnimalPartData _currentPart;
     private AnimalPart _rootPart;
     private readonly PartPlacementValidator _validator;
@@ -10,6 +12,7 @@ public class AddObjectState : IState, IMakerState
     private readonly PreviewController _previewController;
     private readonly LayerMask _partLayer;
     private readonly PartsHierarchy _parts;
+    private float _angleOffset;
 
     public Action<AnimalPartData> OnPartPlaced;
 
@@ -26,6 +29,7 @@ public class AddObjectState : IState, IMakerState
 
     public void ChangeCurrentPart(AnimalPartData data)
     {
+        _angleOffset = 0;
         _currentPart = data;
 
         if(_currentPart)
@@ -35,6 +39,12 @@ public class AddObjectState : IState, IMakerState
     public void ChangeRootPart(AnimalPart part)
     {
         _rootPart = part;
+    }
+
+    public void ChangeRotation(float value)
+    {
+        _angleOffset = (_angleOffset + value) % 360;
+        _previewController.AngleOffset = _angleOffset;
     }
 
     public void Start() 
@@ -58,7 +68,7 @@ public class AddObjectState : IState, IMakerState
         if (_currentPart == null)
             return;
 
-        _attachment.TryPlaceObject(_currentPart.Part, _partLayer, out var part, out var parent);
+        _attachment.TryPlaceObject(_currentPart.Part, _partLayer, _angleOffset, out var part, out var parent);
 
         if (!part)
             return;

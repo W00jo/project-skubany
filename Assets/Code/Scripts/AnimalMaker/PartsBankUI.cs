@@ -83,6 +83,7 @@ public class PartsBankUI : MonoBehaviour
         _selectedButton = null;
     }
 
+
     private void PrepareReferencesData()
     {
         _references.Clear();

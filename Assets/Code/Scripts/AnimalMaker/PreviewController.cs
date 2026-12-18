@@ -27,6 +27,8 @@ public class PreviewController : MonoBehaviour
     private LayerMask _partLayer;
     private WaitForSeconds _wait;
 
+    public float AngleOffset { get; set; }
+
     public void Initialize(FreeformAttachment attachment, PartPlacementValidator validator, LayerMask partLayer)
     {
         _attachment = attachment;
@@ -46,7 +48,7 @@ public class PreviewController : MonoBehaviour
     {
         while(true)
         {
-            if (_attachment.CheckPlacement(_partLayer, out var position, out var rotation))
+            if (_attachment.CheckPlacement(_partLayer, AngleOffset, out var position, out var rotation))
             {
                 partPreview.gameObject.SetActive(true);
                 UpdatePreview(position, rotation);

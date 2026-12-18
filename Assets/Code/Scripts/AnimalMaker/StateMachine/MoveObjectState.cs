@@ -5,8 +5,9 @@ using UnityEditor.PackageManager;
 using UnityEditor.Rendering;
 using UnityEngine;
 using UnityEngine.UIElements;
+using static UnityEngine.Rendering.DebugUI;
 
-public class MoveObjectState : IState, IMakerState
+public class MoveObjectState : IState, IMakerState, IChangeRotationActionReceiver
 {
     private const float DRAG_HEIGHT_ADDITION = 0.06f;
     
@@ -23,6 +24,7 @@ public class MoveObjectState : IState, IMakerState
     private AnimalPart _originalParent;
     private Vector3 _originalPosition;
     private Quaternion _originalRotation;
+    private float _angleOffset;
 
     public event Action<bool> OnCanPlaceStateChanged;
     public event Action OnDragEnd;
@@ -55,13 +57,15 @@ public class MoveObjectState : IState, IMakerState
 
     public void StartAction()
     {
-        _draggingPart = _raycaster.GetObject<AnimalPart>(_partsLayer, out _);
+        _draggingPart = _raycaster.GetObject<AnimalPart>(_partsLayer, out var hitInfo);
         _dragging = _draggingPart && _draggingPart.CanBeMoved && _hierarchy.GetChildrenCount(_draggingPart) == 0;
 
         if (!_dragging)
             return;
 
         GetOriginData();
+
+        var surfaceRotation = Quaternion.FromToRotation(Vector3.up, hitInfo.normal);
 
         _hierarchy.Remove(_draggingPart);
         _draggingPart.ToggleColliders(false);
@@ -76,7 +80,7 @@ public class MoveObjectState : IState, IMakerState
 
         _draggingPart.ToggleColliders(true);
 
-        if(parent)
+        if(false && parent)
         {
             PlacePart(hitInfo, parent);
 
@@ -129,5 +133,10 @@ public class MoveObjectState : IState, IMakerState
         _draggingPart.transform.SetParent(parent.transform, true);
 
         _hierarchy.Add(_draggingPart, parent, _children);
+    }
+
+    public void ChangeRotation(float value)
+    {
+        _angleOffset = (_angleOffset + value) % 360;
     }
 }

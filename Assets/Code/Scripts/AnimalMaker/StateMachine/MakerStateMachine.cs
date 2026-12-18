@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using UnityEngine;
 
@@ -27,6 +28,12 @@ public class MakerStateMachine : AStateMachine
         AddObjectState = new AddObjectState(validator, attachment, previewController, partLayer, hierarchy);
         RemoveObjectState = new RemoveObjectState(hierarchy, partLayer);
         MoveObjectState = new MoveObjectState(raycaster, validator, hierarchy, partLayer);
+    }
+
+    public void Dispatch<T>(Action<T> callback) where T : class
+    {
+        if (CurrentState is T inputHandler)
+            callback(inputHandler);
     }
 
 
