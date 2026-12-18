@@ -14,3 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AnimalPartData
   <Name>k__BackingField: Wings Demon 2
   <Part>k__BackingField: {fileID: 4713702898326729547, guid: d572c0671b740c3498f8cfa651285498, type: 3}
+  <SpeciesPoints>k__BackingField:
+    m_array:
+    - key: 9
+      value: 6

@@ -6,6 +6,7 @@ public class AnimalMaker : MonoBehaviour
 {
     [SerializeField] private PreviewController previewController;
     [SerializeField] private PartsBankController partsBank;
+    [SerializeField] private AnimalInfoController animalInfoController;
     [SerializeField] private MakerUI uiController;
     [SerializeField] private AnimalPart rootPart;
     [SerializeField] private AnimalPartData[] DEBUGpartsToAdd;
@@ -39,7 +40,7 @@ public class AnimalMaker : MonoBehaviour
             partsBank.AddPart(data, 10);
 
         partsBank.OnPartDataSelected += OnPartDataSelected;
-        stateMachine.AddObjectState.OnPartPlaced += partsBank.DecreaseAmount;
+        stateMachine.AddObjectState.OnPartPlaced += OnPartAdded;
         stateMachine.RemoveObjectState.OnPartDestroyed += OnPartDestroyed;
         
         stateMachine.AddObjectState.ChangeRootPart(rootPart);
@@ -69,11 +70,20 @@ public class AnimalMaker : MonoBehaviour
         stateMachine.SwitchTo(partData == null ? MakerState.Idle : MakerState.AddObject);
     }
 
+    private void OnPartAdded(AnimalPartData partData)
+    {
+        animalInfoController.AddInfo(partData.SpeciesPoints.ToDictionary());
+        
+        partsBank.DecreaseAmount(partData);
+    }
+
     private void OnPartDestroyed(AnimalPart animalPart)
     {
         var data = partsBank.FindData(animalPart);
         
         partsBank.IncreaseAmount(partsBank.FindData(animalPart));
+
+        animalInfoController.RemoveInfo(data.SpeciesPoints.ToDictionary());
 
         stateMachine.Dispatch<IPartDestroyedReceiver>(receiver => receiver.OnPartDestroyed(animalPart));
     }

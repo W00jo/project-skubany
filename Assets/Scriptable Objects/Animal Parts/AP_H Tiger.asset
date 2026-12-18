@@ -14,3 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AnimalPartData
   <Name>k__BackingField: Head Tiger
   <Part>k__BackingField: {fileID: 4713702898326729547, guid: 7e294ca9465b7884da296c415d0f422f, type: 3}
+  <SpeciesPoints>k__BackingField:
+    m_array:
+    - key: 8
+      value: 10

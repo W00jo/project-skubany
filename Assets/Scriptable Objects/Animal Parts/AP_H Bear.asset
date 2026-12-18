@@ -14,3 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AnimalPartData
   <Name>k__BackingField: Head Bear
   <Part>k__BackingField: {fileID: 4713702898326729547, guid: 756eda1ae94fd7f4a9f99d4162777904, type: 3}
+  <SpeciesPoints>k__BackingField:
+    m_array:
+    - key: 7
+      value: 10

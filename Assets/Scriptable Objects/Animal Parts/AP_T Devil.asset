@@ -14,3 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AnimalPartData
   <Name>k__BackingField: Tail Devil
   <Part>k__BackingField: {fileID: 4713702898326729547, guid: b5d97e06f94d77640b6e39611155577c, type: 3}
+  <SpeciesPoints>k__BackingField:
+    m_array:
+    - key: 3
+      value: 4
+    - key: 6
+      value: 2
