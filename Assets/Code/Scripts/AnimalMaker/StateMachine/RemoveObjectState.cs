@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -6,6 +7,8 @@ public class RemoveObjectState : IState, IMakerState
     private readonly PartsHierarchy _parts;
     private readonly Camera _main;
     private readonly LayerMask _partLayer;
+
+    public Action<AnimalPart> OnPartDestroyed;
 
     public RemoveObjectState(
         PartsHierarchy parts, LayerMask partsLayer)
@@ -48,9 +51,11 @@ public class RemoveObjectState : IState, IMakerState
     {
         var children = _parts.GetChildren(part);
 
+        OnPartDestroyed?.Invoke(part);
+        
         _parts.Remove(part);
 
-        Object.Destroy(part.gameObject);
+        UnityEngine.Object.Destroy(part.gameObject);
 
         RemoveChildrenParts(children);
     }

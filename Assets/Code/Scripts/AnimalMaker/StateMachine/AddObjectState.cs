@@ -27,6 +27,24 @@ public class AddObjectState : IState, IMakerState, IChangeRotationActionReceiver
         _parts = parts;
     }
 
+    public void Start()
+    {
+        if (_currentPart)
+            _previewController.ToggleVisibility(true);
+    }
+
+    public void Update() { }
+
+    public void End()
+    {
+        _previewController.ToggleVisibility(false);
+    }
+
+
+    public void StartAction() => PlaceNewPart();
+    public void EndAction() { }
+
+
     public void ChangeCurrentPart(AnimalPartData data)
     {
         _angleOffset = 0;
@@ -46,22 +64,6 @@ public class AddObjectState : IState, IMakerState, IChangeRotationActionReceiver
         _angleOffset = (_angleOffset + value) % 360;
         _previewController.AngleOffset = _angleOffset;
     }
-
-    public void Start() 
-    { 
-        if(_currentPart)
-            _previewController.ToggleVisibility(true); 
-    }
-
-    public void Update() { }
-
-    public void End() 
-    { 
-        _previewController.ToggleVisibility(false); 
-    }
-
-    public void StartAction() => PlaceNewPart();
-    public void EndAction() { }
 
     public void PlaceNewPart()
     {
@@ -99,5 +101,6 @@ public class AddObjectState : IState, IMakerState, IChangeRotationActionReceiver
         }
 
         part.name = $"P_{_parts.GetChildrenCount(parent)}-{parent.name}";
+        part.DataReference = _currentPart;
     }
 }

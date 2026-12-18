@@ -1,71 +1,81 @@
 using System;
 using System.Collections.Generic;
-using Unity.VisualScripting;
-using UnityEditor.PackageManager;
-using UnityEditor.Rendering;
 using UnityEngine;
-using UnityEngine.UIElements;
-using static UnityEngine.Rendering.DebugUI;
 
-public class MoveObjectState : IState, IMakerState, IChangeRotationActionReceiver
+public class MoveObjectState : IState, IMakerState, IChangeRotationActionReceiver, IPartDestroyedReceiver
 {
     private const float DRAG_HEIGHT_ADDITION = 0.06f;
+    private const int MAX_CHILDREN_ALLOWED = 0;
     
     private readonly ComponentRaycaster _raycaster;
     private readonly PartPlacementValidator _validator;
     private readonly PartsHierarchy _hierarchy;
     private readonly LayerMask _partsLayer;
+    private readonly Dictionary<AnimalPart, float> _angleOffsets;
 
     private bool _dragging;
     private bool _canBePlaced;
-    private Vector3 _lastValidHitPoint;
+    private Ray _lastValidRay;
     private IEnumerable<AnimalPart> _children;
     private AnimalPart _draggingPart;
     private AnimalPart _originalParent;
     private Vector3 _originalPosition;
     private Quaternion _originalRotation;
-    private float _angleOffset;
+    private Plane _dragPlane;
+    private float _currentAngleOffset;
 
     public event Action<bool> OnCanPlaceStateChanged;
     public event Action OnDragEnd;
 
     public MoveObjectState(ComponentRaycaster raycaster, PartPlacementValidator validator, PartsHierarchy hierarchy, LayerMask partsLayer)
     {
+        _angleOffsets = new Dictionary<AnimalPart, float>();
+        
         _raycaster = raycaster;
         _validator = validator;
         _hierarchy = hierarchy;
 
         _partsLayer = partsLayer;
-    }
-    
-    public void Update()
-    {
-        if (!_dragging || !_raycaster.CheckHit(_partsLayer, out var hitInfo))
-        {
-            return;
-        }
 
-        _lastValidHitPoint = hitInfo.point;
-
-        ObjectPlacer.FromRaycastWithParent(_draggingPart.transform, hitInfo, DRAG_HEIGHT_ADDITION);
-        CheckIfCanBePlaced();
+        CreateNewPlane();
     }
 
     public void Start() { }
 
     public void End() { }
 
+    public void Update()
+    {
+        if (!_dragging 
+            || (!_raycaster.CheckHitFromPlane(_dragPlane, _partsLayer, out var hitInfo) && !_raycaster.CheckHit(_partsLayer, out hitInfo)))
+            return;
+
+        _lastValidRay = new Ray(hitInfo.point + hitInfo.normal * 3, -hitInfo.normal);
+
+        ObjectPlacer.FromRaycastWithParent(_draggingPart.transform, hitInfo, DRAG_HEIGHT_ADDITION, _currentAngleOffset);
+        CheckIfCanBePlaced();
+    }
+    
+
     public void StartAction()
     {
         _draggingPart = _raycaster.GetObject<AnimalPart>(_partsLayer, out var hitInfo);
-        _dragging = _draggingPart && _draggingPart.CanBeMoved && _hierarchy.GetChildrenCount(_draggingPart) == 0;
+        _dragging = _draggingPart && _draggingPart.CanBeMoved && _hierarchy.GetChildrenCount(_draggingPart) <= MAX_CHILDREN_ALLOWED;
 
         if (!_dragging)
             return;
 
         GetOriginData();
 
-        var surfaceRotation = Quaternion.FromToRotation(Vector3.up, hitInfo.normal);
+        if(_angleOffsets.TryGetValue(_draggingPart, out var value))
+        {
+            _currentAngleOffset = value;
+        }
+        else
+        {
+            _angleOffsets.Add(_draggingPart, 0);
+            _currentAngleOffset = 0;
+        }
 
         _hierarchy.Remove(_draggingPart);
         _draggingPart.ToggleColliders(false);
@@ -76,13 +86,14 @@ public class MoveObjectState : IState, IMakerState, IChangeRotationActionReceive
         if (!_dragging)
             return;
 
-        var parent = _raycaster.GetObject<AnimalPart>(_lastValidHitPoint, _partsLayer, out var hitInfo);
+        var parent = _raycaster.GetObject<AnimalPart>(_lastValidRay, _partsLayer, out var hitInfo);
 
         _draggingPart.ToggleColliders(true);
+        _angleOffsets[_draggingPart] = _currentAngleOffset;
 
-        if(false && parent)
+        if(parent)
         {
-            PlacePart(hitInfo, parent);
+            PlacePart(hitInfo, parent, _currentAngleOffset);
 
             if (!_validator.CanPlace(_draggingPart))
             {    
@@ -97,6 +108,7 @@ public class MoveObjectState : IState, IMakerState, IChangeRotationActionReceive
         _dragging = false;
         OnDragEnd?.Invoke();
     }
+
 
     private void ResetDrag()
     {
@@ -126,9 +138,14 @@ public class MoveObjectState : IState, IMakerState, IChangeRotationActionReceive
         _children = _hierarchy.GetChildren(_draggingPart);
     }
 
-    private void PlacePart(RaycastHit hitInfo, AnimalPart parent)
+    private void CreateNewPlane()
     {
-        ObjectPlacer.FromRaycast(_draggingPart.transform, hitInfo);
+        _dragPlane = _raycaster.CreatePlane(_hierarchy.Root.transform.position);
+    }
+
+    private void PlacePart(RaycastHit hitInfo, AnimalPart parent, float angleOffset)
+    {
+        ObjectPlacer.FromRaycast(_draggingPart.transform, hitInfo, rotationOffset: angleOffset);
 
         _draggingPart.transform.SetParent(parent.transform, true);
 
@@ -137,6 +154,11 @@ public class MoveObjectState : IState, IMakerState, IChangeRotationActionReceive
 
     public void ChangeRotation(float value)
     {
-        _angleOffset = (_angleOffset + value) % 360;
+        _currentAngleOffset = (_currentAngleOffset + value) % 360;
+    }
+
+    public void OnPartDestroyed(AnimalPart animalPart)
+    {
+        _angleOffsets.Remove(animalPart);
     }
 }

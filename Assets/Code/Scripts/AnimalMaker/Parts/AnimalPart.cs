@@ -11,6 +11,8 @@ public class AnimalPart : MonoBehaviour
     [field: SerializeField] public List<MeshFilter> MeshFilters { get; private set; } = new();
     [field: SerializeField] public Collider[] Colliders { get; private set; }
 
+    public ScriptableObject DataReference { get; set; }
+
     public void ToggleColliders(bool active)
     {
         foreach(var c in Colliders)

@@ -40,6 +40,7 @@ public class AnimalMaker : MonoBehaviour
 
         partsBank.OnPartDataSelected += OnPartDataSelected;
         stateMachine.AddObjectState.OnPartPlaced += partsBank.DecreaseAmount;
+        stateMachine.RemoveObjectState.OnPartDestroyed += OnPartDestroyed;
         
         stateMachine.AddObjectState.ChangeRootPart(rootPart);
 
@@ -66,5 +67,14 @@ public class AnimalMaker : MonoBehaviour
         stateMachine.AddObjectState.ChangeCurrentPart(partData);
 
         stateMachine.SwitchTo(partData == null ? MakerState.Idle : MakerState.AddObject);
+    }
+
+    private void OnPartDestroyed(AnimalPart animalPart)
+    {
+        var data = partsBank.FindData(animalPart);
+        
+        partsBank.IncreaseAmount(partsBank.FindData(animalPart));
+
+        stateMachine.Dispatch<IPartDestroyedReceiver>(receiver => receiver.OnPartDestroyed(animalPart));
     }
 }

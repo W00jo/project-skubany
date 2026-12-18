@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class PartsBankController : MonoBehaviour
@@ -62,6 +63,14 @@ public class PartsBankController : MonoBehaviour
         }
     }
 
+    public void IncreaseAmount(AnimalPartData partData)
+    {
+        if (_partsAvailable.ContainsKey(partData))
+        {
+            _partsAvailable[partData].Value++;
+        }
+    }
+
     private void OnPartSelected(AnimalPartData partData)
     {
         OnPartDataSelected?.Invoke(partData);
@@ -74,4 +83,6 @@ public class PartsBankController : MonoBehaviour
 
         OnPartDataSelected?.Invoke(null);
     }
+
+    public AnimalPartData FindData(AnimalPart part) => _partsAvailable.Keys.FirstOrDefault(data => data == part.DataReference);
 }
