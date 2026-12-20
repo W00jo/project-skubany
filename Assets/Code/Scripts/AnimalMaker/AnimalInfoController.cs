@@ -1,11 +1,26 @@
 using System.Collections.Generic;
+using System.Diagnostics.Contracts;
 using UnityEngine;
 
 public class AnimalInfoController : MonoBehaviour
 {
+    public enum SpeciesInfoMode
+    {
+        Total = 0,
+        Percentage = 1
+    }
+    
     [SerializeField] private AnimalInfoUI uiController;
+    [SerializeField] private SpeciesInfoMode infoMode;
+    [SerializeField] private TextButton changeInfoModeButton;
     
     private readonly Dictionary<EAnimalSpecies, int> _speciesInfo = new();
+
+    private void Start()
+    {
+        changeInfoModeButton.onClick.AddListener(SwitchInfoMode);
+        UpdateButtonText();
+    }
 
     public void AddInfo(Dictionary<EAnimalSpecies, int> info)
     {
@@ -14,7 +29,7 @@ public class AnimalInfoController : MonoBehaviour
             AddSpeciesPower(spiecies, power);
         }
 
-        uiController.RefreshInfoText(_speciesInfo);
+        uiController.RefreshInfoText(_speciesInfo, infoMode);
     }
 
     public void RemoveInfo(Dictionary<EAnimalSpecies, int> info)
@@ -34,7 +49,7 @@ public class AnimalInfoController : MonoBehaviour
             _speciesInfo.Remove(s);
         }
 
-        uiController.RefreshInfoText(_speciesInfo);
+        uiController.RefreshInfoText(_speciesInfo, infoMode);
     }
 
     private void AddSpeciesPower(EAnimalSpecies species, int power)
@@ -47,5 +62,18 @@ public class AnimalInfoController : MonoBehaviour
         {
             _speciesInfo.Add(species, power);
         }
+    }
+
+    public void SwitchInfoMode()
+    {
+        infoMode = infoMode == SpeciesInfoMode.Total ? SpeciesInfoMode.Percentage : SpeciesInfoMode.Total;
+
+        uiController.RefreshInfoText(_speciesInfo, infoMode);
+        UpdateButtonText();
+    }
+
+    private void UpdateButtonText()
+    {
+        changeInfoModeButton.Text = infoMode == SpeciesInfoMode.Total ? "Switch to percentage" : "Switch to total";
     }
 }
