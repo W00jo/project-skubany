@@ -22,12 +22,12 @@ public class MakerStateMachine : AStateMachine
     public void Initialize(
         ComponentRaycaster raycaster, PartPlacementValidator validator, FreeformAttachment attachment, 
         PreviewController previewController, LayerMask partLayer, 
-        PartsHierarchy hierarchy)
+        PartsHierarchy hierarchy, PlacementRules placementRules)
     {
         IdleState = new IdleState();
-        AddObjectState = new AddObjectState(validator, attachment, previewController, partLayer, hierarchy);
+        AddObjectState = new AddObjectState(validator, attachment, previewController, partLayer, hierarchy, placementRules);
         RemoveObjectState = new RemoveObjectState(hierarchy, partLayer);
-        MoveObjectState = new MoveObjectState(raycaster, validator, hierarchy, partLayer);
+        MoveObjectState = new MoveObjectState(raycaster, validator, hierarchy, partLayer, placementRules);
     }
 
     public void Dispatch<T>(Action<T> callback) where T : class

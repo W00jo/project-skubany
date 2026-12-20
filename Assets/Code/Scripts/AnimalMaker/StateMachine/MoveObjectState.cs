@@ -10,6 +10,7 @@ public class MoveObjectState : IState, IMakerState, IChangeRotationActionReceive
     private readonly ComponentRaycaster _raycaster;
     private readonly PartPlacementValidator _validator;
     private readonly PartsHierarchy _hierarchy;
+    private readonly PlacementRules _placementRules;
     private readonly LayerMask _partsLayer;
     private readonly Dictionary<AnimalPart, float> _angleOffsets;
 
@@ -27,13 +28,16 @@ public class MoveObjectState : IState, IMakerState, IChangeRotationActionReceive
     public event Action<bool> OnCanPlaceStateChanged;
     public event Action OnDragEnd;
 
-    public MoveObjectState(ComponentRaycaster raycaster, PartPlacementValidator validator, PartsHierarchy hierarchy, LayerMask partsLayer)
+    public MoveObjectState(ComponentRaycaster raycaster, PartPlacementValidator validator, 
+        PartsHierarchy hierarchy, LayerMask partsLayer,
+        PlacementRules placementRules)
     {
         _angleOffsets = new Dictionary<AnimalPart, float>();
         
         _raycaster = raycaster;
         _validator = validator;
         _hierarchy = hierarchy;
+        _placementRules = placementRules;
 
         _partsLayer = partsLayer;
 
@@ -52,8 +56,8 @@ public class MoveObjectState : IState, IMakerState, IChangeRotationActionReceive
 
         _lastValidRay = new Ray(hitInfo.point + hitInfo.normal * 3, -hitInfo.normal);
 
+        CheckIfCanBePlaced(hitInfo);
         ObjectPlacer.FromRaycastWithParent(_draggingPart.transform, hitInfo, DRAG_HEIGHT_ADDITION, _currentAngleOffset);
-        CheckIfCanBePlaced();
     }
     
 
@@ -91,7 +95,7 @@ public class MoveObjectState : IState, IMakerState, IChangeRotationActionReceive
         _draggingPart.ToggleColliders(true);
         _angleOffsets[_draggingPart] = _currentAngleOffset;
 
-        if(parent)
+        if(parent && _placementRules.ValidParentVategory(_draggingPart.DataReference.Category, parent))
         {
             PlacePart(hitInfo, parent, _currentAngleOffset);
 
@@ -118,9 +122,16 @@ public class MoveObjectState : IState, IMakerState, IChangeRotationActionReceive
         _hierarchy.Add(_draggingPart, _originalParent, _children);
     }
 
-    private void CheckIfCanBePlaced()
+    private void CheckIfCanBePlaced(RaycastHit hitInfo)
     {
         var canPlace = _validator.CanPlace(_draggingPart);
+
+        var parent = _raycaster.GetObject<AnimalPart>(_lastValidRay, _partsLayer, out var hit);
+
+        if (parent)
+            canPlace &= _placementRules.ValidParentVategory(_draggingPart.DataReference.Category, parent);
+        else
+            canPlace = false;
 
         if (canPlace != _canBePlaced)
         {

@@ -10,6 +10,7 @@ public class AddObjectState : IState, IMakerState, IChangeRotationActionReceiver
     private readonly PartPlacementValidator _validator;
     private readonly FreeformAttachment _attachment;
     private readonly PreviewController _previewController;
+    private readonly PlacementRules _placementRules;
     private readonly LayerMask _partLayer;
     private readonly PartsHierarchy _parts;
     private float _angleOffset;
@@ -18,13 +19,14 @@ public class AddObjectState : IState, IMakerState, IChangeRotationActionReceiver
 
     public AddObjectState(PartPlacementValidator validator, FreeformAttachment attachment, 
         PreviewController previewController, LayerMask partLayer,
-        PartsHierarchy parts)
+        PartsHierarchy parts, PlacementRules placementRules)
     {
         _validator = validator;
         _attachment = attachment;
         _previewController = previewController;
         _partLayer = partLayer;
         _parts = parts;
+        _placementRules = placementRules;
     }
 
     public void Start()
@@ -77,7 +79,7 @@ public class AddObjectState : IState, IMakerState, IChangeRotationActionReceiver
 
         part.ToggleMeshRenderers(false);
 
-        if (!_validator.CanPlace(part))
+        if (!_validator.CanPlace(part) || !_placementRules.ValidParentVategory(_currentPart.Category, parent))
         {
             _previewController.DoPing(PreviewController.Ping.WrongPlacement);
             UnityEngine.Object.Destroy(part.gameObject);

@@ -496,7 +496,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6412217144147096055, guid: 40a95400e9a50e64984a508393f8cfdd, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.25
+      value: 0.375
       objectReference: {fileID: 0}
     - target: {fileID: 6412217144147096055, guid: 40a95400e9a50e64984a508393f8cfdd, type: 3}
       propertyPath: m_LocalRotation.w
@@ -602,4 +602,4 @@ CapsuleCollider:
   m_Radius: 0.25
   m_Height: 0.8
   m_Direction: 1
-  m_Center: {x: 0, y: 0.2, z: 0}
+  m_Center: {x: 0, y: 0.3, z: 0}

@@ -7,8 +7,10 @@ public class AnimalMaker : MonoBehaviour
     [SerializeField] private PreviewController previewController;
     [SerializeField] private PartsBankController partsBank;
     [SerializeField] private AnimalInfoController animalInfoController;
+    [SerializeField] private PlacementRules placementRules;
+    [SerializeField] private Transform rootParent;
     [SerializeField] private MakerUI uiController;
-    [SerializeField] private AnimalPart rootPart;
+    [SerializeField] private AnimalPartData rootPart;
     [SerializeField] private AnimalPartData[] DEBUGpartsToAdd;
     [SerializeField] private MakerStateMachine stateMachine;
     [SerializeField] private LayerMask partLayer;
@@ -19,19 +21,23 @@ public class AnimalMaker : MonoBehaviour
     private PartPlacementValidator _validator;
     private ComponentRaycaster _raycaster;
     private readonly PartsHierarchy _hierarchy = new();
+    private AnimalPart _root;
 
     private void Awake()
     {
         _raycaster = new ComponentRaycaster();
         _attachment = new FreeformAttachment(_raycaster);
         _validator = new PartPlacementValidator(16, partLayer);
-
-        _hierarchy.Add(rootPart, null);
     }
 
     private void Start()
     {
-        stateMachine.Initialize(_raycaster, _validator, _attachment, previewController, partLayer, _hierarchy);
+        _root = Instantiate(rootPart.Part, rootParent);
+        _root.name = "Root";
+        _root.DataReference = rootPart;
+        _hierarchy.Add(_root, null);
+
+        stateMachine.Initialize(_raycaster, _validator, _attachment, previewController, partLayer, _hierarchy, placementRules);
         previewController.Initialize(_attachment, _validator, partLayer);
         uiController.Initialize(stateMachine.MoveObjectState);
         partsBank.Initialize();
@@ -43,7 +49,7 @@ public class AnimalMaker : MonoBehaviour
         stateMachine.AddObjectState.OnPartPlaced += OnPartAdded;
         stateMachine.RemoveObjectState.OnPartDestroyed += OnPartDestroyed;
         
-        stateMachine.AddObjectState.ChangeRootPart(rootPart);
+        stateMachine.AddObjectState.ChangeRootPart(_root);
 
         stateMachine.SwitchTo(MakerState.AddObject);
     }

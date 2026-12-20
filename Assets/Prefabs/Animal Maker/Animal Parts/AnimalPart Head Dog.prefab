@@ -122,7 +122,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8751446628579484068, guid: 40a95400e9a50e64984a508393f8cfdd, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.050000012
+      value: 0.137
       objectReference: {fileID: 0}
     - target: {fileID: 8751446628579484068, guid: 40a95400e9a50e64984a508393f8cfdd, type: 3}
       propertyPath: m_LocalPosition.z
@@ -188,7 +188,7 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.2
+  m_Radius: 0.15
   m_Height: 0.2
   m_Direction: 1
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Center: {x: 0, y: 0.1, z: 0}

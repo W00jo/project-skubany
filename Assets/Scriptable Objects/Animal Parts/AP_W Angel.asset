@@ -13,4 +13,7 @@ MonoBehaviour:
   m_Name: AP_W Angel
   m_EditorClassIdentifier: Assembly-CSharp::AnimalPartData
   <Name>k__BackingField: Wings Angel
+  <Category>k__BackingField: 4
   <Part>k__BackingField: {fileID: 4713702898326729547, guid: 50c1ae921181fe84783a72cb1c35f826, type: 3}
+  <SpeciesPoints>k__BackingField:
+    m_array: []

@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: AP_L  1
   m_EditorClassIdentifier: Assembly-CSharp::AnimalPartData
   <Name>k__BackingField: Leg 1
+  <Category>k__BackingField: 2
   <Part>k__BackingField: {fileID: 4713702898326729547, guid: 4844e24842606b243a3e964b6823a2ef, type: 3}
   <SpeciesPoints>k__BackingField:
     m_array:

@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: AP_W Demon 1
   m_EditorClassIdentifier: Assembly-CSharp::AnimalPartData
   <Name>k__BackingField: Wings Demon 1
+  <Category>k__BackingField: 4
   <Part>k__BackingField: {fileID: 4713702898326729547, guid: addaa428169b93d4b80a6ac2814a75e5, type: 3}
   <SpeciesPoints>k__BackingField:
     m_array:

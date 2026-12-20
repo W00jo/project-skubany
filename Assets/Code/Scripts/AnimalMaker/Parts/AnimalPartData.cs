@@ -4,6 +4,7 @@ using UnityEngine;
 public class AnimalPartData : ScriptableObject
 {
     [field: SerializeField] public string Name { get; private set; }
+    [field: SerializeField] public EPartCategory Category { get; private set; }
     [field: SerializeField] public AnimalPart Part { get; private set; }
     [field: SerializeField] public SDictionary<EAnimalSpecies, int> SpeciesPoints { get; private set; }
 

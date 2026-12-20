@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: AP_H Dog
   m_EditorClassIdentifier: Assembly-CSharp::AnimalPartData
   <Name>k__BackingField: Head Dog
+  <Category>k__BackingField: 1
   <Part>k__BackingField: {fileID: 4713702898326729547, guid: 3b77495d56de9854cb297913f0d4742f, type: 3}
   <SpeciesPoints>k__BackingField:
     m_array:
