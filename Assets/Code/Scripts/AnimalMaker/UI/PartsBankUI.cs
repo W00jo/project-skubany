@@ -25,8 +25,10 @@ public class PartsBankUI : MonoBehaviour
 
     private readonly List<PartDataReferece> _references = new ();
     private readonly Dictionary<AnimalPartData, PartButton> _usedButtons = new();
+    private FilterData _filterData;
 
     private Dictionary<AnimalPartData, Val<int>> _partsAvailable;
+    private Dictionary<AnimalPartData, Val<int>> _filteredParts;
     private ObjectPool<PartButton> _buttonsPool;
     private PartButton _selectedButton;
 
@@ -34,18 +36,22 @@ public class PartsBankUI : MonoBehaviour
 
     private void Awake()
     {
-        _buttonsPool = new ObjectPool<PartButton>(partDataButtonPrefab, 0, 100, buttonsList);
+        _buttonsPool = new ObjectPool<PartButton>(partDataButtonPrefab, 0, 100, buttonsList, new PoolSettings() {hideFlags = HideFlags.None });
     }
 
-    public void Initialize(Dictionary<AnimalPartData, Val<int>> partsAvailable)
+    public void Initialize(Dictionary<AnimalPartData, Val<int>> partsAvailable, FilterData filterData)
     {
         _partsAvailable = partsAvailable;
+        _filterData = filterData;
+
+        _filterData.OnDataChanged += RefreshView;
 
         RefreshView();
     }
 
     public void RefreshView()
     {
+        UpdateFilters();
         PrepareReferencesData();
 
         _usedButtons.Clear();
@@ -88,7 +94,7 @@ public class PartsBankUI : MonoBehaviour
     {
         _references.Clear();
         
-        foreach(var (data, amount) in _partsAvailable)
+        foreach(var (data, amount) in _filteredParts)
         {
             _references.Add(new PartDataReferece(data, amount));
         }
@@ -103,5 +109,31 @@ public class PartsBankUI : MonoBehaviour
         _selectedButton.SetAsSelected();
 
         OnPartSelected?.Invoke(partData);
+    }
+
+    public void UpdateFilters()
+    {
+        var filters = CreateFilters();
+
+        _filteredParts = _partsAvailable
+            .Where(kvp => filters.All(filter => filter(kvp.Key)))
+            .ToDictionary(kvp => kvp.Key, kvp => kvp.Value);
+    }
+
+    private List<Func<AnimalPartData, bool>> CreateFilters()
+    {
+        var filters = new List<Func<AnimalPartData, bool>>();
+
+        if (_filterData.speciesFilter.filterSet.Count > 0)
+        {
+            filters.Add(data => data.SpeciesPoints.Keys.Any(_filterData.speciesFilter.filterSet.Contains));
+        }
+
+        if (_filterData.partCategoriesFilter.filterSet.Count > 0)
+        {
+            filters.Add(data => _filterData.partCategoriesFilter.filterSet.Contains(data.Category));
+        }
+
+        return filters;
     }
 }

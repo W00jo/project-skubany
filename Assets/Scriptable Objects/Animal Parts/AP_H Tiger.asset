@@ -19,3 +19,7 @@ MonoBehaviour:
     m_array:
     - key: 8
       value: 10
+    - key: 4
+      value: 10
+    - key: 5
+      value: 10

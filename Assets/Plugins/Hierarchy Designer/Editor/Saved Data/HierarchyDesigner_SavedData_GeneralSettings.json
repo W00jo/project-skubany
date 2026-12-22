@@ -9,8 +9,8 @@
     "EnableHierarchyRows": true,
     "EnableHierarchyLines": true,
     "EnableHierarchyButtons": true,
-    "EnableHeaderUtilities": true,
-    "EnableMajorShortcuts": true,
+    "EnableHeaderUtilities": false,
+    "EnableMajorShortcuts": false,
     "DisableHierarchyDesignerDuringPlayMode": true,
     "ExcludeFolderProperties": true,
     "ExcludedComponents": [

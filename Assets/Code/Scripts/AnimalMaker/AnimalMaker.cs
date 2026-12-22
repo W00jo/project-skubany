@@ -6,6 +6,7 @@ public class AnimalMaker : MonoBehaviour
 {
     [SerializeField] private PreviewController previewController;
     [SerializeField] private PartsBankController partsBank;
+    [SerializeField] private FiltersController filtersController;
     [SerializeField] private AnimalInfoController animalInfoController;
     [SerializeField] private PlacementRules placementRules;
     [SerializeField] private Transform rootParent;
@@ -40,7 +41,8 @@ public class AnimalMaker : MonoBehaviour
         stateMachine.Initialize(_raycaster, _validator, _attachment, previewController, partLayer, _hierarchy, placementRules);
         previewController.Initialize(_attachment, _validator, partLayer);
         uiController.Initialize(stateMachine.MoveObjectState);
-        partsBank.Initialize();
+        filtersController.Initialize();
+        partsBank.Initialize(filtersController.FilterData);
 
         foreach(var data in DEBUGpartsToAdd)
             partsBank.AddPart(data, 10);

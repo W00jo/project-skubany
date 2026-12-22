@@ -1,0 +1,42 @@
+SkyboxMaker : Cœur bleu
+Skybox gratuite faite avec SkyboxMaker : https://skyboxmaker.com/fr/
+
+FICHIERS
+blue-core_8k.png : panorama 8192 x 4096 (équirectangulaire 2:1), PNG 8 bits. C'est le fond du ciel.
+faces/blue-core_px.png à _nz.png : les 6 faces du cube, 2048 x 2048, convention OpenGL (+X, -X, +Y, -Y, +Z, -Z).
+blue-core_2k.hdr : panorama HDR 2048 x 1024 (Radiance), linéaire. Il sert à l'éclairage de la scène et aux reflets.
+
+GODOT 4
+Sur le WorldEnvironment : Environment > Background > Mode = Sky.
+Sky > Sky Material = nouveau PanoramaSkyMaterial, puis Panorama = blue-core_8k.png.
+Le PNG est déjà tonemappé : mettez Tonemap > Mode sur Linear.
+
+UNITY
+Dans l'Inspector de blue-core_8k.png : Texture Shape = Cube, Mapping = Latitude-Longitude Layout, Max Size = 8192.
+Créez un matériau avec le shader Skybox/Cubemap et glissez-y la texture.
+Window > Rendering > Lighting > Environment > Skybox Material = ce matériau.
+
+UNREAL ENGINE 5
+Importez blue-core_2k.hdr : Unreal en fait une TextureCube.
+Placez un HDRI Backdrop et choisissez cette texture : elle éclaire la scène.
+Pour un fond net, appliquez blue-core_8k.png à une sphère de ciel avec un matériau Unlit.
+
+BLENDER
+World > Surface > Color > Environment Texture, puis ouvrez blue-core_8k.png.
+Pour un éclairage plus juste, ouvrez blue-core_2k.hdr à la place.
+
+ROBLOX
+Les faces de 2048 px sont acceptées par Roblox.
+px > SkyboxRt, nx > SkyboxLf, pz > SkyboxBk, nz > SkyboxFt.
+py > SkyboxUp, tournée de 90° dans le sens des aiguilles d'une montre.
+ny > SkyboxDn, tournée de 90° dans l'autre sens.
+Le guide complet : https://skyboxmaker.com/fr/guides/skybox-roblox
+
+EN 16K
+Ouvrez cette skybox dans l'éditeur : https://skyboxmaker.com/fr/editeur?ciel=coeur-bleu
+Tant qu'elle n'est pas modifiée, l'export va jusqu'en 16K, gratuitement et sans compte.
+
+LICENCE
+Usage libre, commercial compris : jeux, vidéos, rendus, applications.
+Citer SkyboxMaker n'est pas obligatoire.
+Interdit : revendre ou redistribuer ces fichiers tels quels, seuls ou dans un pack de ressources.

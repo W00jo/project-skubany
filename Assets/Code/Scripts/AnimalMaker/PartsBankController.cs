@@ -11,9 +11,9 @@ public class PartsBankController : MonoBehaviour
 
     public event Action<AnimalPartData> OnPartDataSelected;
 
-    public void Initialize()
+    public void Initialize(FilterData filterData)
     {
-        uiController.Initialize(_partsAvailable);
+        uiController.Initialize(_partsAvailable, filterData);
 
         uiController.OnPartSelected += OnPartSelected;
     }
