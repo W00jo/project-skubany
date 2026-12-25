@@ -69,8 +69,8 @@ MonoBehaviour:
 
     [2] Opcja druga'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 354c4e0ae6e964e01aa0ba9fdc710ad3, type: 2}
+  m_sharedMaterial: {fileID: 819195220053338613, guid: 354c4e0ae6e964e01aa0ba9fdc710ad3, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -475,8 +475,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: '[E / Spacja] Dalej'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 354c4e0ae6e964e01aa0ba9fdc710ad3, type: 2}
+  m_sharedMaterial: {fileID: 819195220053338613, guid: 354c4e0ae6e964e01aa0ba9fdc710ad3, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -633,8 +633,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "Wielkie\u015B mi uczyni\u0142a pustki w domu moim..."
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 354c4e0ae6e964e01aa0ba9fdc710ad3, type: 2}
+  m_sharedMaterial: {fileID: 819195220053338613, guid: 354c4e0ae6e964e01aa0ba9fdc710ad3, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -974,8 +974,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Patyczak
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 354c4e0ae6e964e01aa0ba9fdc710ad3, type: 2}
+  m_sharedMaterial: {fileID: 819195220053338613, guid: 354c4e0ae6e964e01aa0ba9fdc710ad3, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

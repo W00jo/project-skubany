@@ -484,8 +484,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: '[E] Porozmawiaj'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 354c4e0ae6e964e01aa0ba9fdc710ad3, type: 2}
+  m_sharedMaterial: {fileID: 819195220053338613, guid: 354c4e0ae6e964e01aa0ba9fdc710ad3, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -628,6 +628,7 @@ GameObject:
   - component: {fileID: 6618852283658422737}
   - component: {fileID: 7365321701583752871}
   - component: {fileID: 32939849354716094}
+  - component: {fileID: 6743046856539136243}
   m_Layer: 12
   m_Name: CharacterController
   m_TagString: Player
@@ -1043,6 +1044,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CharacterAudioController
   cameraController: {fileID: 8604688089181487489}
   movementController: {fileID: 506838381339507986}
+--- !u!114 &6743046856539136243
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3293019761967297597}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89f36d50edffe4f91a61db7bd6264d5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PickableOutlineController
+  interactionController: {fileID: 5616853881846074249}
+  outlineMaskMaterial: {fileID: 2100000, guid: 2a6495c6836b04acf9e7e5b421b35810, type: 2}
+  outlineShellMaterial: {fileID: 2100000, guid: 05514c98e5fbf4955b51760bbb9e07d7, type: 2}
 --- !u!1 &3460323928628014556
 GameObject:
   m_ObjectHideFlags: 0

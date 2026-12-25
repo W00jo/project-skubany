@@ -7,6 +7,7 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.TextCore.LowLevel;
 using UnityEngine.UI;
 
 public static class BestiaryAndQuestsSetup
@@ -19,8 +20,21 @@ public static class BestiaryAndQuestsSetup
     private const string TemplateGraphPath = "Assets/DialogNodeBasedSystem/DialogGraphs/ClientQuestTemplate.asset";
     private const string StickmanPrefabPath = "Assets/Prefabs/NPC/StickmanNPC.prefab";
     private const string QuestNpcPrefabPath = "Assets/Prefabs/NPC/QuestClientNPC.prefab";
+    private const string WorldBubblePrefabPath = "Assets/Prefabs/UI/WorldDialogueBubble.prefab";
+    private const string CharacterControllerPrefabPath = "Assets/Code/Scripts/CharacterController/CharacterController.prefab";
     private const string GreyboxScenePath = "Assets/Scenes/GreyboxScene.unity";
-    private const string DefaultFontPath = "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset";
+    private const string SourceTtfPath = "Assets/TextMesh Pro/Fonts/LiberationSans.ttf";
+    private const string LegacyFontPath = "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset";
+    private const string DefaultFontPath = "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans PL SDF.asset";
+    private const string TmpSettingsPath = "Assets/TextMesh Pro/Resources/TMP Settings.asset";
+    private const string OutlineMaskMatPath = "Assets/Materials/Greybox/Pickable_OutlineMask.mat";
+    private const string OutlineShellMatPath = "Assets/Materials/Greybox/Pickable_OutlineShell.mat";
+
+    [MenuItem("Tools/Project Skubany/0. Generate Polish TMP Font & Pickable Outline")]
+    public static void MenuGeneratePolishFontAndOutline()
+    {
+        Debug.Log(CreatePolishFontAndOutlineAssets());
+    }
 
     [MenuItem("Tools/Project Skubany/1. Create Bestiary & Quest Assets")]
     public static void MenuCreateAllAssets()
@@ -232,6 +246,22 @@ public static class BestiaryAndQuestsSetup
         if (baitHoldController == null)
         {
             baitHoldController = playerGo.AddComponent<BaitHoldController>();
+        }
+
+        // Wire PickableOutlineController on Player
+        var outlineMaskMat = AssetDatabase.LoadAssetAtPath<Material>(OutlineMaskMatPath);
+        var outlineShellMat = AssetDatabase.LoadAssetAtPath<Material>(OutlineShellMatPath);
+        var outlineController = playerGo.GetComponent<PickableOutlineController>();
+        if (outlineController == null)
+        {
+            outlineController = playerGo.AddComponent<PickableOutlineController>();
+        }
+        {
+            var ocSo = new SerializedObject(outlineController);
+            ocSo.FindProperty("interactionController").objectReferenceValue = playerGo.GetComponent<InteractionController>();
+            ocSo.FindProperty("outlineMaskMaterial").objectReferenceValue = outlineMaskMat;
+            ocSo.FindProperty("outlineShellMaterial").objectReferenceValue = outlineShellMat;
+            ocSo.ApplyModifiedPropertiesWithoutUndo();
         }
 
         var mainCameraT = playerGo.transform.Find("Main Camera");
@@ -979,6 +1009,197 @@ public static class BestiaryAndQuestsSetup
                 Object.DestroyImmediate(root);
             }
         }
+    }
+
+    public static string CreatePolishFontAndOutlineAssets()
+    {
+        var sb = new StringBuilder();
+
+        // 1. Build static Polish-enabled TMP_FontAsset from LiberationSans.ttf
+        var sourceFont = AssetDatabase.LoadAssetAtPath<Font>(SourceTtfPath);
+        if (sourceFont == null)
+            return "ERROR: LiberationSans.ttf not found at " + SourceTtfPath;
+
+        if (AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(DefaultFontPath) != null)
+        {
+            AssetDatabase.DeleteAsset(DefaultFontPath);
+        }
+
+        var polishCharsSb = new StringBuilder();
+        for (int c = 32; c <= 126; c++) polishCharsSb.Append((char)c);
+        polishCharsSb.Append("ĄĆĘŁŃÓŚŹŻąćęłńóśźż");
+        polishCharsSb.Append("¡¢£¤¥§¨©ª«¬®¯°±²³´µ¶·¸¹º»¼½¾¿×÷");
+        polishCharsSb.Append("ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÔÕÖØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòôõöøùúûüýþÿ");
+        polishCharsSb.Append("–—‘’“”„•…€™≥≤□");
+        string fullCharset = polishCharsSb.ToString();
+
+        var plFont = TMP_FontAsset.CreateFontAsset(
+            sourceFont,
+            58,
+            6,
+            GlyphRenderMode.SDFAA,
+            1024,
+            1024,
+            AtlasPopulationMode.Dynamic,
+            true);
+
+        if (plFont == null)
+            return "ERROR: TMP_FontAsset.CreateFontAsset returned null.";
+
+        plFont.name = "LiberationSans PL SDF";
+        plFont.TryAddCharacters(fullCharset, out string missingChars);
+        plFont.ReadFontAssetDefinition();
+
+        // Bake atlas cleanly and lock to Static so runtime never mutates/dirties the asset
+        plFont.atlasPopulationMode = AtlasPopulationMode.Static;
+        plFont.isMultiAtlasTexturesEnabled = false;
+
+        AssetDatabase.CreateAsset(plFont, DefaultFontPath);
+
+        if (plFont.atlasTexture != null)
+        {
+            plFont.atlasTexture.name = "LiberationSans PL SDF Atlas";
+            AssetDatabase.AddObjectToAsset(plFont.atlasTexture, plFont);
+        }
+
+        if (plFont.material != null)
+        {
+            plFont.material.name = "LiberationSans PL SDF Material";
+            if (plFont.atlasTexture != null)
+                plFont.material.mainTexture = plFont.atlasTexture;
+            AssetDatabase.AddObjectToAsset(plFont.material, plFont);
+        }
+
+        EditorUtility.SetDirty(plFont);
+
+        // 2. Wire LiberationSans PL SDF into TMP Settings & legacy LiberationSans SDF fallback
+        var tmpSettings = AssetDatabase.LoadAssetAtPath<TMP_Settings>(TmpSettingsPath);
+        if (tmpSettings != null)
+        {
+            var tsSo = new SerializedObject(tmpSettings);
+            tsSo.FindProperty("m_defaultFontAsset").objectReferenceValue = plFont;
+            var fbProp = tsSo.FindProperty("m_fallbackFontAssets");
+            if (fbProp != null)
+            {
+                bool alreadyPresent = false;
+                for (int i = 0; i < fbProp.arraySize; i++)
+                {
+                    if (fbProp.GetArrayElementAtIndex(i).objectReferenceValue == plFont)
+                    {
+                        alreadyPresent = true;
+                        break;
+                    }
+                }
+                if (!alreadyPresent)
+                {
+                    fbProp.InsertArrayElementAtIndex(0);
+                    fbProp.GetArrayElementAtIndex(0).objectReferenceValue = plFont;
+                }
+            }
+            tsSo.ApplyModifiedPropertiesWithoutUndo();
+            EditorUtility.SetDirty(tmpSettings);
+        }
+
+        var legacyFont = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(LegacyFontPath);
+        if (legacyFont != null)
+        {
+            if (legacyFont.fallbackFontAssetTable == null)
+                legacyFont.fallbackFontAssetTable = new List<TMP_FontAsset>();
+
+            legacyFont.fallbackFontAssetTable.RemoveAll(f => f == null || f == plFont);
+            legacyFont.fallbackFontAssetTable.Insert(0, plFont);
+            EditorUtility.SetDirty(legacyFont);
+        }
+
+        // 3. Assign Polish font directly in WorldDialogueBubble.prefab & CharacterController.prefab
+        int updatedBubbleTexts = UpdatePrefabFonts(WorldBubblePrefabPath, plFont);
+        int updatedPlayerTexts = UpdatePrefabFonts(CharacterControllerPrefabPath, plFont);
+
+        // 4. Create Outline Mask & Shell Materials
+        EnsureFolder(MaterialsFolder);
+        var maskShader = Shader.Find("ProjectSkubany/URP/OutlineMask");
+        var shellShader = Shader.Find("ProjectSkubany/URP/OutlineShell");
+        if (maskShader == null || shellShader == null)
+            return "ERROR: Outline shaders not found! mask=" + (maskShader != null) + " shell=" + (shellShader != null);
+
+        var maskMat = AssetDatabase.LoadAssetAtPath<Material>(OutlineMaskMatPath);
+        if (maskMat == null)
+        {
+            maskMat = new Material(maskShader);
+            AssetDatabase.CreateAsset(maskMat, OutlineMaskMatPath);
+        }
+        else
+        {
+            maskMat.shader = maskShader;
+        }
+        EditorUtility.SetDirty(maskMat);
+
+        var shellMat = AssetDatabase.LoadAssetAtPath<Material>(OutlineShellMatPath);
+        if (shellMat == null)
+        {
+            shellMat = new Material(shellShader);
+            AssetDatabase.CreateAsset(shellMat, OutlineShellMatPath);
+        }
+        else
+        {
+            shellMat.shader = shellShader;
+        }
+        shellMat.SetColor("_OutlineColor", new Color(1.0f, 0.84f, 0.34f, 1.0f));
+        shellMat.SetFloat("_OutlineWidth", 0.015f);
+        shellMat.SetFloat("_PulseSpeed", 3.2f);
+        shellMat.SetFloat("_PulseAmplitude", 0.10f);
+        EditorUtility.SetDirty(shellMat);
+
+        // Also wire PickableOutlineController directly into CharacterController.prefab so all scenes get it!
+        using (var prefabScope = new PrefabUtility.EditPrefabContentsScope(CharacterControllerPrefabPath))
+        {
+            var root = prefabScope.prefabContentsRoot;
+            var oc = root.GetComponent<PickableOutlineController>() ?? root.AddComponent<PickableOutlineController>();
+            var ocSo = new SerializedObject(oc);
+            ocSo.FindProperty("interactionController").objectReferenceValue = root.GetComponent<InteractionController>();
+            ocSo.FindProperty("outlineMaskMaterial").objectReferenceValue = maskMat;
+            ocSo.FindProperty("outlineShellMaterial").objectReferenceValue = shellMat;
+            ocSo.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        AssetDatabase.SaveAssets();
+        AssetDatabase.Refresh();
+
+        // Reload and verify every single Polish diacritic exists directly in static atlas!
+        var reloaded = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(DefaultFontPath);
+        string verifyPolish = "ĄĆĘŁŃÓŚŹŻąćęłńóśźż–—";
+        var missingVerify = new StringBuilder();
+        foreach (char ch in verifyPolish)
+        {
+            if (reloaded == null || !reloaded.HasCharacter(ch, false, false))
+                missingVerify.Append(ch);
+        }
+
+        sb.AppendLine($"PolishFont created: {DefaultFontPath}");
+        sb.AppendLine($"Atlas: {reloaded?.atlasTexture?.width}x{reloaded?.atlasTexture?.height}, mode={reloaded?.atlasPopulationMode}, glyphs={reloaded?.glyphTable?.Count}");
+        sb.AppendLine($"Missing during bake: '{missingChars}' | Missing on reload check (Polish): '{missingVerify}'");
+        sb.AppendLine($"Updated TMP texts -> WorldDialogueBubble: {updatedBubbleTexts}, CharacterController: {updatedPlayerTexts}");
+        sb.AppendLine($"Outline materials ready: {OutlineMaskMatPath}, {OutlineShellMatPath}");
+        return sb.ToString();
+    }
+
+    private static int UpdatePrefabFonts(string prefabPath, TMP_FontAsset fontAsset)
+    {
+        if (string.IsNullOrEmpty(prefabPath) || fontAsset == null)
+            return 0;
+
+        int updated = 0;
+        using (var scope = new PrefabUtility.EditPrefabContentsScope(prefabPath))
+        {
+            var texts = scope.prefabContentsRoot.GetComponentsInChildren<TMP_Text>(true);
+            foreach (var t in texts)
+            {
+                t.font = fontAsset;
+                EditorUtility.SetDirty(t);
+                updated++;
+            }
+        }
+        return updated;
     }
 
     private static void EnsureFolder(string path)
