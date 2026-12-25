@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4a54b291e6c4467eb61d0edf406fb21, type: 3}
+  m_Name: Quest_Bazyliszek
+  m_EditorClassIdentifier: Assembly-CSharp::QuestData
+  questId: quest_bazyliszek
+  clientDisplayName: "Roztrz\u0119siony Gospodarz"
+  targetMonster: {fileID: 11400000, guid: dd370ddee74514f6fa0856e6450cce4b, type: 2}
+  overrideSuccessThreshold: 0
+  customSuccessThresholdPercent: 70
+  customDialogGraphOverride: {fileID: 11400000, guid: 2b2de045385cd4139b4e318e6baffa26, type: 2}
+  npcTintColor: {r: 0.56, g: 0.74, b: 0.42, a: 1}

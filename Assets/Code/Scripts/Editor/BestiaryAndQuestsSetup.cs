@@ -18,6 +18,7 @@ public static class BestiaryAndQuestsSetup
     private const string MaterialsFolder = "Assets/Materials/Greybox";
 
     private const string TemplateGraphPath = "Assets/DialogNodeBasedSystem/DialogGraphs/ClientQuestTemplate.asset";
+    private const string BazyliszekGraphPath = "Assets/DialogNodeBasedSystem/DialogGraphs/QuestBazyliszekDialogue.asset";
     private const string StickmanPrefabPath = "Assets/Prefabs/NPC/StickmanNPC.prefab";
     private const string QuestNpcPrefabPath = "Assets/Prefabs/NPC/QuestClientNPC.prefab";
     private const string WorldBubblePrefabPath = "Assets/Prefabs/UI/WorldDialogueBubble.prefab";
@@ -124,17 +125,45 @@ public static class BestiaryAndQuestsSetup
                 new PartCategoryRequirement { category = EPartCategory.Tail, mustHave = false, minCount = 1, weight = 1.0f }
             });
 
+        var monsterBazyliszek = ConfigureMonster(
+            $"{BestiaryFolder}/Monster_Bazyliszek.asset",
+            "bazyliszek",
+            "Bazyliszek",
+            "Młody gad wykluwający się z czarnego jaja bez żółtka w ciemnych, wilgotnych piwnicach i kurnikach. Zdradza go jednoczesne pianie koguta i syczenie węża oraz przeraźliwe spojrzenie, od którego ofiary „kamienieją”. Poluje na małe gryzonie i ptactwo; źle reaguje na własne odbicie.",
+            70f,
+            new[]
+            {
+                new SpeciesPointRequirement { species = EAnimalSpecies.Duck, minPoints = 8, maxPoints = 14, tolerance = 0f, weight = 2.5f },
+                new SpeciesPointRequirement { species = EAnimalSpecies.Goose, minPoints = 6, maxPoints = 12, tolerance = 0f, weight = 2.0f }
+            },
+            new[]
+            {
+                new PartCategoryRequirement { category = EPartCategory.Wings, mustHave = true, minCount = 1, weight = 1.5f },
+                new PartCategoryRequirement { category = EPartCategory.Head, mustHave = true, minCount = 1, weight = 1.0f },
+                new PartCategoryRequirement { category = EPartCategory.Leg, mustHave = true, minCount = 1, weight = 1.0f }
+            });
+
         var database = LoadOrCreateAsset<BestiaryDatabase>($"{BestiaryFolder}/BestiaryDatabase.asset");
         {
             var so = new SerializedObject(database);
             var prop = so.FindProperty("monsters");
-            prop.arraySize = 3;
-            prop.GetArrayElementAtIndex(0).objectReferenceValue = monster1;
-            prop.GetArrayElementAtIndex(1).objectReferenceValue = monster2;
-            prop.GetArrayElementAtIndex(2).objectReferenceValue = monster3;
+            prop.arraySize = 4;
+            prop.GetArrayElementAtIndex(0).objectReferenceValue = monsterBazyliszek;
+            prop.GetArrayElementAtIndex(1).objectReferenceValue = monster1;
+            prop.GetArrayElementAtIndex(2).objectReferenceValue = monster2;
+            prop.GetArrayElementAtIndex(3).objectReferenceValue = monster3;
             so.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(database);
         }
+
+        var baitBazyliszek = ConfigureBait(
+            $"{BaitsFolder}/Bait_Bazyliszek.asset",
+            "bait_bazyliszek",
+            "Ptasia Przynęta",
+            "Przynęta z cechami ptactwa (Kaczka + Gęś, głowa, nogi, skrzydła) — idealna na Bazyliszka.",
+            new Color(0.92f, 0.78f, 0.24f, 1f),
+            new[] { apRoot, apDog, apLeg, apWAngel },
+            new[] { (EAnimalSpecies.Duck, 10), (EAnimalSpecies.Goose, 8) });
 
         var bait1 = ConfigureBait(
             $"{BaitsFolder}/Bait_Potwor1.asset",
@@ -168,20 +197,23 @@ public static class BestiaryAndQuestsSetup
             new Color(0.62f, 0.58f, 0.65f, 1f),
             new[] { apRoot, apDog, apLeg, apWAngel });
 
-        ConfigureQuest($"{QuestsFolder}/Quest_Potwor1.asset", "quest_potwor_1", "Klient #1", monster1, new Color(0.84f, 0.67f, 0.44f, 1f));
-        ConfigureQuest($"{QuestsFolder}/Quest_Potwor2.asset", "quest_potwor_2", "Klient #2", monster2, new Color(0.42f, 0.72f, 0.68f, 1f));
-        ConfigureQuest($"{QuestsFolder}/Quest_Potwor3.asset", "quest_potwor_3", "Klient #3", monster3, new Color(0.76f, 0.48f, 0.48f, 1f));
-
         var graph = BuildTemplateDialogGraph();
+        var bazyliszekGraph = BuildBazyliszekDialogGraph();
+
+        ConfigureQuest($"{QuestsFolder}/Quest_Bazyliszek.asset", "quest_bazyliszek", "Roztrzęsiony Gospodarz", monsterBazyliszek, new Color(0.56f, 0.74f, 0.42f, 1f), bazyliszekGraph);
+        ConfigureQuest($"{QuestsFolder}/Quest_Potwor1.asset", "quest_potwor_1", "Klient #1", monster1, new Color(0.84f, 0.67f, 0.44f, 1f), null);
+        ConfigureQuest($"{QuestsFolder}/Quest_Potwor2.asset", "quest_potwor_2", "Klient #2", monster2, new Color(0.42f, 0.72f, 0.68f, 1f), null);
+        ConfigureQuest($"{QuestsFolder}/Quest_Potwor3.asset", "quest_potwor_3", "Klient #3", monster3, new Color(0.76f, 0.48f, 0.48f, 1f), null);
+
         BuildQuestNpcPrefab(graph);
 
         AssetDatabase.SaveAssets();
         AssetDatabase.Refresh();
 
         var sb = new StringBuilder();
-        sb.AppendLine("=== BAIT EVALUATOR 3x4 VERIFICATION MATRIX ===");
-        var monsters = new[] { monster1, monster2, monster3 };
-        var baits = new[] { bait1, bait2, bait3, baitWeak };
+        sb.AppendLine("=== BAIT EVALUATOR 4x5 VERIFICATION MATRIX ===");
+        var monsters = new[] { monsterBazyliszek, monster1, monster2, monster3 };
+        var baits = new[] { baitBazyliszek, bait1, bait2, bait3, baitWeak };
         foreach (var m in monsters)
         {
             sb.AppendLine($"[{m.MonsterName}] (threshold {m.SuccessThresholdPercent}%):");
@@ -208,10 +240,12 @@ public static class BestiaryAndQuestsSetup
         var questNpcPrefabGo = AssetDatabase.LoadAssetAtPath<GameObject>(QuestNpcPrefabPath);
         var questNpcPrefab = questNpcPrefabGo != null ? questNpcPrefabGo.GetComponent<QuestNpcController>() : null;
 
+        var questBazyliszek = AssetDatabase.LoadAssetAtPath<QuestData>($"{QuestsFolder}/Quest_Bazyliszek.asset");
         var quest1 = AssetDatabase.LoadAssetAtPath<QuestData>($"{QuestsFolder}/Quest_Potwor1.asset");
         var quest2 = AssetDatabase.LoadAssetAtPath<QuestData>($"{QuestsFolder}/Quest_Potwor2.asset");
         var quest3 = AssetDatabase.LoadAssetAtPath<QuestData>($"{QuestsFolder}/Quest_Potwor3.asset");
 
+        var baitBazyliszek = AssetDatabase.LoadAssetAtPath<BaitData>($"{BaitsFolder}/Bait_Bazyliszek.asset");
         var bait1 = AssetDatabase.LoadAssetAtPath<BaitData>($"{BaitsFolder}/Bait_Potwor1.asset");
         var bait2 = AssetDatabase.LoadAssetAtPath<BaitData>($"{BaitsFolder}/Bait_Potwor2.asset");
         var bait3 = AssetDatabase.LoadAssetAtPath<BaitData>($"{BaitsFolder}/Bait_Potwor3.asset");
@@ -219,8 +253,8 @@ public static class BestiaryAndQuestsSetup
         var fontAsset = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(DefaultFontPath);
 
         if (database == null || templateGraph == null || questNpcPrefab == null ||
-            quest1 == null || quest2 == null || quest3 == null ||
-            bait1 == null || bait2 == null || bait3 == null || baitWeak == null)
+            questBazyliszek == null || quest1 == null || quest2 == null || quest3 == null ||
+            baitBazyliszek == null || bait1 == null || bait2 == null || bait3 == null || baitWeak == null)
         {
             return "ERROR: Required ScriptableObjects or QuestClientNPC prefab missing. Run CreateAllAssetsAndVerify first.";
         }
@@ -361,16 +395,17 @@ public static class BestiaryAndQuestsSetup
             qmSo.FindProperty("nextClientDelay").floatValue = 1.5f;
 
             var listProp = qmSo.FindProperty("questQueue");
-            listProp.arraySize = 3;
-            listProp.GetArrayElementAtIndex(0).objectReferenceValue = quest1;
-            listProp.GetArrayElementAtIndex(1).objectReferenceValue = quest2;
-            listProp.GetArrayElementAtIndex(2).objectReferenceValue = quest3;
+            listProp.arraySize = 4;
+            listProp.GetArrayElementAtIndex(0).objectReferenceValue = questBazyliszek;
+            listProp.GetArrayElementAtIndex(1).objectReferenceValue = quest1;
+            listProp.GetArrayElementAtIndex(2).objectReferenceValue = quest2;
+            listProp.GetArrayElementAtIndex(3).objectReferenceValue = quest3;
             qmSo.ApplyModifiedPropertiesWithoutUndo();
         }
 
-        // 5. Build TestBaitStation (Workbench + 4 Test Baits inside Cottage along LeftWall)
+        // 5. Build TestBaitStation (Workbench + 5 Test Baits inside Cottage along LeftWall)
         DestroyRootIfExists("TestBaitStation");
-        BuildTestBaitStation(new[] { bait1, bait2, bait3, baitWeak }, fontAsset);
+        BuildTestBaitStation(new[] { baitBazyliszek, bait1, bait2, bait3, baitWeak }, fontAsset);
 
         // 6. Build BestiaryCanvas (Two-Column Bestiary UI toggled by 'B', closed by 'Esc')
         DestroyRootIfExists("BestiaryCanvas");
@@ -397,13 +432,13 @@ public static class BestiaryAndQuestsSetup
         tableRoot.transform.SetParent(stationRoot.transform, false);
         tableRoot.transform.position = new Vector3(-2.15f, 0.16f, 2.25f);
 
-        CreateStyledCube(tableRoot.transform, "TableTop", new Vector3(0f, 0.76f, 0f), new Vector3(0.88f, 0.08f, 3.0f), woodMat, true);
-        CreateStyledCube(tableRoot.transform, "Leg_FL", new Vector3(-0.36f, 0.36f, -1.36f), new Vector3(0.08f, 0.72f, 0.08f), woodMat, true);
-        CreateStyledCube(tableRoot.transform, "Leg_FR", new Vector3(0.36f, 0.36f, -1.36f), new Vector3(0.08f, 0.72f, 0.08f), woodMat, true);
-        CreateStyledCube(tableRoot.transform, "Leg_BL", new Vector3(-0.36f, 0.36f, 1.36f), new Vector3(0.08f, 0.72f, 0.08f), woodMat, true);
-        CreateStyledCube(tableRoot.transform, "Leg_BR", new Vector3(0.36f, 0.36f, 1.36f), new Vector3(0.08f, 0.72f, 0.08f), woodMat, true);
+        CreateStyledCube(tableRoot.transform, "TableTop", new Vector3(0f, 0.76f, 0f), new Vector3(0.88f, 0.08f, 3.65f), woodMat, true);
+        CreateStyledCube(tableRoot.transform, "Leg_FL", new Vector3(-0.36f, 0.36f, -1.68f), new Vector3(0.08f, 0.72f, 0.08f), woodMat, true);
+        CreateStyledCube(tableRoot.transform, "Leg_FR", new Vector3(0.36f, 0.36f, -1.68f), new Vector3(0.08f, 0.72f, 0.08f), woodMat, true);
+        CreateStyledCube(tableRoot.transform, "Leg_BL", new Vector3(-0.36f, 0.36f, 1.68f), new Vector3(0.08f, 0.72f, 0.08f), woodMat, true);
+        CreateStyledCube(tableRoot.transform, "Leg_BR", new Vector3(0.36f, 0.36f, 1.68f), new Vector3(0.08f, 0.72f, 0.08f), woodMat, true);
 
-        float[] zPositions = { 1.15f, 1.88f, 2.62f, 3.35f };
+        float[] zPositions = { 0.85f, 1.55f, 2.25f, 2.95f, 3.65f };
         for (int i = 0; i < baits.Length && i < zPositions.Length; i++)
         {
             var data = baits[i];
@@ -649,31 +684,31 @@ public static class BestiaryAndQuestsSetup
         thresholdText.rectTransform.offsetMin = new Vector2(26f, -98f);
         thresholdText.rectTransform.offsetMax = new Vector2(-26f, -68f);
 
-        var descText = CreateTmp("DescriptionText", rightCol, fontAsset, "Opis potwora...", 20f, FontStyles.Normal, new Color(0.88f, 0.91f, 0.95f, 1f), TextAlignmentOptions.TopLeft);
+        var descText = CreateTmp("DescriptionText", rightCol, fontAsset, "Opis potwora...", 18f, FontStyles.Normal, new Color(0.88f, 0.91f, 0.95f, 1f), TextAlignmentOptions.TopLeft);
         descText.textWrappingMode = TextWrappingModes.Normal;
         descText.rectTransform.anchorMin = new Vector2(0f, 1f);
         descText.rectTransform.anchorMax = new Vector2(1f, 1f);
         descText.rectTransform.pivot = new Vector2(0.5f, 1f);
-        descText.rectTransform.offsetMin = new Vector2(26f, -196f);
-        descText.rectTransform.offsetMax = new Vector2(-26f, -108f);
+        descText.rectTransform.offsetMin = new Vector2(26f, -228f);
+        descText.rectTransform.offsetMax = new Vector2(-26f, -104f);
 
         // Thin Divider
         var divider = CreateUiRect("Divider", rightCol);
         divider.anchorMin = new Vector2(0f, 1f);
         divider.anchorMax = new Vector2(1f, 1f);
         divider.pivot = new Vector2(0.5f, 1f);
-        divider.offsetMin = new Vector2(26f, -206f);
-        divider.offsetMax = new Vector2(-26f, -204f);
+        divider.offsetMin = new Vector2(26f, -238f);
+        divider.offsetMax = new Vector2(-26f, -236f);
         var divImg = divider.gameObject.AddComponent<Image>();
         divImg.color = new Color(0.28f, 0.34f, 0.42f, 0.7f);
 
-        var reqText = CreateTmp("RequirementsText", rightCol, fontAsset, "Wymagania...", 20f, FontStyles.Normal, new Color(0.93f, 0.95f, 0.98f, 1f), TextAlignmentOptions.TopLeft);
+        var reqText = CreateTmp("RequirementsText", rightCol, fontAsset, "Wymagania...", 18f, FontStyles.Normal, new Color(0.93f, 0.95f, 0.98f, 1f), TextAlignmentOptions.TopLeft);
         reqText.textWrappingMode = TextWrappingModes.Normal;
         reqText.lineSpacing = 4f;
         reqText.rectTransform.anchorMin = new Vector2(0f, 0f);
         reqText.rectTransform.anchorMax = new Vector2(1f, 1f);
-        reqText.rectTransform.offsetMin = new Vector2(26f, 18f);
-        reqText.rectTransform.offsetMax = new Vector2(-26f, -218f);
+        reqText.rectTransform.offsetMin = new Vector2(26f, 16f);
+        reqText.rectTransform.offsetMax = new Vector2(-26f, -248f);
 
         // Wire BestiaryUI SerializedFields
         var so = new SerializedObject(bestiaryUI);
@@ -796,6 +831,202 @@ public static class BestiaryAndQuestsSetup
         return graph;
     }
 
+    private static DialogNodeGraph BuildBazyliszekDialogGraph()
+    {
+        const string heardIntroCondition = "Quest_Bazyliszek_HeardIntro";
+
+        if (AssetDatabase.LoadAssetAtPath<DialogNodeGraph>(BazyliszekGraphPath) != null)
+        {
+            AssetDatabase.DeleteAsset(BazyliszekGraphPath);
+        }
+
+        var graph = ScriptableObject.CreateInstance<DialogNodeGraph>();
+        AssetDatabase.CreateAsset(graph, BazyliszekGraphPath);
+
+        T AddNode<T>(string nodeName, Rect rect) where T : Node
+        {
+            var n = ScriptableObject.CreateInstance<T>();
+            n.Initialise(rect, nodeName, graph);
+            graph.nodesList.Add(n);
+            AssetDatabase.AddObjectToAsset(n, graph);
+            return n;
+        }
+
+        // Entry router: first visit plays full story intro; return visits go straight to hub
+        var nEntryChoice = AddNode<ChoiceNode>("Choice_HeardIntro", new Rect(40, 260, 220, 130));
+        ConfigureSingleChoice(nEntryChoice, heardIntroCondition, "1");
+
+        // --- First Visit Intro ---
+        var nIntro1 = AddNode<SentenceNode>("Sentence_Intro_Krawczyk", new Rect(320, 60, 300, 180));
+        nIntro1.SetCharacterName("{NPC_NAME}");
+        nIntro1.SetSentenceText("Panie krawczyku! Ratuj pan, na miłość boską!\nSąsiad rzucił urok na mój kurnik - mówię panu, czysta czarna magia!");
+
+        var nIntroAns = AddNode<AnswerNode>("Answer_Intro_Reaction", new Rect(660, 60, 240, 160));
+        nIntroAns.answers = new List<AnswerData>
+        {
+            new AnswerData { answer = "Jestem szewcem, nie krawczykiem. Co się stało?" },
+            new AnswerData { answer = "Zostaw uroki sąsiada. Opowiedz, co widziałeś." }
+        };
+        nIntroAns.CalculateAmountOfAnswers();
+
+        var nIntro2 = AddNode<SentenceNode>("Sentence_Intro_Egg", new Rect(940, 60, 300, 190));
+        nIntro2.SetCharacterName("{NPC_NAME}");
+        nIntro2.SetSentenceText("Szewc, krawczyk - jeden czort, byle pan pomógł!\nJedna z moich kur zniosła czarne jajo bez żółtka... i to w ciemnej, wilgotnej piwnicy!");
+
+        var nIntro3 = AddNode<SentenceNode>("Sentence_Intro_Scream", new Rect(1280, 60, 300, 210));
+        nIntro3.SetCharacterName("{NPC_NAME}");
+        nIntro3.SetSentenceText("Wczoraj wieczorem coś tam jakby zapiało i zasyczało jednocześnie, po czym spojrzało na mnie tak przeraźliwie, żem aż skamieniał!\nNie czułem się tak przerażony nawet po spotkaniu teściowej!");
+
+        var nSetHeardIntro = AddNode<SetNode>("Set_HeardIntro", new Rect(1620, 60, 220, 120));
+        ConfigureSingleSet(nSetHeardIntro, heardIntroCondition, 1);
+
+        // --- Return Visit Greeting ---
+        var nReturnGreeting = AddNode<SentenceNode>("Sentence_Return", new Rect(320, 420, 300, 180));
+        nReturnGreeting.SetCharacterName("{NPC_NAME}");
+        nReturnGreeting.SetSentenceText("Panie szewcu... krawczyku! Masz już jakąś przynętę na to licho z piwnicy?\nJeśli chcesz, mogę powtórzyć, co widziałem.");
+
+        // --- Main Hub Answers ---
+        var nMainHub = AddNode<AnswerNode>("Answer_MainHub", new Rect(940, 360, 260, 250));
+        nMainHub.answers = new List<AnswerData>
+        {
+            new AnswerData
+            {
+                answer = "Oddaj przynętę ({HELD_BAIT})",
+                showOnCondition = true,
+                conditionName = QuestNpcController.ConditionHasBait,
+                conditionValue = 1,
+                comparisonType = ComparisonType.Equal
+            },
+            new AnswerData
+            {
+                answer = "Dopytaj o poszlaki (zignoruj uroki sąsiada)"
+            },
+            new AnswerData
+            {
+                answer = "Odeślij gospodarza"
+            },
+            new AnswerData
+            {
+                answer = "Sprawdzę Bestiariusz [B] i wrócę (Anuluj)"
+            }
+        };
+        nMainHub.CalculateAmountOfAnswers();
+
+        // --- Deduction Sub-menu ---
+        var nDeductionAnswers = AddNode<AnswerNode>("Answer_Deduction", new Rect(1280, 560, 260, 220));
+        nDeductionAnswers.answers = new List<AnswerData>
+        {
+            new AnswerData { answer = "Gdzie dokładnie było to czarne jajo?" },
+            new AnswerData { answer = "Jakie dźwięki wydawało to stworzenie?" },
+            new AnswerData { answer = "Co się stało, gdy na ciebie spojrzało?" },
+            new AnswerData { answer = "Wróć do decyzji" }
+        };
+        nDeductionAnswers.CalculateAmountOfAnswers();
+
+        var nClueCellar = AddNode<SentenceNode>("Sentence_Clue_Cellar", new Rect(1620, 440, 300, 180));
+        nClueCellar.SetCharacterName("{NPC_NAME}");
+        nClueCellar.SetSentenceText("W samej głębi piwnicy pod kurnikiem - ciemno tam i wilgotno jak w studni.\nKura zniosła tam czarne jajo całkiem bez żółtka!");
+
+        var nClueSound = AddNode<SentenceNode>("Sentence_Clue_Sound", new Rect(1620, 640, 300, 180));
+        nClueSound.SetCharacterName("{NPC_NAME}");
+        nClueSound.SetSentenceText("To było nieludzkie! Zapiało jak kogut i zasyczało jak gad w tej samej chwili!\nAż mnie ciarki przeszły!");
+
+        var nClueGaze = AddNode<SentenceNode>("Sentence_Clue_Gaze", new Rect(1620, 840, 300, 190));
+        nClueGaze.SetCharacterName("{NPC_NAME}");
+        nClueGaze.SetSentenceText("Spojrzało tak przeraźliwie, żem dosłownie skamieniał - gorzej niż przy teściowej!\nA w piwnicy zniknęły myszy i dwa młode kurczaki.");
+
+        // --- Bait Evaluation Branch ---
+        var nTriggerEval = AddNode<TriggerNode>("Trigger_EvaluateBait", new Rect(1280, 260, 250, 130));
+        ConfigureSingleTrigger(nTriggerEval, QuestNpcController.TriggerEvaluateBait);
+
+        var nChoiceEval = AddNode<ChoiceNode>("Choice_EvalSuccess", new Rect(1580, 260, 220, 130));
+        ConfigureSingleChoice(nChoiceEval, QuestNpcController.ConditionEvalSuccess, "1");
+
+        var nSuccess = AddNode<SentenceNode>("Sentence_Success", new Rect(1860, 140, 300, 190));
+        nSuccess.SetCharacterName("{NPC_NAME}");
+        nSuccess.SetSentenceText("Bóg zapłać, panie krawczyku! Dopasowanie: {MATCH_PERCENT}%!\nTaka przynęta na pewno wywabi tę gadzinę z piwnicy. Kurnik uratowany - bywaj zdrów!");
+
+        var nResetOnSuccess = AddNode<SetNode>("Set_ResetIntro_Success", new Rect(2200, 140, 220, 120));
+        ConfigureSingleSet(nResetOnSuccess, heardIntroCondition, 0);
+
+        var nTriggerComplete = AddNode<TriggerNode>("Trigger_CompleteQuest", new Rect(2460, 140, 250, 130));
+        ConfigureSingleTrigger(nTriggerComplete, QuestNpcController.TriggerCompleteQuest);
+
+        var nFailure = AddNode<SentenceNode>("Sentence_Failure", new Rect(1860, 340, 300, 200));
+        nFailure.SetCharacterName("{NPC_NAME}");
+        nFailure.SetSentenceText("Hmm... tylko {MATCH_PERCENT}% dopasowania (wymagane {THRESHOLD}%).\nUwagi: {FEEDBACK}.\nTo chyba nie na to licho... Sprawdź w Bestiariuszu [B], ja zaczekam!");
+
+        // --- Dismiss Branch ---
+        var nDismissed = AddNode<SentenceNode>("Sentence_Dismissed", new Rect(1280, 880, 300, 170));
+        nDismissed.SetCharacterName("{NPC_NAME}");
+        nDismissed.SetSentenceText("Trudno... to chyba teściową do tej piwnicy ześlę, może licho samo ucieknie. Bywaj!");
+
+        var nResetOnDismiss = AddNode<SetNode>("Set_ResetIntro_Dismiss", new Rect(1620, 1060, 220, 120));
+        ConfigureSingleSet(nResetOnDismiss, heardIntroCondition, 0);
+
+        var nTriggerDismiss = AddNode<TriggerNode>("Trigger_DismissClient", new Rect(1880, 1060, 250, 130));
+        ConfigureSingleTrigger(nTriggerDismiss, QuestNpcController.TriggerDismissClient);
+
+        // Wire graph connections
+        nEntryChoice.positiveResultChildNode = nReturnGreeting;
+        nEntryChoice.negativeResultChildNode = nIntro1;
+        nEntryChoice.SaveNode();
+
+        nIntro1.ChildNodes = new List<Node> { nIntroAns };
+        nIntroAns.ChildNodes = new List<Node> { nIntro2, nIntro2 };
+        nIntro2.ChildNodes = new List<Node> { nIntro3 };
+        nIntro3.ChildNodes = new List<Node> { nSetHeardIntro };
+        nSetHeardIntro.ChildNodes = new List<Node> { nMainHub };
+
+        nReturnGreeting.ChildNodes = new List<Node> { nMainHub };
+
+        nMainHub.ChildNodes = new List<Node> { nTriggerEval, nDeductionAnswers, nDismissed };
+        nDeductionAnswers.ChildNodes = new List<Node> { nClueCellar, nClueSound, nClueGaze, nMainHub };
+        nClueCellar.ChildNodes = new List<Node> { nMainHub };
+        nClueSound.ChildNodes = new List<Node> { nMainHub };
+        nClueGaze.ChildNodes = new List<Node> { nMainHub };
+
+        nTriggerEval.ChildNodes = new List<Node> { nChoiceEval };
+        nChoiceEval.positiveResultChildNode = nSuccess;
+        nChoiceEval.negativeResultChildNode = nFailure;
+        nChoiceEval.SaveNode();
+
+        nSuccess.ChildNodes = new List<Node> { nResetOnSuccess };
+        nResetOnSuccess.ChildNodes = new List<Node> { nTriggerComplete };
+        nTriggerComplete.ChildNodes = new List<Node>();
+        nFailure.ChildNodes = new List<Node>();
+
+        nDismissed.ChildNodes = new List<Node> { nResetOnDismiss };
+        nResetOnDismiss.ChildNodes = new List<Node> { nTriggerDismiss };
+        nTriggerDismiss.ChildNodes = new List<Node>();
+
+        EditorUtility.SetDirty(graph);
+        foreach (var node in graph.nodesList)
+        {
+            EditorUtility.SetDirty(node);
+        }
+
+        return graph;
+    }
+
+    private static void ConfigureSingleChoice(ChoiceNode node, string conditionName, string requiredValue)
+    {
+        var so = new SerializedObject(node);
+        so.FindProperty("amountOfConditions").intValue = 1;
+        so.ApplyModifiedPropertiesWithoutUndo();
+        node.conditionNames[0] = conditionName;
+        node.conditionValues[0] = requiredValue;
+    }
+
+    private static void ConfigureSingleSet(SetNode node, string conditionName, int value)
+    {
+        var so = new SerializedObject(node);
+        so.FindProperty("amountOfParameters").intValue = 1;
+        so.ApplyModifiedPropertiesWithoutUndo();
+        node.conditionNames[0] = conditionName;
+        node.conditionValues[0] = value;
+    }
+
     private static void ConfigureSingleTrigger(TriggerNode node, string triggerName)
     {
         var so = new SerializedObject(node);
@@ -889,7 +1120,14 @@ public static class BestiaryAndQuestsSetup
         return m;
     }
 
-    private static BaitData ConfigureBait(string path, string id, string displayName, string desc, Color color, AnimalPartData[] parts)
+    private static BaitData ConfigureBait(
+        string path,
+        string id,
+        string displayName,
+        string desc,
+        Color color,
+        AnimalPartData[] parts,
+        (EAnimalSpecies species, int points)[] bonusPoints = null)
     {
         var b = LoadOrCreateAsset<BaitData>(path);
         var so = new SerializedObject(b);
@@ -901,12 +1139,26 @@ public static class BestiaryAndQuestsSetup
         pProp.arraySize = parts.Length;
         for (int i = 0; i < parts.Length; i++)
             pProp.GetArrayElementAtIndex(i).objectReferenceValue = parts[i];
+
+        var bonusArrayProp = so.FindProperty("bonusSpeciesPoints.m_array");
+        if (bonusArrayProp != null)
+        {
+            int count = bonusPoints != null ? bonusPoints.Length : 0;
+            bonusArrayProp.arraySize = count;
+            for (int i = 0; i < count; i++)
+            {
+                var el = bonusArrayProp.GetArrayElementAtIndex(i);
+                el.FindPropertyRelative("key").enumValueIndex = (int)bonusPoints[i].species;
+                el.FindPropertyRelative("value").intValue = bonusPoints[i].points;
+            }
+        }
+
         so.ApplyModifiedPropertiesWithoutUndo();
         EditorUtility.SetDirty(b);
         return b;
     }
 
-    private static QuestData ConfigureQuest(string path, string id, string clientName, MonsterData target, Color tint)
+    private static QuestData ConfigureQuest(string path, string id, string clientName, MonsterData target, Color tint, DialogNodeGraph customGraphOverride = null)
     {
         var q = LoadOrCreateAsset<QuestData>(path);
         var so = new SerializedObject(q);
@@ -915,7 +1167,7 @@ public static class BestiaryAndQuestsSetup
         so.FindProperty("targetMonster").objectReferenceValue = target;
         so.FindProperty("overrideSuccessThreshold").boolValue = false;
         so.FindProperty("customSuccessThresholdPercent").floatValue = 70f;
-        so.FindProperty("customDialogGraphOverride").objectReferenceValue = null;
+        so.FindProperty("customDialogGraphOverride").objectReferenceValue = customGraphOverride;
         so.FindProperty("npcTintColor").colorValue = tint;
         so.ApplyModifiedPropertiesWithoutUndo();
         EditorUtility.SetDirty(q);

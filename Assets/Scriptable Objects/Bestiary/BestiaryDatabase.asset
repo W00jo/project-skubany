@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: BestiaryDatabase
   m_EditorClassIdentifier: Assembly-CSharp::BestiaryDatabase
   monsters:
+  - {fileID: 11400000, guid: dd370ddee74514f6fa0856e6450cce4b, type: 2}
   - {fileID: 11400000, guid: 003a307f320d54c5086c419848fa12f9, type: 2}
   - {fileID: 11400000, guid: f1f0306dae35344ef9b1c05cab35d1ee, type: 2}
   - {fileID: 11400000, guid: 7ab89c143225e4bd2971714ba4caa51d, type: 2}

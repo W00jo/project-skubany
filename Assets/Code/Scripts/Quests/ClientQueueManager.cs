@@ -47,6 +47,7 @@ public class ClientQueueManager : MonoBehaviour
         }
 
         Instance = this;
+        ChoiceManager.ClearAllValues();
     }
 
     private void OnDestroy()

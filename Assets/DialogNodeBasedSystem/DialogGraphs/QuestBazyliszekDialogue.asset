@@ -1,0 +1,881 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-9086875774119194284
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00208d336d4ea47c3bcfaf43f48908b9, type: 3}
+  m_Name: Sentence_Dismissed
+  m_EditorClassIdentifier: Assembly-CSharp::cherrydev.SentenceNode
+  connectedNodesList: []
+  nodeGraph: {fileID: 11400000}
+  rect:
+    serializedVersion: 2
+    x: 1280
+    y: 880
+    width: 300
+    height: 170
+  isDragging: 0
+  isSelected: 0
+  ChildNodes:
+  - {fileID: 6046208752376805660}
+  sentence:
+    characterName: '{NPC_NAME}'
+    text: "Trudno... to chyba te\u015Bciow\u0105 do tej piwnicy ze\u015Bl\u0119,
+      mo\u017Ce licho samo ucieknie. Bywaj!"
+    characterSprite: {fileID: 0}
+  isExternalFunc: 0
+  externalFunctionName: 
+--- !u!114 &-8045522022699467007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00208d336d4ea47c3bcfaf43f48908b9, type: 3}
+  m_Name: Sentence_Clue_Gaze
+  m_EditorClassIdentifier: Assembly-CSharp::cherrydev.SentenceNode
+  connectedNodesList: []
+  nodeGraph: {fileID: 11400000}
+  rect:
+    serializedVersion: 2
+    x: 1620
+    y: 840
+    width: 300
+    height: 190
+  isDragging: 0
+  isSelected: 0
+  ChildNodes:
+  - {fileID: 1503993240395884566}
+  sentence:
+    characterName: '{NPC_NAME}'
+    text: "Spojrza\u0142o tak przera\u017Aliwie, \u017Cem dos\u0142ownie skamienia\u0142
+      - gorzej ni\u017C przy te\u015Bciowej!\nA w piwnicy znikn\u0119\u0142y myszy
+      i dwa m\u0142ode kurczaki."
+    characterSprite: {fileID: 0}
+  isExternalFunc: 0
+  externalFunctionName: 
+--- !u!114 &-5188145620262685005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00208d336d4ea47c3bcfaf43f48908b9, type: 3}
+  m_Name: Sentence_Success
+  m_EditorClassIdentifier: Assembly-CSharp::cherrydev.SentenceNode
+  connectedNodesList: []
+  nodeGraph: {fileID: 11400000}
+  rect:
+    serializedVersion: 2
+    x: 1860
+    y: 140
+    width: 300
+    height: 190
+  isDragging: 0
+  isSelected: 0
+  ChildNodes:
+  - {fileID: -3942060267368470679}
+  sentence:
+    characterName: '{NPC_NAME}'
+    text: "B\xF3g zap\u0142a\u0107, panie krawczyku! Dopasowanie: {MATCH_PERCENT}%!\nTaka
+      przyn\u0119ta na pewno wywabi t\u0119 gadzin\u0119 z piwnicy. Kurnik uratowany
+      - bywaj zdr\xF3w!"
+    characterSprite: {fileID: 0}
+  isExternalFunc: 0
+  externalFunctionName: 
+--- !u!114 &-3942060267368470679
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7070c029599c1446090536a5dec25dbf, type: 3}
+  m_Name: Set_ResetIntro_Success
+  m_EditorClassIdentifier: Assembly-CSharp::cherrydev.SetNode
+  connectedNodesList: []
+  nodeGraph: {fileID: 11400000}
+  rect:
+    serializedVersion: 2
+    x: 2200
+    y: 140
+    width: 220
+    height: 120
+  isDragging: 0
+  isSelected: 0
+  ChildNodes:
+  - {fileID: 7824677237138523491}
+  amountOfParameters: 1
+  conditionNames:
+  - Quest_Bazyliszek_HeardIntro
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  conditionValues: 00000000000000000000000000000000000000000000000000000000000000000000000000000000
+  parentSentenceNode: {fileID: 0}
+--- !u!114 &-3607129877155919793
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2555eb96e6b6243a7bb59e1acd4507cd, type: 3}
+  m_Name: Answer_Deduction
+  m_EditorClassIdentifier: Assembly-CSharp::cherrydev.AnswerNode
+  connectedNodesList: []
+  nodeGraph: {fileID: 11400000}
+  rect:
+    serializedVersion: 2
+    x: 1280
+    y: 560
+    width: 260
+    height: 220
+  isDragging: 0
+  isSelected: 0
+  ChildNodes:
+  - {fileID: 4442022814628874981}
+  - {fileID: -2598573130718028880}
+  - {fileID: -8045522022699467007}
+  - {fileID: 1503993240395884566}
+  amountOfAnswers: 4
+  answers:
+  - answer: "Gdzie dok\u0142adnie by\u0142o to czarne jajo?"
+    showOnCondition: 0
+    conditionName: 
+    conditionValue: 0
+    comparisonType: 0
+  - answer: "Jakie d\u017Awi\u0119ki wydawa\u0142o to stworzenie?"
+    showOnCondition: 0
+    conditionName: 
+    conditionValue: 0
+    comparisonType: 0
+  - answer: "Co si\u0119 sta\u0142o, gdy na ciebie spojrza\u0142o?"
+    showOnCondition: 0
+    conditionName: 
+    conditionValue: 0
+    comparisonType: 0
+  - answer: "Wr\xF3\u0107 do decyzji"
+    showOnCondition: 0
+    conditionName: 
+    conditionValue: 0
+    comparisonType: 0
+  parentSentenceNode: {fileID: 0}
+--- !u!114 &-3349571548069322135
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7070c029599c1446090536a5dec25dbf, type: 3}
+  m_Name: Set_HeardIntro
+  m_EditorClassIdentifier: Assembly-CSharp::cherrydev.SetNode
+  connectedNodesList: []
+  nodeGraph: {fileID: 11400000}
+  rect:
+    serializedVersion: 2
+    x: 1620
+    y: 60
+    width: 220
+    height: 120
+  isDragging: 0
+  isSelected: 0
+  ChildNodes:
+  - {fileID: 1503993240395884566}
+  amountOfParameters: 1
+  conditionNames:
+  - Quest_Bazyliszek_HeardIntro
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  conditionValues: 01000000000000000000000000000000000000000000000000000000000000000000000000000000
+  parentSentenceNode: {fileID: 0}
+--- !u!114 &-2598573130718028880
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00208d336d4ea47c3bcfaf43f48908b9, type: 3}
+  m_Name: Sentence_Clue_Sound
+  m_EditorClassIdentifier: Assembly-CSharp::cherrydev.SentenceNode
+  connectedNodesList: []
+  nodeGraph: {fileID: 11400000}
+  rect:
+    serializedVersion: 2
+    x: 1620
+    y: 640
+    width: 300
+    height: 180
+  isDragging: 0
+  isSelected: 0
+  ChildNodes:
+  - {fileID: 1503993240395884566}
+  sentence:
+    characterName: '{NPC_NAME}'
+    text: "To by\u0142o nieludzkie! Zapia\u0142o jak kogut i zasycza\u0142o jak gad
+      w tej samej chwili!\nA\u017C mnie ciarki przesz\u0142y!"
+    characterSprite: {fileID: 0}
+  isExternalFunc: 0
+  externalFunctionName: 
+--- !u!114 &-493237761315331412
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00208d336d4ea47c3bcfaf43f48908b9, type: 3}
+  m_Name: Sentence_Intro_Scream
+  m_EditorClassIdentifier: Assembly-CSharp::cherrydev.SentenceNode
+  connectedNodesList: []
+  nodeGraph: {fileID: 11400000}
+  rect:
+    serializedVersion: 2
+    x: 1280
+    y: 60
+    width: 300
+    height: 210
+  isDragging: 0
+  isSelected: 0
+  ChildNodes:
+  - {fileID: -3349571548069322135}
+  sentence:
+    characterName: '{NPC_NAME}'
+    text: "Wczoraj wieczorem co\u015B tam jakby zapia\u0142o i zasycza\u0142o jednocze\u015Bnie,
+      po czym spojrza\u0142o na mnie tak przera\u017Aliwie, \u017Cem a\u017C skamienia\u0142!\nNie
+      czu\u0142em si\u0119 tak przera\u017Cony nawet po spotkaniu te\u015Bciowej!"
+    characterSprite: {fileID: 0}
+  isExternalFunc: 0
+  externalFunctionName: 
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e45b78ec785ba4b0094510ded9407812, type: 3}
+  m_Name: QuestBazyliszekDialogue
+  m_EditorClassIdentifier: Assembly-CSharp::cherrydev.DialogNodeGraph
+  nodesList:
+  - {fileID: 3891434031067678214}
+  - {fileID: 339774730690449972}
+  - {fileID: 228426531481199506}
+  - {fileID: 8921792245414775857}
+  - {fileID: -493237761315331412}
+  - {fileID: -3349571548069322135}
+  - {fileID: 8789128721467953210}
+  - {fileID: 1503993240395884566}
+  - {fileID: -3607129877155919793}
+  - {fileID: 4442022814628874981}
+  - {fileID: -2598573130718028880}
+  - {fileID: -8045522022699467007}
+  - {fileID: 5395606708899425635}
+  - {fileID: 8208750096770306729}
+  - {fileID: -5188145620262685005}
+  - {fileID: -3942060267368470679}
+  - {fileID: 7824677237138523491}
+  - {fileID: 964756899762566628}
+  - {fileID: -9086875774119194284}
+  - {fileID: 6046208752376805660}
+  - {fileID: 7557790164346846362}
+  nodeToDrawLineFrom: {fileID: 0}
+  linePosition: {x: 0, y: 0}
+--- !u!114 &228426531481199506
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2555eb96e6b6243a7bb59e1acd4507cd, type: 3}
+  m_Name: Answer_Intro_Reaction
+  m_EditorClassIdentifier: Assembly-CSharp::cherrydev.AnswerNode
+  connectedNodesList: []
+  nodeGraph: {fileID: 11400000}
+  rect:
+    serializedVersion: 2
+    x: 660
+    y: 60
+    width: 240
+    height: 160
+  isDragging: 0
+  isSelected: 0
+  ChildNodes:
+  - {fileID: 8921792245414775857}
+  - {fileID: 8921792245414775857}
+  amountOfAnswers: 2
+  answers:
+  - answer: "Jestem szewcem, nie krawczykiem. Co si\u0119 sta\u0142o?"
+    showOnCondition: 0
+    conditionName: 
+    conditionValue: 0
+    comparisonType: 0
+  - answer: "Zostaw uroki s\u0105siada. Opowiedz, co widzia\u0142e\u015B."
+    showOnCondition: 0
+    conditionName: 
+    conditionValue: 0
+    comparisonType: 0
+  parentSentenceNode: {fileID: 0}
+--- !u!114 &339774730690449972
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00208d336d4ea47c3bcfaf43f48908b9, type: 3}
+  m_Name: Sentence_Intro_Krawczyk
+  m_EditorClassIdentifier: Assembly-CSharp::cherrydev.SentenceNode
+  connectedNodesList: []
+  nodeGraph: {fileID: 11400000}
+  rect:
+    serializedVersion: 2
+    x: 320
+    y: 60
+    width: 300
+    height: 180
+  isDragging: 0
+  isSelected: 0
+  ChildNodes:
+  - {fileID: 228426531481199506}
+  sentence:
+    characterName: '{NPC_NAME}'
+    text: "Panie krawczyku! Ratuj pan, na mi\u0142o\u015B\u0107 bosk\u0105!\nS\u0105siad
+      rzuci\u0142 urok na m\xF3j kurnik - m\xF3wi\u0119 panu, czysta czarna magia!"
+    characterSprite: {fileID: 0}
+  isExternalFunc: 0
+  externalFunctionName: 
+--- !u!114 &964756899762566628
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00208d336d4ea47c3bcfaf43f48908b9, type: 3}
+  m_Name: Sentence_Failure
+  m_EditorClassIdentifier: Assembly-CSharp::cherrydev.SentenceNode
+  connectedNodesList: []
+  nodeGraph: {fileID: 11400000}
+  rect:
+    serializedVersion: 2
+    x: 1860
+    y: 340
+    width: 300
+    height: 200
+  isDragging: 0
+  isSelected: 0
+  ChildNodes: []
+  sentence:
+    characterName: '{NPC_NAME}'
+    text: "Hmm... tylko {MATCH_PERCENT}% dopasowania (wymagane {THRESHOLD}%).\nUwagi:
+      {FEEDBACK}.\nTo chyba nie na to licho... Sprawd\u017A w Bestiariuszu [B], ja
+      zaczekam!"
+    characterSprite: {fileID: 0}
+  isExternalFunc: 0
+  externalFunctionName: 
+--- !u!114 &1503993240395884566
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2555eb96e6b6243a7bb59e1acd4507cd, type: 3}
+  m_Name: Answer_MainHub
+  m_EditorClassIdentifier: Assembly-CSharp::cherrydev.AnswerNode
+  connectedNodesList: []
+  nodeGraph: {fileID: 11400000}
+  rect:
+    serializedVersion: 2
+    x: 940
+    y: 360
+    width: 260
+    height: 250
+  isDragging: 0
+  isSelected: 0
+  ChildNodes:
+  - {fileID: 5395606708899425635}
+  - {fileID: -3607129877155919793}
+  - {fileID: -9086875774119194284}
+  amountOfAnswers: 4
+  answers:
+  - answer: "Oddaj przyn\u0119t\u0119 ({HELD_BAIT})"
+    showOnCondition: 1
+    conditionName: Quest_HasBait
+    conditionValue: 1
+    comparisonType: 0
+  - answer: "Dopytaj o poszlaki (zignoruj uroki s\u0105siada)"
+    showOnCondition: 0
+    conditionName: 
+    conditionValue: 0
+    comparisonType: 0
+  - answer: "Ode\u015Blij gospodarza"
+    showOnCondition: 0
+    conditionName: 
+    conditionValue: 0
+    comparisonType: 0
+  - answer: "Sprawdz\u0119 Bestiariusz [B] i wr\xF3c\u0119 (Anuluj)"
+    showOnCondition: 0
+    conditionName: 
+    conditionValue: 0
+    comparisonType: 0
+  parentSentenceNode: {fileID: 0}
+--- !u!114 &3891434031067678214
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44b22cf5632b94e409604d66b1871eba, type: 3}
+  m_Name: Choice_HeardIntro
+  m_EditorClassIdentifier: Assembly-CSharp::cherrydev.ChoiceNode
+  connectedNodesList: []
+  nodeGraph: {fileID: 11400000}
+  rect:
+    serializedVersion: 2
+    x: 40
+    y: 260
+    width: 220
+    height: 130
+  isDragging: 0
+  isSelected: 0
+  ChildNodes:
+  - {fileID: 8789128721467953210}
+  - {fileID: 339774730690449972}
+  amountOfConditions: 1
+  conditionNames:
+  - Quest_Bazyliszek_HeardIntro
+  - Condition
+  - Condition
+  - Condition
+  - Condition
+  - Condition
+  - Condition
+  - Condition
+  - Condition
+  - Condition
+  conditionValues:
+  - 1
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  parentSentenceNode: {fileID: 0}
+  positiveResultChildNode: {fileID: 8789128721467953210}
+  negativeResultChildNode: {fileID: 339774730690449972}
+--- !u!114 &4442022814628874981
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00208d336d4ea47c3bcfaf43f48908b9, type: 3}
+  m_Name: Sentence_Clue_Cellar
+  m_EditorClassIdentifier: Assembly-CSharp::cherrydev.SentenceNode
+  connectedNodesList: []
+  nodeGraph: {fileID: 11400000}
+  rect:
+    serializedVersion: 2
+    x: 1620
+    y: 440
+    width: 300
+    height: 180
+  isDragging: 0
+  isSelected: 0
+  ChildNodes:
+  - {fileID: 1503993240395884566}
+  sentence:
+    characterName: '{NPC_NAME}'
+    text: "W samej g\u0142\u0119bi piwnicy pod kurnikiem - ciemno tam i wilgotno
+      jak w studni.\nKura znios\u0142a tam czarne jajo ca\u0142kiem bez \u017C\xF3\u0142tka!"
+    characterSprite: {fileID: 0}
+  isExternalFunc: 0
+  externalFunctionName: 
+--- !u!114 &5395606708899425635
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b19af2ff789046959d4a414ea7af5ae, type: 3}
+  m_Name: Trigger_EvaluateBait
+  m_EditorClassIdentifier: Assembly-CSharp::cherrydev.TriggerNode
+  connectedNodesList: []
+  nodeGraph: {fileID: 11400000}
+  rect:
+    serializedVersion: 2
+    x: 1280
+    y: 260
+    width: 250
+    height: 130
+  isDragging: 0
+  isSelected: 0
+  ChildNodes:
+  - {fileID: 8208750096770306729}
+  amountOfParameters: 1
+  toMainMission: 1
+  sideMissionName: 
+  triggerDates:
+  - triggerName: EvaluateBait
+    triggerType: 1
+    triggerValue: 1
+  - triggerName: 
+    triggerType: 0
+    triggerValue: 0
+  - triggerName: 
+    triggerType: 0
+    triggerValue: 0
+  - triggerName: 
+    triggerType: 0
+    triggerValue: 0
+  - triggerName: 
+    triggerType: 0
+    triggerValue: 0
+  - triggerName: 
+    triggerType: 0
+    triggerValue: 0
+  - triggerName: 
+    triggerType: 0
+    triggerValue: 0
+  - triggerName: 
+    triggerType: 0
+    triggerValue: 0
+  - triggerName: 
+    triggerType: 0
+    triggerValue: 0
+  - triggerName: 
+    triggerType: 0
+    triggerValue: 0
+  parentSentenceNode: {fileID: 0}
+--- !u!114 &6046208752376805660
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7070c029599c1446090536a5dec25dbf, type: 3}
+  m_Name: Set_ResetIntro_Dismiss
+  m_EditorClassIdentifier: Assembly-CSharp::cherrydev.SetNode
+  connectedNodesList: []
+  nodeGraph: {fileID: 11400000}
+  rect:
+    serializedVersion: 2
+    x: 1620
+    y: 1060
+    width: 220
+    height: 120
+  isDragging: 0
+  isSelected: 0
+  ChildNodes:
+  - {fileID: 7557790164346846362}
+  amountOfParameters: 1
+  conditionNames:
+  - Quest_Bazyliszek_HeardIntro
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  conditionValues: 00000000000000000000000000000000000000000000000000000000000000000000000000000000
+  parentSentenceNode: {fileID: 0}
+--- !u!114 &7557790164346846362
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b19af2ff789046959d4a414ea7af5ae, type: 3}
+  m_Name: Trigger_DismissClient
+  m_EditorClassIdentifier: Assembly-CSharp::cherrydev.TriggerNode
+  connectedNodesList: []
+  nodeGraph: {fileID: 11400000}
+  rect:
+    serializedVersion: 2
+    x: 1880
+    y: 1060
+    width: 250
+    height: 130
+  isDragging: 0
+  isSelected: 0
+  ChildNodes: []
+  amountOfParameters: 1
+  toMainMission: 1
+  sideMissionName: 
+  triggerDates:
+  - triggerName: DismissClient
+    triggerType: 1
+    triggerValue: 1
+  - triggerName: 
+    triggerType: 0
+    triggerValue: 0
+  - triggerName: 
+    triggerType: 0
+    triggerValue: 0
+  - triggerName: 
+    triggerType: 0
+    triggerValue: 0
+  - triggerName: 
+    triggerType: 0
+    triggerValue: 0
+  - triggerName: 
+    triggerType: 0
+    triggerValue: 0
+  - triggerName: 
+    triggerType: 0
+    triggerValue: 0
+  - triggerName: 
+    triggerType: 0
+    triggerValue: 0
+  - triggerName: 
+    triggerType: 0
+    triggerValue: 0
+  - triggerName: 
+    triggerType: 0
+    triggerValue: 0
+  parentSentenceNode: {fileID: 0}
+--- !u!114 &7824677237138523491
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b19af2ff789046959d4a414ea7af5ae, type: 3}
+  m_Name: Trigger_CompleteQuest
+  m_EditorClassIdentifier: Assembly-CSharp::cherrydev.TriggerNode
+  connectedNodesList: []
+  nodeGraph: {fileID: 11400000}
+  rect:
+    serializedVersion: 2
+    x: 2460
+    y: 140
+    width: 250
+    height: 130
+  isDragging: 0
+  isSelected: 0
+  ChildNodes: []
+  amountOfParameters: 1
+  toMainMission: 1
+  sideMissionName: 
+  triggerDates:
+  - triggerName: CompleteQuest
+    triggerType: 1
+    triggerValue: 1
+  - triggerName: 
+    triggerType: 0
+    triggerValue: 0
+  - triggerName: 
+    triggerType: 0
+    triggerValue: 0
+  - triggerName: 
+    triggerType: 0
+    triggerValue: 0
+  - triggerName: 
+    triggerType: 0
+    triggerValue: 0
+  - triggerName: 
+    triggerType: 0
+    triggerValue: 0
+  - triggerName: 
+    triggerType: 0
+    triggerValue: 0
+  - triggerName: 
+    triggerType: 0
+    triggerValue: 0
+  - triggerName: 
+    triggerType: 0
+    triggerValue: 0
+  - triggerName: 
+    triggerType: 0
+    triggerValue: 0
+  parentSentenceNode: {fileID: 0}
+--- !u!114 &8208750096770306729
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44b22cf5632b94e409604d66b1871eba, type: 3}
+  m_Name: Choice_EvalSuccess
+  m_EditorClassIdentifier: Assembly-CSharp::cherrydev.ChoiceNode
+  connectedNodesList: []
+  nodeGraph: {fileID: 11400000}
+  rect:
+    serializedVersion: 2
+    x: 1580
+    y: 260
+    width: 220
+    height: 130
+  isDragging: 0
+  isSelected: 0
+  ChildNodes:
+  - {fileID: -5188145620262685005}
+  - {fileID: 964756899762566628}
+  amountOfConditions: 1
+  conditionNames:
+  - Quest_EvalSuccess
+  - Condition
+  - Condition
+  - Condition
+  - Condition
+  - Condition
+  - Condition
+  - Condition
+  - Condition
+  - Condition
+  conditionValues:
+  - 1
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  parentSentenceNode: {fileID: 0}
+  positiveResultChildNode: {fileID: -5188145620262685005}
+  negativeResultChildNode: {fileID: 964756899762566628}
+--- !u!114 &8789128721467953210
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00208d336d4ea47c3bcfaf43f48908b9, type: 3}
+  m_Name: Sentence_Return
+  m_EditorClassIdentifier: Assembly-CSharp::cherrydev.SentenceNode
+  connectedNodesList: []
+  nodeGraph: {fileID: 11400000}
+  rect:
+    serializedVersion: 2
+    x: 320
+    y: 420
+    width: 300
+    height: 180
+  isDragging: 0
+  isSelected: 0
+  ChildNodes:
+  - {fileID: 1503993240395884566}
+  sentence:
+    characterName: '{NPC_NAME}'
+    text: "Panie szewcu... krawczyku! Masz ju\u017C jak\u0105\u015B przyn\u0119t\u0119
+      na to licho z piwnicy?\nJe\u015Bli chcesz, mog\u0119 powt\xF3rzy\u0107, co
+      widzia\u0142em."
+    characterSprite: {fileID: 0}
+  isExternalFunc: 0
+  externalFunctionName: 
+--- !u!114 &8921792245414775857
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00208d336d4ea47c3bcfaf43f48908b9, type: 3}
+  m_Name: Sentence_Intro_Egg
+  m_EditorClassIdentifier: Assembly-CSharp::cherrydev.SentenceNode
+  connectedNodesList: []
+  nodeGraph: {fileID: 11400000}
+  rect:
+    serializedVersion: 2
+    x: 940
+    y: 60
+    width: 300
+    height: 190
+  isDragging: 0
+  isSelected: 0
+  ChildNodes:
+  - {fileID: -493237761315331412}
+  sentence:
+    characterName: '{NPC_NAME}'
+    text: "Szewc, krawczyk - jeden czort, byle pan pom\xF3g\u0142!\nJedna z moich
+      kur znios\u0142a czarne jajo bez \u017C\xF3\u0142tka... i to w ciemnej, wilgotnej
+      piwnicy!"
+    characterSprite: {fileID: 0}
+  isExternalFunc: 0
+  externalFunctionName: 
