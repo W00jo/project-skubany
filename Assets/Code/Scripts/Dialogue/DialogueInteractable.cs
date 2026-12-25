@@ -1,3 +1,4 @@
+using System;
 using cherrydev;
 using UnityEngine;
 
@@ -18,11 +19,17 @@ public class DialogueInteractable : MonoBehaviour, IInteractable, IInteractableP
     [SerializeField] private float turnSpeed = 6f;
 
     private Transform _activePlayer;
+    private bool _interactionEnabled = true;
 
     public InteractionType Type => InteractionType.Short;
     public InteractionTag Tag => InteractionTag.Dialogue;
 
-    public bool CanInteract => dialogBehaviour != null && dialogGraph != null && !dialogBehaviour.IsDialogStarted;
+    public bool InteractionEnabled => _interactionEnabled;
+    public bool CanInteract => _interactionEnabled &&
+                               !BestiaryUI.IsAnyOpen &&
+                               dialogBehaviour != null &&
+                               dialogGraph != null &&
+                               !dialogBehaviour.IsDialogStarted;
 
     public string PromptText => string.IsNullOrWhiteSpace(npcDisplayName)
         ? interactPrompt
@@ -30,6 +37,26 @@ public class DialogueInteractable : MonoBehaviour, IInteractable, IInteractableP
 
     public DialogBehaviour DialogBehaviour => dialogBehaviour;
     public DialogNodeGraph DialogGraph => dialogGraph;
+
+    public event Action<Transform> OnDialogueStarting;
+
+    public void SetInteractionEnabled(bool enabledState)
+    {
+        _interactionEnabled = enabledState;
+    }
+
+    public void SetDialogueContext(DialogNodeGraph graph, string displayName)
+    {
+        if (graph != null)
+        {
+            dialogGraph = graph;
+        }
+
+        if (!string.IsNullOrWhiteSpace(displayName))
+        {
+            npcDisplayName = displayName;
+        }
+    }
 
     private void Awake()
     {
@@ -94,6 +121,11 @@ public class DialogueInteractable : MonoBehaviour, IInteractable, IInteractableP
 
     public void StartDialogueForPlayer(Transform playerTransform)
     {
+        if (!_interactionEnabled || BestiaryUI.IsAnyOpen)
+        {
+            return;
+        }
+
         if (dialogBehaviour == null || dialogGraph == null)
         {
             Debug.LogWarning($"[DialogueInteractable] Missing DialogBehaviour or DialogNodeGraph on '{name}'.");
@@ -120,6 +152,7 @@ public class DialogueInteractable : MonoBehaviour, IInteractable, IInteractableP
             dialogueBubble.BindDialogBehaviour(dialogBehaviour);
         }
 
+        OnDialogueStarting?.Invoke(playerTransform);
         dialogBehaviour.StartDialog(dialogGraph);
     }
 

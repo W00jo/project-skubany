@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4a54b291e6c4467eb61d0edf406fb21, type: 3}
+  m_Name: Quest_Potwor3
+  m_EditorClassIdentifier: Assembly-CSharp::QuestData
+  questId: quest_potwor_3
+  clientDisplayName: Klient #3
+  targetMonster: {fileID: 11400000, guid: 7ab89c143225e4bd2971714ba4caa51d, type: 2}
+  overrideSuccessThreshold: 0
+  customSuccessThresholdPercent: 70
+  customDialogGraphOverride: {fileID: 0}
+  npcTintColor: {r: 0.76, g: 0.48, b: 0.48, a: 1}

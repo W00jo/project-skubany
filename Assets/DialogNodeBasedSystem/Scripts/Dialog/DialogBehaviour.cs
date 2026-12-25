@@ -49,6 +49,12 @@ namespace cherrydev
         private bool isCurrentSentenceSkipped;
         private bool isSentenceFinishedWriting;
 
+        private readonly Dictionary<string, string> tokenReplacements = new(StringComparer.OrdinalIgnoreCase);
+        private Func<string, string> customTokenResolver;
+
+        public static int ActiveDialogCount { get; private set; }
+        public static bool InputBlocked { get; set; }
+
         public bool IsDialogStarted => isDialogStarted;
         public bool IsWaitingForAnswer => isWaitingForAnswer;
 
@@ -94,7 +100,7 @@ namespace cherrydev
 
         private void Update()
         {
-            if (!isDialogStarted)
+            if (!isDialogStarted || InputBlocked)
             {
                 return;
             }
@@ -140,6 +146,103 @@ namespace cherrydev
             nextSentenceKeys = keys ?? new List<Key>();
         }
 
+        private void OnDestroy()
+        {
+            if (isDialogStarted)
+            {
+                ActiveDialogCount = Mathf.Max(0, ActiveDialogCount - 1);
+                isDialogStarted = false;
+            }
+        }
+
+        public void SetToken(string key, string value)
+        {
+            if (string.IsNullOrWhiteSpace(key))
+            {
+                return;
+            }
+
+            string normalizedKey = NormalizeTokenKey(key);
+            tokenReplacements[normalizedKey] = value ?? string.Empty;
+        }
+
+        public void ClearTokens()
+        {
+            tokenReplacements.Clear();
+        }
+
+        public void SetTokenResolver(Func<string, string> resolver)
+        {
+            customTokenResolver = resolver;
+        }
+
+        public string ResolveTokens(string text)
+        {
+            if (string.IsNullOrEmpty(text))
+            {
+                return text ?? string.Empty;
+            }
+
+            string result = text;
+            foreach (var kvp in tokenReplacements)
+            {
+                if (result.IndexOf(kvp.Key, StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    result = ReplaceIgnoreCase(result, kvp.Key, kvp.Value);
+                }
+            }
+
+            if (customTokenResolver != null)
+            {
+                result = customTokenResolver(result) ?? result;
+            }
+
+            return result;
+        }
+
+        private static string NormalizeTokenKey(string key)
+        {
+            string trimmed = key.Trim();
+            if (!trimmed.StartsWith("{"))
+            {
+                trimmed = "{" + trimmed;
+            }
+
+            if (!trimmed.EndsWith("}"))
+            {
+                trimmed += "}";
+            }
+
+            return trimmed;
+        }
+
+        private static string ReplaceIgnoreCase(string source, string oldValue, string newValue)
+        {
+            if (string.IsNullOrEmpty(source) || string.IsNullOrEmpty(oldValue))
+            {
+                return source;
+            }
+
+            int index = source.IndexOf(oldValue, StringComparison.OrdinalIgnoreCase);
+            if (index < 0)
+            {
+                return source;
+            }
+
+            var sb = new System.Text.StringBuilder(source.Length);
+            int previousIndex = 0;
+            while (index >= 0)
+            {
+                sb.Append(source, previousIndex, index - previousIndex);
+                sb.Append(newValue ?? string.Empty);
+                previousIndex = index + oldValue.Length;
+                index = source.IndexOf(oldValue, previousIndex, StringComparison.OrdinalIgnoreCase);
+            }
+
+            sb.Append(source, previousIndex, source.Length - previousIndex);
+            return sb.ToString();
+        }
+
         /// <summary>
         /// Start a dialog graph.
         /// </summary>
@@ -152,6 +255,11 @@ namespace cherrydev
             }
 
             StopAllCoroutines();
+
+            if (!isDialogStarted)
+            {
+                ActiveDialogCount++;
+            }
 
             isDialogStarted = true;
             isWaitingForAnswer = false;
@@ -291,10 +399,13 @@ namespace cherrydev
             isCurrentSentenceSkipped = false;
             isSentenceFinishedWriting = false;
 
+            string resolvedSpeaker = ResolveTokens(sentenceNode.GetSentenceCharacterName());
+            string resolvedText = ResolveTokens(sentenceNode.GetSentenceText() ?? string.Empty);
+
             OnSentenceNodeActive?.Invoke();
             OnSentenceNodeActiveWithParameter?.Invoke(
-                sentenceNode.GetSentenceCharacterName(),
-                sentenceNode.GetSentenceText(),
+                resolvedSpeaker,
+                resolvedText,
                 sentenceNode.GetCharacterSprite());
 
             if (sentenceNode.IsExternalFunc())
@@ -302,7 +413,7 @@ namespace cherrydev
                 ExternalFunctionsHandler.CallExternalFunction(sentenceNode.GetExternalFunctionName());
             }
 
-            WriteDialogText(sentenceNode.GetSentenceText() ?? string.Empty);
+            WriteDialogText(resolvedText);
         }
 
         private void HandleAnswerNode(AnswerNode answerNode)
@@ -325,10 +436,12 @@ namespace cherrydev
                     continue;
                 }
 
-                activeVisibleToRawAnswerIndices.Add(i);
-                activeVisibleAnswerTexts.Add(answer.answer);
+                string resolvedAnswer = ResolveTokens(answer.answer);
 
-                OnAnswerNodeSetUp?.Invoke(amountOfActiveButtons, answer.answer);
+                activeVisibleToRawAnswerIndices.Add(i);
+                activeVisibleAnswerTexts.Add(resolvedAnswer);
+
+                OnAnswerNodeSetUp?.Invoke(amountOfActiveButtons, resolvedAnswer);
                 OnAnswerButtonSetUp?.Invoke(amountOfActiveButtons, i, answerNode);
 
                 amountOfActiveButtons++;
@@ -483,6 +596,11 @@ namespace cherrydev
 
         private void ResetRuntimeState()
         {
+            if (isDialogStarted)
+            {
+                ActiveDialogCount = Mathf.Max(0, ActiveDialogCount - 1);
+            }
+
             isDialogStarted = false;
             isWaitingForAnswer = false;
             isCurrentSentenceSkipped = false;

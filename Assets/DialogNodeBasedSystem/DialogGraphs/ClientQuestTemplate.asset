@@ -1,0 +1,417 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-1533951081181633953
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2555eb96e6b6243a7bb59e1acd4507cd, type: 3}
+  m_Name: Answer_ClientActions
+  m_EditorClassIdentifier: Assembly-CSharp::cherrydev.AnswerNode
+  connectedNodesList: []
+  nodeGraph: {fileID: 11400000}
+  rect:
+    serializedVersion: 2
+    x: 400
+    y: 220
+    width: 240
+    height: 220
+  isDragging: 0
+  isSelected: 0
+  ChildNodes:
+  - {fileID: -1518481706485918355}
+  - {fileID: 3965673380003824030}
+  amountOfAnswers: 3
+  answers:
+  - answer: "Oddaj trzyman\u0105 przyn\u0119t\u0119 ({HELD_BAIT})"
+    showOnCondition: 1
+    conditionName: Quest_HasBait
+    conditionValue: 1
+    comparisonType: 0
+  - answer: "Ode\u015Blij klienta"
+    showOnCondition: 0
+    conditionName: 
+    conditionValue: 0
+    comparisonType: 0
+  - answer: Jeszcze moment (Anuluj)
+    showOnCondition: 0
+    conditionName: 
+    conditionValue: 0
+    comparisonType: 0
+  parentSentenceNode: {fileID: 0}
+--- !u!114 &-1518481706485918355
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b19af2ff789046959d4a414ea7af5ae, type: 3}
+  m_Name: Trigger_EvaluateBait
+  m_EditorClassIdentifier: Assembly-CSharp::cherrydev.TriggerNode
+  connectedNodesList: []
+  nodeGraph: {fileID: 11400000}
+  rect:
+    serializedVersion: 2
+    x: 720
+    y: 100
+    width: 260
+    height: 130
+  isDragging: 0
+  isSelected: 0
+  ChildNodes:
+  - {fileID: 755561552484570711}
+  amountOfParameters: 1
+  toMainMission: 1
+  sideMissionName: 
+  triggerDates:
+  - triggerName: EvaluateBait
+    triggerType: 1
+    triggerValue: 1
+  - triggerName: 
+    triggerType: 0
+    triggerValue: 0
+  - triggerName: 
+    triggerType: 0
+    triggerValue: 0
+  - triggerName: 
+    triggerType: 0
+    triggerValue: 0
+  - triggerName: 
+    triggerType: 0
+    triggerValue: 0
+  - triggerName: 
+    triggerType: 0
+    triggerValue: 0
+  - triggerName: 
+    triggerType: 0
+    triggerValue: 0
+  - triggerName: 
+    triggerType: 0
+    triggerValue: 0
+  - triggerName: 
+    triggerType: 0
+    triggerValue: 0
+  - triggerName: 
+    triggerType: 0
+    triggerValue: 0
+  parentSentenceNode: {fileID: 0}
+--- !u!114 &-845716244774681790
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00208d336d4ea47c3bcfaf43f48908b9, type: 3}
+  m_Name: Sentence_Success
+  m_EditorClassIdentifier: Assembly-CSharp::cherrydev.SentenceNode
+  connectedNodesList: []
+  nodeGraph: {fileID: 11400000}
+  rect:
+    serializedVersion: 2
+    x: 1340
+    y: 40
+    width: 300
+    height: 180
+  isDragging: 0
+  isSelected: 0
+  ChildNodes:
+  - {fileID: 6066440999181233093}
+  sentence:
+    characterName: '{NPC_NAME}'
+    text: "\u015Awietna robota! Dopasowanie: {MATCH_PERCENT}%.\nTa przyn\u0119ta
+      nada si\u0119 idealnie na {MONSTER_NAME}. Dzi\u0119ki i do zobaczenia!"
+    characterSprite: {fileID: 0}
+  isExternalFunc: 0
+  externalFunctionName: 
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e45b78ec785ba4b0094510ded9407812, type: 3}
+  m_Name: ClientQuestTemplate
+  m_EditorClassIdentifier: Assembly-CSharp::cherrydev.DialogNodeGraph
+  nodesList:
+  - {fileID: 8549834538746882551}
+  - {fileID: -1533951081181633953}
+  - {fileID: -1518481706485918355}
+  - {fileID: 755561552484570711}
+  - {fileID: -845716244774681790}
+  - {fileID: 6066440999181233093}
+  - {fileID: 4431772266148632258}
+  - {fileID: 3965673380003824030}
+  - {fileID: 8535203090687163561}
+  nodeToDrawLineFrom: {fileID: 0}
+  linePosition: {x: 0, y: 0}
+--- !u!114 &755561552484570711
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44b22cf5632b94e409604d66b1871eba, type: 3}
+  m_Name: Choice_EvalSuccess
+  m_EditorClassIdentifier: Assembly-CSharp::cherrydev.ChoiceNode
+  connectedNodesList: []
+  nodeGraph: {fileID: 11400000}
+  rect:
+    serializedVersion: 2
+    x: 1040
+    y: 100
+    width: 220
+    height: 130
+  isDragging: 0
+  isSelected: 0
+  ChildNodes:
+  - {fileID: -845716244774681790}
+  - {fileID: 4431772266148632258}
+  amountOfConditions: 1
+  conditionNames:
+  - Quest_EvalSuccess
+  - Condition
+  - Condition
+  - Condition
+  - Condition
+  - Condition
+  - Condition
+  - Condition
+  - Condition
+  - Condition
+  conditionValues:
+  - 1
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  parentSentenceNode: {fileID: 0}
+  positiveResultChildNode: {fileID: -845716244774681790}
+  negativeResultChildNode: {fileID: 4431772266148632258}
+--- !u!114 &3965673380003824030
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00208d336d4ea47c3bcfaf43f48908b9, type: 3}
+  m_Name: Sentence_Dismissed
+  m_EditorClassIdentifier: Assembly-CSharp::cherrydev.SentenceNode
+  connectedNodesList: []
+  nodeGraph: {fileID: 11400000}
+  rect:
+    serializedVersion: 2
+    x: 720
+    y: 380
+    width: 300
+    height: 170
+  isDragging: 0
+  isSelected: 0
+  ChildNodes:
+  - {fileID: 8535203090687163561}
+  sentence:
+    characterName: '{NPC_NAME}'
+    text: "Rozumiem, mo\u017Ce innym razem. Do widzenia!"
+    characterSprite: {fileID: 0}
+  isExternalFunc: 0
+  externalFunctionName: 
+--- !u!114 &4431772266148632258
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00208d336d4ea47c3bcfaf43f48908b9, type: 3}
+  m_Name: Sentence_Failure
+  m_EditorClassIdentifier: Assembly-CSharp::cherrydev.SentenceNode
+  connectedNodesList: []
+  nodeGraph: {fileID: 11400000}
+  rect:
+    serializedVersion: 2
+    x: 1340
+    y: 260
+    width: 300
+    height: 200
+  isDragging: 0
+  isSelected: 0
+  ChildNodes: []
+  sentence:
+    characterName: '{NPC_NAME}'
+    text: "Niestety, tylko {MATCH_PERCENT}% dopasowania (wymagane {THRESHOLD}%).\nUwagi:
+      {FEEDBACK}.\nZaczekam tutaj - przynie\u015B prosz\u0119 inn\u0105 przyn\u0119t\u0119."
+    characterSprite: {fileID: 0}
+  isExternalFunc: 0
+  externalFunctionName: 
+--- !u!114 &6066440999181233093
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b19af2ff789046959d4a414ea7af5ae, type: 3}
+  m_Name: Trigger_CompleteQuest
+  m_EditorClassIdentifier: Assembly-CSharp::cherrydev.TriggerNode
+  connectedNodesList: []
+  nodeGraph: {fileID: 11400000}
+  rect:
+    serializedVersion: 2
+    x: 1700
+    y: 40
+    width: 260
+    height: 130
+  isDragging: 0
+  isSelected: 0
+  ChildNodes: []
+  amountOfParameters: 1
+  toMainMission: 1
+  sideMissionName: 
+  triggerDates:
+  - triggerName: CompleteQuest
+    triggerType: 1
+    triggerValue: 1
+  - triggerName: 
+    triggerType: 0
+    triggerValue: 0
+  - triggerName: 
+    triggerType: 0
+    triggerValue: 0
+  - triggerName: 
+    triggerType: 0
+    triggerValue: 0
+  - triggerName: 
+    triggerType: 0
+    triggerValue: 0
+  - triggerName: 
+    triggerType: 0
+    triggerValue: 0
+  - triggerName: 
+    triggerType: 0
+    triggerValue: 0
+  - triggerName: 
+    triggerType: 0
+    triggerValue: 0
+  - triggerName: 
+    triggerType: 0
+    triggerValue: 0
+  - triggerName: 
+    triggerType: 0
+    triggerValue: 0
+  parentSentenceNode: {fileID: 0}
+--- !u!114 &8535203090687163561
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b19af2ff789046959d4a414ea7af5ae, type: 3}
+  m_Name: Trigger_DismissClient
+  m_EditorClassIdentifier: Assembly-CSharp::cherrydev.TriggerNode
+  connectedNodesList: []
+  nodeGraph: {fileID: 11400000}
+  rect:
+    serializedVersion: 2
+    x: 1080
+    y: 380
+    width: 260
+    height: 130
+  isDragging: 0
+  isSelected: 0
+  ChildNodes: []
+  amountOfParameters: 1
+  toMainMission: 1
+  sideMissionName: 
+  triggerDates:
+  - triggerName: DismissClient
+    triggerType: 1
+    triggerValue: 1
+  - triggerName: 
+    triggerType: 0
+    triggerValue: 0
+  - triggerName: 
+    triggerType: 0
+    triggerValue: 0
+  - triggerName: 
+    triggerType: 0
+    triggerValue: 0
+  - triggerName: 
+    triggerType: 0
+    triggerValue: 0
+  - triggerName: 
+    triggerType: 0
+    triggerValue: 0
+  - triggerName: 
+    triggerType: 0
+    triggerValue: 0
+  - triggerName: 
+    triggerType: 0
+    triggerValue: 0
+  - triggerName: 
+    triggerType: 0
+    triggerValue: 0
+  - triggerName: 
+    triggerType: 0
+    triggerValue: 0
+  parentSentenceNode: {fileID: 0}
+--- !u!114 &8549834538746882551
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00208d336d4ea47c3bcfaf43f48908b9, type: 3}
+  m_Name: Sentence_Greeting
+  m_EditorClassIdentifier: Assembly-CSharp::cherrydev.SentenceNode
+  connectedNodesList: []
+  nodeGraph: {fileID: 11400000}
+  rect:
+    serializedVersion: 2
+    x: 40
+    y: 220
+    width: 300
+    height: 180
+  isDragging: 0
+  isSelected: 0
+  ChildNodes:
+  - {fileID: -1533951081181633953}
+  sentence:
+    characterName: '{NPC_NAME}'
+    text: "Dzie\u0144 dobry! Mam zlecenie na: {MONSTER_NAME}.\nPotrzebuj\u0119 dobrze
+      dobranej przyn\u0119ty (min. {THRESHOLD}% dopasowania)."
+    characterSprite: {fileID: 0}
+  isExternalFunc: 0
+  externalFunctionName: 

@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 830a0eabc54dd47c8b6f78aa0428b158, type: 3}
+  m_Name: Monster_Potwor2
+  m_EditorClassIdentifier: Assembly-CSharp::MonsterData
+  id: potwor_2
+  monsterName: "POTW\xD3R 2"
+  description: "Testowy potw\xF3r drapie\u017Cny. Ma chrapk\u0119 na silny trop tygrysa
+    i wilka, przynajmniej dwie nogi oraz skrzyd\u0142a."
+  successThresholdPercent: 70
+  isUnlockedByDefault: 1
+  speciesRequirements:
+  - species: 8
+    minPoints: 10
+    maxPoints: 16
+    tolerance: 0
+    weight: 2
+  - species: 4
+    minPoints: 10
+    maxPoints: 16
+    tolerance: 0
+    weight: 2
+  categoryRequirements:
+  - category: 1
+    mustHave: 1
+    minCount: 1
+    weight: 1
+  - category: 2
+    mustHave: 1
+    minCount: 2
+    weight: 1.5
+  - category: 4
+    mustHave: 1
+    minCount: 1
+    weight: 1.5

@@ -38,7 +38,7 @@ public class CameraController : MonoBehaviour
 
     private void Start()
     {
-        _rotation = new Vector2(0, 0);
+        _rotation = new Vector2(transform.localEulerAngles.y, 0f);
         _targetShake = standingShake;
         if (cameraTransform != null)
             _cameraPos = cameraTransform.localPosition;

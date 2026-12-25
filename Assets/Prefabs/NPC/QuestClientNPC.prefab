@@ -1,0 +1,139 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &5203111850175528605
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2739403294906967593, guid: ec3bb51d6567c4c66bc5708efbacfb23, type: 3}
+      propertyPath: m_Name
+      value: QuestClientNPC
+      objectReference: {fileID: 0}
+    - target: {fileID: 3183228201435686870, guid: ec3bb51d6567c4c66bc5708efbacfb23, type: 3}
+      propertyPath: dialogGraph
+      value: 
+      objectReference: {fileID: 11400000, guid: f7fc9e90a918541dbb5db5c9c68f67bd, type: 2}
+    - target: {fileID: 3183228201435686870, guid: ec3bb51d6567c4c66bc5708efbacfb23, type: 3}
+      propertyPath: maxDialogueDistance
+      value: 5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3183228201435686870, guid: ec3bb51d6567c4c66bc5708efbacfb23, type: 3}
+      propertyPath: lookAtPlayerDuringDialogue
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4275163319212659908, guid: ec3bb51d6567c4c66bc5708efbacfb23, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4275163319212659908, guid: ec3bb51d6567c4c66bc5708efbacfb23, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.18
+      objectReference: {fileID: 0}
+    - target: {fileID: 4275163319212659908, guid: ec3bb51d6567c4c66bc5708efbacfb23, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 3.45
+      objectReference: {fileID: 0}
+    - target: {fileID: 4275163319212659908, guid: ec3bb51d6567c4c66bc5708efbacfb23, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4275163319212659908, guid: ec3bb51d6567c4c66bc5708efbacfb23, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4275163319212659908, guid: ec3bb51d6567c4c66bc5708efbacfb23, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4275163319212659908, guid: ec3bb51d6567c4c66bc5708efbacfb23, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4275163319212659908, guid: ec3bb51d6567c4c66bc5708efbacfb23, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4275163319212659908, guid: ec3bb51d6567c4c66bc5708efbacfb23, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4275163319212659908, guid: ec3bb51d6567c4c66bc5708efbacfb23, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2739403294906967593, guid: ec3bb51d6567c4c66bc5708efbacfb23, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1983142677231589808}
+    - targetCorrespondingSourceObject: {fileID: 2739403294906967593, guid: ec3bb51d6567c4c66bc5708efbacfb23, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 303300438111405556}
+  m_SourcePrefab: {fileID: 100100000, guid: ec3bb51d6567c4c66bc5708efbacfb23, type: 3}
+--- !u!23 &716079837270685787 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 4739243078915770054, guid: ec3bb51d6567c4c66bc5708efbacfb23, type: 3}
+  m_PrefabInstance: {fileID: 5203111850175528605}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6083875167960080948 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2043348430633491625, guid: ec3bb51d6567c4c66bc5708efbacfb23, type: 3}
+  m_PrefabInstance: {fileID: 5203111850175528605}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7940262177026382004}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38913ca5058664d278e9a0062c787435, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::cherrydev.DialogBehaviour
+--- !u!114 &7212571454351743307 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3183228201435686870, guid: ec3bb51d6567c4c66bc5708efbacfb23, type: 3}
+  m_PrefabInstance: {fileID: 5203111850175528605}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7940262177026382004}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24689a85c0991485fa8c8ed73776d426, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueInteractable
+--- !u!1 &7940262177026382004 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2739403294906967593, guid: ec3bb51d6567c4c66bc5708efbacfb23, type: 3}
+  m_PrefabInstance: {fileID: 5203111850175528605}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1983142677231589808
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7940262177026382004}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a92d1c385d3434ba285d2dbeaaa3156d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NpcWaypointMover
+  moveSpeed: 2.6
+  turnSpeed: 9
+  arrivalThreshold: 0.08
+--- !u!114 &303300438111405556
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7940262177026382004}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e19fb8e60cdf4224b0b0f932061851b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::QuestNpcController
+  dialogBehaviour: {fileID: 6083875167960080948}
+  dialogueInteractable: {fileID: 7212571454351743307}
+  bodyTintRenderer: {fileID: 716079837270685787}
