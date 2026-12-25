@@ -14,6 +14,9 @@ public class BaitData : ScriptableObject, IBaitStatsProvider
     [Header("Composed from AnimalMaker Parts")]
     [SerializeField] private List<AnimalPartData> parts = new();
 
+    [Header("Bait Base Filling")]
+    [SerializeField] private EBaitFilling filling = EBaitFilling.None;
+
     [Header("Optional Extra Species Points")]
     [SerializeField] private SDictionary<EAnimalSpecies, int> bonusSpeciesPoints = new();
 
@@ -24,6 +27,7 @@ public class BaitData : ScriptableObject, IBaitStatsProvider
     public string DisplayName => string.IsNullOrWhiteSpace(displayName) ? name : displayName;
     public string ShortDescription => shortDescription;
     public IReadOnlyList<AnimalPartData> Parts => parts;
+    public EBaitFilling Filling => filling;
     public Color AccentColor => accentColor;
 
     public Dictionary<EAnimalSpecies, int> GetSpeciesPoints()
@@ -105,6 +109,14 @@ public class BaitData : ScriptableObject, IBaitStatsProvider
             sb.Append(string.Join(", ", categories
                 .OrderBy(kvp => (int)kvp.Key)
                 .Select(kvp => kvp.Value > 1 ? $"{kvp.Key} x{kvp.Value}" : kvp.Key.ToString())));
+        }
+
+        if (filling != EBaitFilling.None)
+        {
+            if (sb.Length > 0)
+                sb.Append(" | ");
+
+            sb.Append($"Baza: {BaitFillingCatalog.GetPolishName(filling)}");
         }
 
         return sb.ToString();

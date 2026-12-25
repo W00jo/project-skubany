@@ -18,9 +18,18 @@ public class ObjectRotationController : MonoBehaviour
     public Action OnSnapAndRotate;
     public Action OnSnapAndTilt;
 
+    private Transform ActiveCameraTransform => _cameraTransform != null ? _cameraTransform : (Camera.main != null ? Camera.main.transform : null);
+
     private void Start()
     {
-        _cameraTransform = Camera.main.transform;
+        if (Camera.main != null)
+            _cameraTransform = Camera.main.transform;
+    }
+
+    private void OnEnable()
+    {
+        if (Camera.main != null)
+            _cameraTransform = Camera.main.transform;
     }
 
     private void Update()
@@ -80,7 +89,9 @@ public class ObjectRotationController : MonoBehaviour
 
     private Vector3 GetRotateVector(Vector2 inVector)
     {
-        return -inVector.x * _cameraTransform.up + inVector.y * _cameraTransform.right;
+        var cam = ActiveCameraTransform;
+        if (cam == null) return Vector3.zero;
+        return -inVector.x * cam.up + inVector.y * cam.right;
     }
 
     private IEnumerator SnapAndRotateRoutine(Vector3 rotation, Vector2Int direction, float time)

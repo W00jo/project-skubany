@@ -26,6 +26,8 @@ public class PartsHierarchy
 
     public AnimalPart Root => _parts.FirstOrDefault(kvp => kvp.Value.parent == null).Key;
 
+    public void Clear() => _parts.Clear();
+
     public void Add(AnimalPart part, AnimalPart parent, IEnumerable<AnimalPart> children)
     {
         _parts.TryAdd(part, new PartData(parent, new HashSet<AnimalPart>(children)));

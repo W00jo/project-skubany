@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 public class AnimalMaker : MonoBehaviour
 {
@@ -23,9 +24,87 @@ public class AnimalMaker : MonoBehaviour
     private ComponentRaycaster _raycaster;
     private readonly PartsHierarchy _hierarchy = new();
     private AnimalPart _root;
+    private Quaternion _initialRootParentRotation = Quaternion.identity;
+    private EBaitFilling _currentFilling = EBaitFilling.None;
+
+    public AnimalPart RootPart => _root;
+    public EBaitFilling CurrentFilling => _currentFilling;
+
+    public void SetBaitFilling(EBaitFilling filling)
+    {
+        _currentFilling = filling;
+        if (_root != null)
+        {
+            BaitFillingCatalog.ApplyFillingVisualToRoot(_root, filling);
+        }
+
+        if (animalInfoController != null)
+        {
+            animalInfoController.SetFilling(filling);
+        }
+    }
+    public int AttachedPartCount
+    {
+        get
+        {
+            if (_root == null) return 0;
+            var all = _root.GetComponentsInChildren<AnimalPart>(true);
+            return Mathf.Max(0, all.Length - 1);
+        }
+    }
+
+    public List<AnimalPartData> CollectAssembledParts()
+    {
+        var result = new List<AnimalPartData>();
+        if (_root == null)
+            return result;
+
+        var all = _root.GetComponentsInChildren<AnimalPart>(true);
+        for (int i = 0; i < all.Length; i++)
+        {
+            if (all[i] != null && all[i].DataReference != null)
+            {
+                result.Add(all[i].DataReference);
+            }
+        }
+
+        return result;
+    }
+
+    public void ResetWorkspace()
+    {
+        if (_root != null)
+        {
+            Destroy(_root.gameObject);
+            _root = null;
+        }
+
+        _hierarchy.Clear();
+        _currentFilling = EBaitFilling.None;
+        if (animalInfoController != null)
+            animalInfoController.ResetInfo();
+
+        if (rootParent != null)
+            rootParent.localRotation = _initialRootParentRotation;
+
+        _root = Instantiate(rootPart.Part, rootParent);
+        _root.name = "Root";
+        _root.DataReference = rootPart;
+        _hierarchy.Add(_root, null);
+        BaitFillingCatalog.ApplyFillingVisualToRoot(_root, _currentFilling);
+
+        if (stateMachine != null && stateMachine.AddObjectState != null)
+        {
+            stateMachine.AddObjectState.ChangeRootPart(_root);
+            stateMachine.SwitchTo(MakerState.AddObject);
+        }
+    }
 
     private void Awake()
     {
+        if (rootParent != null)
+            _initialRootParentRotation = rootParent.localRotation;
+
         _raycaster = new ComponentRaycaster();
         _attachment = new FreeformAttachment(_raycaster);
         _validator = new PartPlacementValidator(16, partLayer);
@@ -37,6 +116,12 @@ public class AnimalMaker : MonoBehaviour
         _root.name = "Root";
         _root.DataReference = rootPart;
         _hierarchy.Add(_root, null);
+        if (_currentFilling != EBaitFilling.None)
+        {
+            BaitFillingCatalog.ApplyFillingVisualToRoot(_root, _currentFilling);
+            if (animalInfoController != null)
+                animalInfoController.SetFilling(_currentFilling);
+        }
 
         stateMachine.Initialize(_raycaster, _validator, _attachment, previewController, partLayer, _hierarchy, placementRules);
         previewController.Initialize(_attachment, _validator, partLayer);
@@ -58,18 +143,32 @@ public class AnimalMaker : MonoBehaviour
 
     public void StartAction()
     {
+        if (BestiaryUI.IsAnyOpen || WorkshopStationController.IsBaseSelectionOpen)
+            return;
+
+        if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+            return;
+
         if (stateMachine.CurrentState is IMakerState makerState)
             makerState.StartAction();
     }
 
     public void EndAction()
     {
+        if (BestiaryUI.IsAnyOpen || WorkshopStationController.IsBaseSelectionOpen)
+            return;
+
         if (stateMachine.CurrentState is IMakerState makerState)
             makerState.EndAction();
     }
 
-    public void ModifyRotation(float value) 
-        => stateMachine.Dispatch<IChangeRotationActionReceiver>(receiver => receiver.ChangeRotation(rotationValueModifier * value));
+    public void ModifyRotation(float value)
+    {
+        if (BestiaryUI.IsAnyOpen || WorkshopStationController.IsBaseSelectionOpen)
+            return;
+
+        stateMachine.Dispatch<IChangeRotationActionReceiver>(receiver => receiver.ChangeRotation(rotationValueModifier * value));
+    }
 
     private void OnPartDataSelected(AnimalPartData partData)
     {
@@ -87,11 +186,15 @@ public class AnimalMaker : MonoBehaviour
 
     private void OnPartDestroyed(AnimalPart animalPart)
     {
-        var data = partsBank.FindData(animalPart);
-        
-        partsBank.IncreaseAmount(partsBank.FindData(animalPart));
+        var data = animalPart != null && animalPart.DataReference != null
+            ? animalPart.DataReference
+            : partsBank.FindData(animalPart);
 
-        animalInfoController.RemoveInfo(data.SpeciesPoints.ToDictionary());
+        if (data != null)
+        {
+            partsBank.AddPart(data, 1);
+            animalInfoController.RemoveInfo(data.SpeciesPoints.ToDictionary());
+        }
 
         stateMachine.Dispatch<IPartDestroyedReceiver>(receiver => receiver.OnPartDestroyed(animalPart));
     }

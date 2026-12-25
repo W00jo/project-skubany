@@ -25,11 +25,18 @@ public class WorldSpaceDialogueBubble : MonoBehaviour
     [SerializeField] private string nextHint = "[E / Spacja] Dalej";
     [SerializeField] private string answerHintFormat = "[1–{0}] Wybierz odpowiedź";
 
+    [Header("Split-Dialogue Position Offset")]
+    [SerializeField] private Vector3 splitDialogueLocalPosition = new(-0.92f, 1.82f, 0f);
+
     private Camera _cachedCamera;
     private bool _isVisible;
+    private Vector3 _defaultLocalPosition;
+    private bool _capturedDefaultLocalPos;
 
     private void Awake()
     {
+        _defaultLocalPosition = transform.localPosition;
+        _capturedDefaultLocalPos = true;
         HideImmediate();
     }
 
@@ -105,6 +112,13 @@ public class WorldSpaceDialogueBubble : MonoBehaviour
 
     private void HandleDialogStarted()
     {
+        if (_capturedDefaultLocalPos)
+        {
+            transform.localPosition = SplitDialogueAnswerBar.IsActiveInstance
+                ? splitDialogueLocalPosition
+                : _defaultLocalPosition;
+        }
+
         Show();
         UpdateBillboard(smooth: false);
     }
@@ -176,6 +190,28 @@ public class WorldSpaceDialogueBubble : MonoBehaviour
     private void HandleAnswersDisplayed(IReadOnlyList<string> answers)
     {
         Show();
+
+        if (SplitDialogueAnswerBar.IsActiveInstance)
+        {
+            if (answersContainer != null)
+            {
+                answersContainer.SetActive(false);
+            }
+
+            if (sentenceText != null)
+            {
+                sentenceText.gameObject.SetActive(true);
+            }
+
+            if (hintText != null)
+            {
+                hintText.text = answers.Count == 1
+                    ? "[1 / Klik na dole] Wybierz odpowiedź"
+                    : $"[1–{answers.Count} / Klik na dole] Wybierz odpowiedź";
+            }
+
+            return;
+        }
 
         if (sentenceText != null)
         {
@@ -265,18 +301,28 @@ public class WorldSpaceDialogueBubble : MonoBehaviour
             return;
         }
 
-        Vector3 awayFromCamera = transform.position - _cachedCamera.transform.position;
-        if (lockVerticalTilt)
+        Quaternion targetRotation;
+        if (SplitDialogueAnswerBar.IsActiveInstance)
         {
-            awayFromCamera.y = 0f;
+            // Keep the textbox perfectly straight & parallel to the camera plane (no perspective skew!)
+            targetRotation = _cachedCamera.transform.rotation;
+        }
+        else
+        {
+            Vector3 flatForward = _cachedCamera.transform.forward;
+            if (lockVerticalTilt)
+            {
+                flatForward.y = 0f;
+            }
+
+            if (flatForward.sqrMagnitude < 0.0001f)
+            {
+                return;
+            }
+
+            targetRotation = Quaternion.LookRotation(flatForward.normalized, Vector3.up);
         }
 
-        if (awayFromCamera.sqrMagnitude < 0.0001f)
-        {
-            return;
-        }
-
-        Quaternion targetRotation = Quaternion.LookRotation(awayFromCamera.normalized, Vector3.up);
         if (smooth && billboardSmoothSpeed > 0f)
         {
             transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * billboardSmoothSpeed);

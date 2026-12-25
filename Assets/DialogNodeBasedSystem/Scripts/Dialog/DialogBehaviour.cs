@@ -58,6 +58,16 @@ namespace cherrydev
         public bool IsDialogStarted => isDialogStarted;
         public bool IsWaitingForAnswer => isWaitingForAnswer;
 
+        public void RefreshActiveAnswers()
+        {
+            if (!isDialogStarted || !isWaitingForAnswer || activeAnswerNode == null)
+            {
+                return;
+            }
+
+            HandleAnswerNode(activeAnswerNode);
+        }
+
         public bool IsCanSkippingText
         {
             get => isCanSkippingText;

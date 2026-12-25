@@ -87,7 +87,11 @@ public static class BestiaryAndQuestsSetup
                 new PartCategoryRequirement { category = EPartCategory.Head, mustHave = true, minCount = 1, weight = 1.0f },
                 new PartCategoryRequirement { category = EPartCategory.Tail, mustHave = true, minCount = 1, weight = 1.5f },
                 new PartCategoryRequirement { category = EPartCategory.Wings, mustHave = false, minCount = 1, weight = 1.0f }
-            });
+            },
+            new[] { EBaitFilling.PoisonedMeat, EBaitFilling.Sulfur },
+            new[] { EBaitFilling.Saltpeter, EBaitFilling.Tar, EBaitFilling.Lime },
+            new[] { EBaitFilling.Glass, EBaitFilling.MetalStakes },
+            4.5f);
 
         var monster2 = ConfigureMonster(
             $"{BestiaryFolder}/Monster_Potwor2.asset",
@@ -105,7 +109,11 @@ public static class BestiaryAndQuestsSetup
                 new PartCategoryRequirement { category = EPartCategory.Head, mustHave = true, minCount = 1, weight = 1.0f },
                 new PartCategoryRequirement { category = EPartCategory.Leg, mustHave = true, minCount = 2, weight = 1.5f },
                 new PartCategoryRequirement { category = EPartCategory.Wings, mustHave = true, minCount = 1, weight = 1.5f }
-            });
+            },
+            new[] { EBaitFilling.Tar, EBaitFilling.Saltpeter },
+            new[] { EBaitFilling.Sulfur, EBaitFilling.PoisonedMeat, EBaitFilling.Glass },
+            new[] { EBaitFilling.Lime, EBaitFilling.MetalStakes },
+            4.5f);
 
         var monster3 = ConfigureMonster(
             $"{BestiaryFolder}/Monster_Potwor3.asset",
@@ -123,7 +131,11 @@ public static class BestiaryAndQuestsSetup
                 new PartCategoryRequirement { category = EPartCategory.Wings, mustHave = true, minCount = 2, weight = 1.5f },
                 new PartCategoryRequirement { category = EPartCategory.Leg, mustHave = true, minCount = 1, weight = 1.5f },
                 new PartCategoryRequirement { category = EPartCategory.Tail, mustHave = false, minCount = 1, weight = 1.0f }
-            });
+            },
+            new[] { EBaitFilling.MetalStakes, EBaitFilling.Lime },
+            new[] { EBaitFilling.Sulfur, EBaitFilling.Saltpeter, EBaitFilling.Tar },
+            new[] { EBaitFilling.PoisonedMeat, EBaitFilling.Glass },
+            4.5f);
 
         var monsterBazyliszek = ConfigureMonster(
             $"{BestiaryFolder}/Monster_Bazyliszek.asset",
@@ -141,7 +153,11 @@ public static class BestiaryAndQuestsSetup
                 new PartCategoryRequirement { category = EPartCategory.Wings, mustHave = true, minCount = 1, weight = 1.5f },
                 new PartCategoryRequirement { category = EPartCategory.Head, mustHave = true, minCount = 1, weight = 1.0f },
                 new PartCategoryRequirement { category = EPartCategory.Leg, mustHave = true, minCount = 1, weight = 1.0f }
-            });
+            },
+            new[] { EBaitFilling.Glass, EBaitFilling.Lime },
+            new[] { EBaitFilling.Saltpeter, EBaitFilling.MetalStakes, EBaitFilling.Sulfur },
+            new[] { EBaitFilling.Tar, EBaitFilling.PoisonedMeat },
+            4.5f);
 
         var database = LoadOrCreateAsset<BestiaryDatabase>($"{BestiaryFolder}/BestiaryDatabase.asset");
         {
@@ -159,43 +175,52 @@ public static class BestiaryAndQuestsSetup
         var baitBazyliszek = ConfigureBait(
             $"{BaitsFolder}/Bait_Bazyliszek.asset",
             "bait_bazyliszek",
-            "Ptasia Przynęta",
-            "Przynęta z cechami ptactwa (Kaczka + Gęś, głowa, nogi, skrzydła) — idealna na Bazyliszka.",
-            new Color(0.92f, 0.78f, 0.24f, 1f),
+            "Ptasia Przynęta (Szkło)",
+            "Przynęta z cechami ptactwa (Kaczka + Gęś, głowa, nogi, skrzydła) wypchana szkłem — idealna na Bazyliszka.",
+            new Color(0.54f, 0.88f, 0.96f, 1f),
             new[] { apRoot, apDog, apLeg, apWAngel },
-            new[] { (EAnimalSpecies.Duck, 10), (EAnimalSpecies.Goose, 8) });
+            new[] { (EAnimalSpecies.Duck, 10), (EAnimalSpecies.Goose, 8) },
+            EBaitFilling.Glass);
 
         var bait1 = ConfigureBait(
             $"{BaitsFolder}/Bait_Potwor1.asset",
             "bait_potwor_1",
-            "Pies-Niedźwiedź",
-            "Dopasowana pod POTWÓR 1 (Pies + Niedźwiedź + Ogon, bez skrzydeł).",
+            "Pies-Niedźwiedź (Zatrute mięso)",
+            "Dopasowana pod POTWÓR 1 (Pies + Niedźwiedź + Ogon, bez skrzydeł, baza: Zatrute mięso).",
             new Color(0.80f, 0.49f, 0.24f, 1f),
-            new[] { apRoot, apDog, apBear, apTail });
+            new[] { apRoot, apDog, apBear, apTail },
+            null,
+            EBaitFilling.PoisonedMeat);
 
         var bait2 = ConfigureBait(
             $"{BaitsFolder}/Bait_Potwor2.asset",
             "bait_potwor_2",
-            "Skrzydlaty Tygrys",
-            "Dopasowana pod POTWÓR 2 (Tygrys + Wilk + 2x Noga + Skrzydła).",
+            "Skrzydlaty Tygrys (Smoła)",
+            "Dopasowana pod POTWÓR 2 (Tygrys + Wilk + 2x Noga + Skrzydła, baza: Smoła).",
             new Color(0.22f, 0.70f, 0.56f, 1f),
-            new[] { apRoot, apTiger, apLeg, apLeg, apWAngel });
+            new[] { apRoot, apTiger, apLeg, apLeg, apWAngel },
+            null,
+            EBaitFilling.Tar);
 
         var bait3 = ConfigureBait(
             $"{BaitsFolder}/Bait_Potwor3.asset",
             "bait_potwor_3",
-            "Mecha-Niedźwiedź",
-            "Dopasowana pod POTWÓR 3 (Robot + Niedźwiedź + 2x Skrzydła + Noga, bez ogona).",
+            "Mecha-Niedźwiedź (Metalowe pale)",
+            "Dopasowana pod POTWÓR 3 (Robot + Niedźwiedź + 2x Skrzydła + Noga, bez ogona, baza: Metalowe pale).",
             new Color(0.35f, 0.54f, 0.88f, 1f),
-            new[] { apRoot, apBear, apLeg, apWDem1, apWDem2 });
+            new[] { apRoot, apBear, apLeg, apWDem1, apWDem2 },
+            null,
+            EBaitFilling.MetalStakes);
 
         var baitWeak = ConfigureBait(
             $"{BaitsFolder}/Bait_WeakMixed.asset",
             "bait_weak_mixed",
-            "Mieszany Składak",
+            "Mieszany Składak (Saletra)",
             "Słaba/mieszana przynęta testowa (~35-45% dopasowania do każdego potwora).",
             new Color(0.62f, 0.58f, 0.65f, 1f),
-            new[] { apRoot, apDog, apLeg, apWAngel });
+            new[] { apRoot, apDog, apLeg, apWAngel },
+            null,
+            EBaitFilling.Saltpeter);
 
         var graph = BuildTemplateDialogGraph();
         var bazyliszekGraph = BuildBazyliszekDialogGraph();
@@ -684,31 +709,31 @@ public static class BestiaryAndQuestsSetup
         thresholdText.rectTransform.offsetMin = new Vector2(26f, -98f);
         thresholdText.rectTransform.offsetMax = new Vector2(-26f, -68f);
 
-        var descText = CreateTmp("DescriptionText", rightCol, fontAsset, "Opis potwora...", 18f, FontStyles.Normal, new Color(0.88f, 0.91f, 0.95f, 1f), TextAlignmentOptions.TopLeft);
+        var descText = CreateTmp("DescriptionText", rightCol, fontAsset, "Opis potwora...", 17f, FontStyles.Normal, new Color(0.88f, 0.91f, 0.95f, 1f), TextAlignmentOptions.TopLeft);
         descText.textWrappingMode = TextWrappingModes.Normal;
         descText.rectTransform.anchorMin = new Vector2(0f, 1f);
         descText.rectTransform.anchorMax = new Vector2(1f, 1f);
         descText.rectTransform.pivot = new Vector2(0.5f, 1f);
-        descText.rectTransform.offsetMin = new Vector2(26f, -228f);
-        descText.rectTransform.offsetMax = new Vector2(-26f, -104f);
+        descText.rectTransform.offsetMin = new Vector2(26f, -198f);
+        descText.rectTransform.offsetMax = new Vector2(-26f, -98f);
 
         // Thin Divider
         var divider = CreateUiRect("Divider", rightCol);
         divider.anchorMin = new Vector2(0f, 1f);
         divider.anchorMax = new Vector2(1f, 1f);
         divider.pivot = new Vector2(0.5f, 1f);
-        divider.offsetMin = new Vector2(26f, -238f);
-        divider.offsetMax = new Vector2(-26f, -236f);
+        divider.offsetMin = new Vector2(26f, -206f);
+        divider.offsetMax = new Vector2(-26f, -204f);
         var divImg = divider.gameObject.AddComponent<Image>();
         divImg.color = new Color(0.28f, 0.34f, 0.42f, 0.7f);
 
-        var reqText = CreateTmp("RequirementsText", rightCol, fontAsset, "Wymagania...", 18f, FontStyles.Normal, new Color(0.93f, 0.95f, 0.98f, 1f), TextAlignmentOptions.TopLeft);
+        var reqText = CreateTmp("RequirementsText", rightCol, fontAsset, "Wymagania...", 16.5f, FontStyles.Normal, new Color(0.93f, 0.95f, 0.98f, 1f), TextAlignmentOptions.TopLeft);
         reqText.textWrappingMode = TextWrappingModes.Normal;
-        reqText.lineSpacing = 4f;
+        reqText.lineSpacing = 2.5f;
         reqText.rectTransform.anchorMin = new Vector2(0f, 0f);
         reqText.rectTransform.anchorMax = new Vector2(1f, 1f);
-        reqText.rectTransform.offsetMin = new Vector2(26f, 16f);
-        reqText.rectTransform.offsetMax = new Vector2(-26f, -248f);
+        reqText.rectTransform.offsetMin = new Vector2(26f, 14f);
+        reqText.rectTransform.offsetMax = new Vector2(-26f, -214f);
 
         // Wire BestiaryUI SerializedFields
         var so = new SerializedObject(bestiaryUI);
@@ -1082,7 +1107,9 @@ public static class BestiaryAndQuestsSetup
 
     private static MonsterData ConfigureMonster(
         string path, string id, string displayName, string description, float threshold,
-        SpeciesPointRequirement[] speciesReqs, PartCategoryRequirement[] catReqs)
+        SpeciesPointRequirement[] speciesReqs, PartCategoryRequirement[] catReqs,
+        EBaitFilling[] effectiveFillings = null, EBaitFilling[] ineffectiveFillings = null, EBaitFilling[] badFillings = null,
+        float fillingWeight = 4.5f)
     {
         var m = LoadOrCreateAsset<MonsterData>(path);
         var so = new SerializedObject(m);
@@ -1091,6 +1118,11 @@ public static class BestiaryAndQuestsSetup
         so.FindProperty("description").stringValue = description;
         so.FindProperty("successThresholdPercent").floatValue = threshold;
         so.FindProperty("isUnlockedByDefault").boolValue = true;
+        so.FindProperty("fillingWeight").floatValue = fillingWeight;
+
+        WriteFillingArray(so.FindProperty("effectiveFillings"), effectiveFillings);
+        WriteFillingArray(so.FindProperty("ineffectiveFillings"), ineffectiveFillings);
+        WriteFillingArray(so.FindProperty("badFillings"), badFillings);
 
         var spProp = so.FindProperty("speciesRequirements");
         spProp.arraySize = speciesReqs.Length;
@@ -1120,6 +1152,17 @@ public static class BestiaryAndQuestsSetup
         return m;
     }
 
+    private static void WriteFillingArray(SerializedProperty prop, EBaitFilling[] values)
+    {
+        if (prop == null) return;
+        int count = values != null ? values.Length : 0;
+        prop.arraySize = count;
+        for (int i = 0; i < count; i++)
+        {
+            prop.GetArrayElementAtIndex(i).enumValueIndex = (int)values[i];
+        }
+    }
+
     private static BaitData ConfigureBait(
         string path,
         string id,
@@ -1127,7 +1170,8 @@ public static class BestiaryAndQuestsSetup
         string desc,
         Color color,
         AnimalPartData[] parts,
-        (EAnimalSpecies species, int points)[] bonusPoints = null)
+        (EAnimalSpecies species, int points)[] bonusPoints = null,
+        EBaitFilling filling = EBaitFilling.None)
     {
         var b = LoadOrCreateAsset<BaitData>(path);
         var so = new SerializedObject(b);
@@ -1135,6 +1179,7 @@ public static class BestiaryAndQuestsSetup
         so.FindProperty("displayName").stringValue = displayName;
         so.FindProperty("shortDescription").stringValue = desc;
         so.FindProperty("accentColor").colorValue = color;
+        so.FindProperty("filling").enumValueIndex = (int)filling;
         var pProp = so.FindProperty("parts");
         pProp.arraySize = parts.Length;
         for (int i = 0; i < parts.Length; i++)

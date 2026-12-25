@@ -13,15 +13,16 @@ MonoBehaviour:
   m_Name: Bait_Potwor3
   m_EditorClassIdentifier: Assembly-CSharp::BaitData
   baitId: bait_potwor_3
-  displayName: "Mecha-Nied\u017Awied\u017A"
+  displayName: "Mecha-Nied\u017Awied\u017A (Metalowe pale)"
   shortDescription: "Dopasowana pod POTW\xD3R 3 (Robot + Nied\u017Awied\u017A + 2x
-    Skrzyd\u0142a + Noga, bez ogona)."
+    Skrzyd\u0142a + Noga, bez ogona, baza: Metalowe pale)."
   parts:
   - {fileID: 11400000, guid: 84bf59ecc04b5ed4eb5d27680a432138, type: 2}
   - {fileID: 11400000, guid: 01477510465f9a64bb6fcdd6e54efd46, type: 2}
   - {fileID: 11400000, guid: c1deb8f8bf5c6fe448443fee2d9f50f0, type: 2}
   - {fileID: 11400000, guid: 2c5fd3271414f0b459435afb275b4bf1, type: 2}
   - {fileID: 11400000, guid: 295eba94305387245bfac25721850433, type: 2}
+  filling: 7
   bonusSpeciesPoints:
     m_array: []
   accentColor: {r: 0.35, g: 0.54, b: 0.88, a: 1}

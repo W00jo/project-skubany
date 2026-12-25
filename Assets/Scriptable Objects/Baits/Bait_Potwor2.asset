@@ -13,14 +13,16 @@ MonoBehaviour:
   m_Name: Bait_Potwor2
   m_EditorClassIdentifier: Assembly-CSharp::BaitData
   baitId: bait_potwor_2
-  displayName: Skrzydlaty Tygrys
-  shortDescription: "Dopasowana pod POTW\xD3R 2 (Tygrys + Wilk + 2x Noga + Skrzyd\u0142a)."
+  displayName: "Skrzydlaty Tygrys (Smo\u0142a)"
+  shortDescription: "Dopasowana pod POTW\xD3R 2 (Tygrys + Wilk + 2x Noga + Skrzyd\u0142a,
+    baza: Smo\u0142a)."
   parts:
   - {fileID: 11400000, guid: 84bf59ecc04b5ed4eb5d27680a432138, type: 2}
   - {fileID: 11400000, guid: 1615123129df2124fb7bda12a12bc4b3, type: 2}
   - {fileID: 11400000, guid: c1deb8f8bf5c6fe448443fee2d9f50f0, type: 2}
   - {fileID: 11400000, guid: c1deb8f8bf5c6fe448443fee2d9f50f0, type: 2}
   - {fileID: 11400000, guid: 0b33093dad0f7844989a4558475caef5, type: 2}
+  filling: 3
   bonusSpeciesPoints:
     m_array: []
   accentColor: {r: 0.22, g: 0.7, b: 0.56, a: 1}

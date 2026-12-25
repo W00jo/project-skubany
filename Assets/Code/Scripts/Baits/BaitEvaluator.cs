@@ -19,6 +19,8 @@ public struct BaitEvaluationResult
     public int matchPercentRounded;
     public float thresholdPercent;
     public bool isSuccess;
+    public bool hasFillingEvaluation;
+    public EFillingEffectiveness fillingEffectiveness;
     public string feedback;
     public List<RequirementEvaluationDetail> details;
 }
@@ -171,6 +173,53 @@ public static class BaitEvaluator
             }
         }
 
+        bool hasFillingEvaluation = false;
+        EFillingEffectiveness fillingEffectiveness = EFillingEffectiveness.Effective;
+
+        if (monster.HasFillingRules)
+        {
+            hasFillingEvaluation = true;
+            float weight = monster.EffectiveFillingWeight;
+            fillingEffectiveness = monster.EvaluateFillingEffectiveness(bait.Filling);
+
+            float score;
+            string discrepancy = null;
+            string effectiveList = monster.FormatFillingList(monster.EffectiveFillings);
+            string actualName = bait.Filling == EBaitFilling.None
+                ? "brak"
+                : BaitFillingCatalog.GetPolishName(bait.Filling);
+
+            switch (fillingEffectiveness)
+            {
+                case EFillingEffectiveness.Effective:
+                    score = 1f;
+                    break;
+                case EFillingEffectiveness.Ineffective:
+                    score = 0.40f;
+                    discrepancy = $"nieefektywna baza: {actualName} (efektywne: {effectiveList})";
+                    feedbackItems.Add(discrepancy);
+                    break;
+                default: // Bad
+                    score = 0f;
+                    discrepancy = bait.Filling == EBaitFilling.None
+                        ? $"brak bazy (efektywne: {effectiveList})"
+                        : $"zła baza: {actualName} (efektywne: {effectiveList})";
+                    feedbackItems.Add(discrepancy);
+                    break;
+            }
+
+            weightedScoreSum += score * weight;
+            totalWeight += weight;
+
+            details.Add(new RequirementEvaluationDetail
+            {
+                label = $"Filling:{bait.Filling}({fillingEffectiveness})",
+                normalizedScore = score,
+                weight = weight,
+                discrepancy = discrepancy ?? string.Empty
+            });
+        }
+
         float matchPercent = totalWeight > 0f
             ? Mathf.Clamp((weightedScoreSum / totalWeight) * 100f, 0f, 100f)
             : 100f;
@@ -188,6 +237,8 @@ public static class BaitEvaluator
             matchPercentRounded = rounded,
             thresholdPercent = threshold,
             isSuccess = isSuccess,
+            hasFillingEvaluation = hasFillingEvaluation,
+            fillingEffectiveness = fillingEffectiveness,
             feedback = feedback,
             details = details
         };

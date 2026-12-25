@@ -116,6 +116,12 @@ public class DialogueInteractable : MonoBehaviour, IInteractable, IInteractableP
 
     public void BeginInteraction(InteractionContext context)
     {
+        if (ShopModeManager.Instance != null && ShopModeManager.Instance.CurrentMode == ShopGameplayMode.FreeRoam)
+        {
+            ShopModeManager.Instance.EnterCounterStation();
+            return;
+        }
+
         StartDialogueForPlayer(context.Player);
     }
 

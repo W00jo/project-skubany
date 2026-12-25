@@ -52,6 +52,9 @@ public class BaitHoldController : MonoBehaviour
         if (BestiaryUI.IsAnyOpen || DialogBehaviour.ActiveDialogCount > 0)
             return;
 
+        if (ShopModeManager.Instance != null && ShopModeManager.Instance.CurrentMode != ShopGameplayMode.FreeRoam)
+            return;
+
         if (_heldBait == null)
             return;
 
@@ -67,12 +70,36 @@ public class BaitHoldController : MonoBehaviour
         if (bait == null || bait == _heldBait)
             return;
 
+        BaitShowcase targetShowcase = bait.CurrentShowcase;
+        int freedSlotIndex = bait.CurrentShowcaseSlot;
+        if (targetShowcase != null)
+        {
+            targetShowcase.ReleaseBait(bait);
+        }
+
         if (_heldBait != null)
         {
             var previous = _heldBait;
             _heldBait = null;
-            previous.ReturnToHomeImmediate();
-            Debug.Log($"[BaitHoldController] Returned previous bait '{previous.DisplayName}' to home spot.");
+
+            if (previous.IsCraftedDisposable)
+            {
+                var showcase = targetShowcase != null ? targetShowcase : BaitShowcase.Instance;
+                if (showcase != null && showcase.TryPlaceBait(previous, freedSlotIndex))
+                {
+                    Debug.Log($"[BaitHoldController] Swapped crafted bait '{previous.DisplayName}' into showcase.");
+                }
+                else
+                {
+                    Debug.Log($"[BaitHoldController] No showcase slot available for '{previous.DisplayName}'; discarding.");
+                    Destroy(previous.gameObject);
+                }
+            }
+            else
+            {
+                previous.ReturnToHomeImmediate();
+                Debug.Log($"[BaitHoldController] Returned previous bait '{previous.DisplayName}' to home spot.");
+            }
         }
 
         _heldBait = bait;
@@ -83,10 +110,53 @@ public class BaitHoldController : MonoBehaviour
         OnHeldBaitChanged?.Invoke(_heldBait);
     }
 
+    public void AcceptNewlyCraftedBait(TestBaitInteractable newlyCrafted)
+    {
+        if (newlyCrafted == null)
+            return;
+
+        PickUpBait(newlyCrafted);
+    }
+
+    public bool TryPlaceHeldBaitInShowcase(BaitShowcase showcase)
+    {
+        if (_heldBait == null || showcase == null)
+            return false;
+
+        if (!showcase.HasFreeSlot)
+        {
+            if (heldBaitHudText != null)
+                heldBaitHudText.text = $"Witryna pełna! Trzymasz: <b>{_heldBait.DisplayName}</b>";
+            return false;
+        }
+
+        var toPlace = _heldBait;
+        _heldBait = null;
+
+        if (showcase.TryPlaceBait(toPlace))
+        {
+            RefreshHud();
+            OnHeldBaitChanged?.Invoke(null);
+            return true;
+        }
+
+        _heldBait = toPlace;
+        return false;
+    }
+
     public void ReturnHeldBaitToHome()
     {
         if (_heldBait == null)
             return;
+
+        if (_heldBait.IsCraftedDisposable)
+        {
+            if (BaitShowcase.Instance != null)
+            {
+                TryPlaceHeldBaitInShowcase(BaitShowcase.Instance);
+                return;
+            }
+        }
 
         var returned = _heldBait;
         _heldBait = null;
@@ -105,10 +175,17 @@ public class BaitHoldController : MonoBehaviour
         var delivered = _heldBait;
         _heldBait = null;
 
-        delivered.PrepareForDelayedRespawn();
-
-        float delay = respawnDelay >= 0f ? respawnDelay : defaultRespawnDelay;
-        StartCoroutine(RespawnBaitRoutine(delivered, delay));
+        if (delivered.IsCraftedDisposable)
+        {
+            Debug.Log($"[BaitHoldController] Consumed crafted bait '{delivered.DisplayName}'.");
+            Destroy(delivered.gameObject);
+        }
+        else
+        {
+            delivered.PrepareForDelayedRespawn();
+            float delay = respawnDelay >= 0f ? respawnDelay : defaultRespawnDelay;
+            StartCoroutine(RespawnBaitRoutine(delivered, delay));
+        }
 
         RefreshHud();
         OnHeldBaitChanged?.Invoke(null);
@@ -178,11 +255,12 @@ public class BaitHoldController : MonoBehaviour
 
         if (_heldBait != null)
         {
-            heldBaitHudText.text = $"Trzymasz: <b>{_heldBait.DisplayName}</b>  |  [G] Odłóż  |  [B] Bestiariusz";
+            string dropHint = _heldBait.IsCraftedDisposable ? "[G] Odłóż do witryny" : "[G] Odłóż";
+            heldBaitHudText.text = $"Trzymasz: <b>{_heldBait.DisplayName}</b>  |  {dropHint}  |  [B] Bestiariusz";
         }
         else
         {
-            heldBaitHudText.text = "Ręce wolne  |  [E] Podnieś przynętę / Porozmawiaj  |  [B] Bestiariusz";
+            heldBaitHudText.text = "Ręce wolne  |  [E] Interakcja  |  [B] Bestiariusz";
         }
     }
 }

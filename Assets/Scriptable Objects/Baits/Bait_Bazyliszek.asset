@@ -13,18 +13,19 @@ MonoBehaviour:
   m_Name: Bait_Bazyliszek
   m_EditorClassIdentifier: Assembly-CSharp::BaitData
   baitId: bait_bazyliszek
-  displayName: "Ptasia Przyn\u0119ta"
+  displayName: "Ptasia Przyn\u0119ta (Szk\u0142o)"
   shortDescription: "Przyn\u0119ta z cechami ptactwa (Kaczka + G\u0119\u015B, g\u0142owa,
-    nogi, skrzyd\u0142a) \u2014 idealna na Bazyliszka."
+    nogi, skrzyd\u0142a) wypchana szk\u0142em \u2014 idealna na Bazyliszka."
   parts:
   - {fileID: 11400000, guid: 84bf59ecc04b5ed4eb5d27680a432138, type: 2}
   - {fileID: 11400000, guid: 24c05d902bd35274d977754b321d4a4d, type: 2}
   - {fileID: 11400000, guid: c1deb8f8bf5c6fe448443fee2d9f50f0, type: 2}
   - {fileID: 11400000, guid: 0b33093dad0f7844989a4558475caef5, type: 2}
+  filling: 2
   bonusSpeciesPoints:
     m_array:
     - key: 1
       value: 10
     - key: 2
       value: 8
-  accentColor: {r: 0.92, g: 0.78, b: 0.24, a: 1}
+  accentColor: {r: 0.54, g: 0.88, b: 0.96, a: 1}

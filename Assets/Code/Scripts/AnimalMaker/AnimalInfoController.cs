@@ -15,11 +15,19 @@ public class AnimalInfoController : MonoBehaviour
     [SerializeField] private TextButton changeInfoModeButton;
     
     private readonly Dictionary<EAnimalSpecies, int> _speciesInfo = new();
+    private EBaitFilling _currentFilling = EBaitFilling.None;
 
     private void Start()
     {
         changeInfoModeButton.onClick.AddListener(SwitchInfoMode);
         UpdateButtonText();
+        RefreshDisplay();
+    }
+
+    public void SetFilling(EBaitFilling filling)
+    {
+        _currentFilling = filling;
+        RefreshDisplay();
     }
 
     public void AddInfo(Dictionary<EAnimalSpecies, int> info)
@@ -29,7 +37,7 @@ public class AnimalInfoController : MonoBehaviour
             AddSpeciesPower(spiecies, power);
         }
 
-        uiController.RefreshInfoText(_speciesInfo, infoMode);
+        RefreshDisplay();
     }
 
     public void RemoveInfo(Dictionary<EAnimalSpecies, int> info)
@@ -49,7 +57,20 @@ public class AnimalInfoController : MonoBehaviour
             _speciesInfo.Remove(s);
         }
 
-        uiController.RefreshInfoText(_speciesInfo, infoMode);
+        RefreshDisplay();
+    }
+
+    public void ResetInfo()
+    {
+        _speciesInfo.Clear();
+        _currentFilling = EBaitFilling.None;
+        RefreshDisplay();
+    }
+
+    private void RefreshDisplay()
+    {
+        if (uiController != null)
+            uiController.RefreshInfoText(_speciesInfo, infoMode, _currentFilling);
     }
 
     private void AddSpeciesPower(EAnimalSpecies species, int power)
@@ -68,7 +89,7 @@ public class AnimalInfoController : MonoBehaviour
     {
         infoMode = infoMode == SpeciesInfoMode.Total ? SpeciesInfoMode.Percentage : SpeciesInfoMode.Total;
 
-        uiController.RefreshInfoText(_speciesInfo, infoMode);
+        RefreshDisplay();
         UpdateButtonText();
     }
 

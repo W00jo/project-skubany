@@ -109,6 +109,8 @@ public class BestiaryUI : MonoBehaviour
 
         if (_isOpen && closeKey != Key.None && keyboard[closeKey].wasPressedThisFrame)
         {
+            if (ShopModeManager.Instance != null)
+                ShopModeManager.Instance.NotifyBestiaryClosedByEscape();
             Close();
         }
     }
@@ -151,6 +153,12 @@ public class BestiaryUI : MonoBehaviour
 
         if (!applyCursorAndCamera)
             return;
+
+        if (ShopModeManager.Instance != null)
+        {
+            ShopModeManager.Instance.ApplyCursorAndCameraForCurrentMode();
+            return;
+        }
 
         if (cameraController == null)
             cameraController = FindFirstObjectByType<CameraController>();

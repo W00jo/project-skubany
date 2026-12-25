@@ -82,6 +82,11 @@ public class QuestNpcController : MonoBehaviour
             dialogBehaviour.OnTriggerInvoked += HandleTriggerInvoked;
             dialogBehaviour.OnDialogFinished += HandleDialogFinished;
         }
+
+        if (BaitHoldController.Instance != null)
+        {
+            BaitHoldController.Instance.OnHeldBaitChanged += HandleHeldBaitChanged;
+        }
     }
 
     private void OnDisable()
@@ -94,6 +99,24 @@ public class QuestNpcController : MonoBehaviour
             dialogBehaviour.OnTriggerInvoked -= HandleTriggerInvoked;
             dialogBehaviour.OnDialogFinished -= HandleDialogFinished;
         }
+
+        if (BaitHoldController.Instance != null)
+        {
+            BaitHoldController.Instance.OnHeldBaitChanged -= HandleHeldBaitChanged;
+        }
+    }
+
+    private void HandleHeldBaitChanged(TestBaitInteractable _)
+    {
+        if (_state != NpcState.WaitingForPlayer || dialogBehaviour == null || !dialogBehaviour.IsDialogStarted)
+            return;
+
+        if (_baitHoldController == null)
+            _baitHoldController = BaitHoldController.Instance;
+
+        RefreshDialogueConditions();
+        RefreshDialogueTokens();
+        dialogBehaviour.RefreshActiveAnswers();
     }
 
     public void Initialize(

@@ -42,3 +42,7 @@ MonoBehaviour:
     mustHave: 0
     minCount: 1
     weight: 1
+  effectiveFillings: 0600000001000000
+  ineffectiveFillings: 040000000300000005000000
+  badFillings: 0200000007000000
+  fillingWeight: 4.5

@@ -29,6 +29,13 @@ public struct PartCategoryRequirement
     public float EffectiveWeight => weight > 0f ? weight : 1f;
 }
 
+public enum EFillingEffectiveness
+{
+    Effective = 0,
+    Ineffective = 1,
+    Bad = 2
+}
+
 [CreateAssetMenu(fileName = "MonsterData", menuName = "Scriptable Objects/Bestiary & Quests/Monster Data")]
 public class MonsterData : ScriptableObject
 {
@@ -47,6 +54,13 @@ public class MonsterData : ScriptableObject
     [SerializeField] private List<SpeciesPointRequirement> speciesRequirements = new();
     [SerializeField] private List<PartCategoryRequirement> categoryRequirements = new();
 
+    [Header("Bait Filling (Base) Effectiveness")]
+    [SerializeField] private List<EBaitFilling> effectiveFillings = new();
+    [SerializeField] private List<EBaitFilling> ineffectiveFillings = new();
+    [SerializeField] private List<EBaitFilling> badFillings = new();
+    [Min(0.01f)]
+    [SerializeField] private float fillingWeight = 4.5f;
+
     public string Id => string.IsNullOrWhiteSpace(id) ? name : id;
     public string MonsterName => string.IsNullOrWhiteSpace(monsterName) ? name : monsterName;
     public string Description => description;
@@ -54,6 +68,47 @@ public class MonsterData : ScriptableObject
     public bool IsUnlockedByDefault => isUnlockedByDefault;
     public IReadOnlyList<SpeciesPointRequirement> SpeciesRequirements => speciesRequirements;
     public IReadOnlyList<PartCategoryRequirement> CategoryRequirements => categoryRequirements;
+    public IReadOnlyList<EBaitFilling> EffectiveFillings => effectiveFillings;
+    public IReadOnlyList<EBaitFilling> IneffectiveFillings => ineffectiveFillings;
+    public IReadOnlyList<EBaitFilling> BadFillings => badFillings;
+    public float EffectiveFillingWeight => fillingWeight > 0f ? fillingWeight : 4.5f;
+
+    public bool HasFillingRules =>
+        (effectiveFillings != null && effectiveFillings.Count > 0) ||
+        (ineffectiveFillings != null && ineffectiveFillings.Count > 0) ||
+        (badFillings != null && badFillings.Count > 0);
+
+    public EFillingEffectiveness EvaluateFillingEffectiveness(EBaitFilling filling)
+    {
+        if (filling == EBaitFilling.None)
+            return EFillingEffectiveness.Bad;
+
+        if (effectiveFillings != null && effectiveFillings.Contains(filling))
+            return EFillingEffectiveness.Effective;
+
+        if (badFillings != null && badFillings.Contains(filling))
+            return EFillingEffectiveness.Bad;
+
+        if (ineffectiveFillings != null && ineffectiveFillings.Contains(filling))
+            return EFillingEffectiveness.Ineffective;
+
+        return EFillingEffectiveness.Ineffective;
+    }
+
+    public string FormatFillingList(IReadOnlyList<EBaitFilling> fillings)
+    {
+        if (fillings == null || fillings.Count == 0)
+            return "brak";
+
+        var names = new List<string>(fillings.Count);
+        for (int i = 0; i < fillings.Count; i++)
+        {
+            if (fillings[i] != EBaitFilling.None)
+                names.Add(BaitFillingCatalog.GetPolishName(fillings[i]));
+        }
+
+        return names.Count > 0 ? string.Join(", ", names) : "brak";
+    }
 
     public string BuildRequirementsDisplayText()
     {
@@ -99,6 +154,15 @@ public class MonsterData : ScriptableObject
                     sb.AppendLine($"  - <b>{catLabel}</b>: <color=#F08A7E>niepożądane (0 szt.)</color>  <color=#9CA6B5>(waga {req.EffectiveWeight:0.#})</color>");
                 }
             }
+        }
+
+        if (HasFillingRules)
+        {
+            sb.AppendLine();
+            sb.AppendLine($"<b>Wypełnienie (baza korpusu)</b>  <color=#9CA6B5>(waga {EffectiveFillingWeight:0.#})</color>:");
+            sb.AppendLine($"  - <color=#7EE092><b>Efektywna:</b></color> {FormatFillingList(effectiveFillings)}");
+            sb.AppendLine($"  - <color=#F0C96A><b>Nieefektywna:</b></color> {FormatFillingList(ineffectiveFillings)}");
+            sb.AppendLine($"  - <color=#F07C72><b>Zła:</b></color> {FormatFillingList(badFillings)}");
         }
 
         return sb.ToString().TrimEnd();

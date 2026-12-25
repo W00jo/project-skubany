@@ -2,6 +2,7 @@ using NUnit.Framework;
 using System;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.EventSystems;
 
 public class AnimalMakerInputController : AInputController
 {
@@ -24,12 +25,26 @@ public class AnimalMakerInputController : AInputController
     protected override void EnableInputActions()
     {
         RegisterInputAction(placeObject, _ => OnStartAction.Invoke(), _ => OnEndAction.Invoke());
-        RegisterInputAction(rotateTrigger, _ => _rotating = true, _ => _rotating = false);
+        RegisterInputAction(rotateTrigger, _ =>
+        {
+            if (!BestiaryUI.IsAnyOpen && !WorkshopStationController.IsBaseSelectionOpen &&
+                (EventSystem.current == null || !EventSystem.current.IsPointerOverGameObject()))
+                _rotating = true;
+        }, _ => _rotating = false);
         RegisterInputAction(modifyRotation, _ => _modyfingRotation = true, _ => _modyfingRotation = false);
     }
 
     private void Update()
     {
+        if (BestiaryUI.IsAnyOpen || WorkshopStationController.IsBaseSelectionOpen || Map == null)
+        {
+            _rotating = false;
+            _modyfingRotation = false;
+            return;
+        }
+
+        bool pointerOverUI = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
+
         if(_rotating)
         {
             var value = Map[rotateDelta].ReadValue<Vector2>();
@@ -37,7 +52,10 @@ public class AnimalMakerInputController : AInputController
             OnRotate.Invoke(value);
         }
 
-        OnScroll.Invoke(Map[scroll].ReadValue<Vector2>().y);
+        if (!pointerOverUI)
+        {
+            OnScroll.Invoke(Map[scroll].ReadValue<Vector2>().y);
+        }
 
         if(_modyfingRotation)
         {

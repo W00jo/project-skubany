@@ -49,6 +49,18 @@ public class PickableOutlineController : MonoBehaviour
         }
     }
 
+    public void SetExternalHover(IInteractable interactable)
+    {
+        _focusedInteractable = interactable;
+        RefreshHighlight();
+    }
+
+    public void ClearExternalHover()
+    {
+        _focusedInteractable = null;
+        ClearHighlight();
+    }
+
     private void HandleInteractableFound(IInteractable interactable)
     {
         _focusedInteractable = interactable;
@@ -99,7 +111,9 @@ public class PickableOutlineController : MonoBehaviour
         if (BestiaryUI.IsAnyOpen)
             return false;
 
-        if (interactable.Tag != InteractionTag.Pickable)
+        bool wantsOutline = interactable.Tag == InteractionTag.Pickable ||
+                            (interactable is IOutlineHighlightable custom && custom.WantsOutline);
+        if (!wantsOutline)
             return false;
 
         if (interactable is IInteractablePrompt prompt && !prompt.CanInteract)
