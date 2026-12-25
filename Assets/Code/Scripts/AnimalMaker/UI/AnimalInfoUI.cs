@@ -7,26 +7,22 @@ public class AnimalInfoUI : MonoBehaviour
 {
     [SerializeField] private TextMeshProUGUI infoText;
 
-    public void RefreshInfoText(Dictionary<EAnimalSpecies, int> info, AnimalInfoController.SpeciesInfoMode infoMode, EBaitFilling filling = EBaitFilling.None)
+    public void RefreshInfoText(Dictionary<EAnimalSpecies, int> info, AnimalInfoController.SpeciesInfoMode infoMode)
     {
-        string header = filling != EBaitFilling.None
-            ? $"<b>Baza:</b> {BaitFillingCatalog.GetPolishName(filling)}\n"
-            : string.Empty;
-
         switch(infoMode)
         {
             case AnimalInfoController.SpeciesInfoMode.Total:
-                MakeInfoTextTotal(info, header);
+                MakeInfoTextTotal(info);
                 break;
             case AnimalInfoController.SpeciesInfoMode.Percentage:
-                MakeInfoTextPercentage(info, header);
+                MakeInfoTextPercentage(info);
                 break;
         }
     }
 
-    private void MakeInfoTextTotal(Dictionary<EAnimalSpecies, int> info, string header)
+    private void MakeInfoTextTotal(Dictionary<EAnimalSpecies, int> info)
     {
-        infoText.text = header;
+        infoText.text = string.Empty;
 
         foreach (var (s, p) in info)
         {
@@ -34,14 +30,11 @@ public class AnimalInfoUI : MonoBehaviour
         }
     }
 
-    private void MakeInfoTextPercentage(Dictionary<EAnimalSpecies, int> info, string header)
+    private void MakeInfoTextPercentage(Dictionary<EAnimalSpecies, int> info)
     {
         var sum = info.Values.Sum();
 
-        infoText.text = header;
-
-        if (sum <= 0)
-            return;
+        infoText.text = string.Empty;
 
         foreach (var (s, p) in info)
         {

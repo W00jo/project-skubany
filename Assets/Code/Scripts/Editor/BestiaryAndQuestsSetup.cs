@@ -16,6 +16,8 @@ public static class BestiaryAndQuestsSetup
     private const string BaitsFolder = "Assets/Scriptable Objects/Baits";
     private const string QuestsFolder = "Assets/Scriptable Objects/Quests";
     private const string MaterialsFolder = "Assets/Materials/Greybox";
+    private const string BaitMaterialsFolder = "Assets/Materials/Baits";
+    private const string OutlineMaterialsFolder = "Assets/Materials/Outline";
 
     private const string TemplateGraphPath = "Assets/DialogNodeBasedSystem/DialogGraphs/ClientQuestTemplate.asset";
     private const string BazyliszekGraphPath = "Assets/DialogNodeBasedSystem/DialogGraphs/QuestBazyliszekDialogue.asset";
@@ -28,8 +30,8 @@ public static class BestiaryAndQuestsSetup
     private const string LegacyFontPath = "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset";
     private const string DefaultFontPath = "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans PL SDF.asset";
     private const string TmpSettingsPath = "Assets/TextMesh Pro/Resources/TMP Settings.asset";
-    private const string OutlineMaskMatPath = "Assets/Materials/Greybox/Pickable_OutlineMask.mat";
-    private const string OutlineShellMatPath = "Assets/Materials/Greybox/Pickable_OutlineShell.mat";
+    private const string OutlineMaskMatPath = "Assets/Materials/Outline/Pickable_OutlineMask.mat";
+    private const string OutlineShellMatPath = "Assets/Materials/Outline/Pickable_OutlineShell.mat";
 
     [MenuItem("Tools/Project Skubany/0. Generate Polish TMP Font & Pickable Outline")]
     public static void MenuGeneratePolishFontAndOutline()
@@ -480,8 +482,8 @@ public static class BestiaryAndQuestsSetup
             var interactable = baitGo.AddComponent<TestBaitInteractable>();
 
             // Create clean color-coded 3D mascot figurine reflecting the bait's actual EPartCategory parts!
-            Material bodyMat = GetOrCreateUrpLitMaterial($"{MaterialsFolder}/Bait_{data.BaitId}.mat", data.AccentColor);
-            Material accentMat = GetOrCreateUrpLitMaterial($"{MaterialsFolder}/Bait_{data.BaitId}_Accent.mat", Color.Lerp(data.AccentColor, Color.white, 0.35f));
+            Material bodyMat = GetOrCreateUrpLitMaterial($"{BaitMaterialsFolder}/Bait_{data.BaitId}.mat", data.AccentColor);
+            Material accentMat = GetOrCreateUrpLitMaterial($"{BaitMaterialsFolder}/Bait_{data.BaitId}_Accent.mat", Color.Lerp(data.AccentColor, Color.white, 0.35f));
 
             var visual = new GameObject("Visual");
             visual.transform.SetParent(baitGo.transform, false);
@@ -1413,7 +1415,7 @@ public static class BestiaryAndQuestsSetup
         int updatedPlayerTexts = UpdatePrefabFonts(CharacterControllerPrefabPath, plFont);
 
         // 4. Create Outline Mask & Shell Materials
-        EnsureFolder(MaterialsFolder);
+        EnsureFolder(OutlineMaterialsFolder);
         var maskShader = Shader.Find("ProjectSkubany/URP/OutlineMask");
         var shellShader = Shader.Find("ProjectSkubany/URP/OutlineShell");
         if (maskShader == null || shellShader == null)

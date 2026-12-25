@@ -26,11 +26,7 @@ public class RemoveObjectState : IState, IMakerState
 
     public void StartAction()
     {
-        var cam = Camera.main != null ? Camera.main : _main;
-        if (cam == null)
-            return;
-
-        var ray = cam.ScreenPointToRay(Input.mousePosition);
+        var ray = _main.ScreenPointToRay(Input.mousePosition);
 
         var hit = Physics.Raycast(ray, out var hitInfo, 100, _partLayer);
 

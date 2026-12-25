@@ -3,57 +3,40 @@ using UnityEngine;
 
 public class ComponentRaycaster
 {
-    private Camera ActiveCamera => Camera.main;
+    private readonly Camera _mainCamera;
 
     public ComponentRaycaster()
     {
+        _mainCamera = Camera.main;
         Physics.queriesHitTriggers = false;
     }
 
-    private Vector3 WorldMousePosition() => ActiveCamera != null ? ActiveCamera.ScreenToWorldPoint(Input.mousePosition) : Vector3.zero;
+    private Vector3 WorldMousePosition() => _mainCamera.ScreenToWorldPoint(Input.mousePosition);
 
 
     public bool CheckHit(LayerMask layerMask, out RaycastHit hitInfo)
     {
-        if (ActiveCamera == null)
-        {
-            hitInfo = default;
-            return false;
-        }
-
-        Ray ray = ActiveCamera.ScreenPointToRay(
+        Ray ray = _mainCamera.ScreenPointToRay(
             Input.mousePosition
         );
 
         return CheckHit(ray, layerMask, out hitInfo);
     }
-    public bool CheckHit(Ray ray, LayerMask layerMask, out RaycastHit hitInfo)
+    public bool CheckHit(Ray ray,LayerMask layerMask, out RaycastHit hitInfo)
     {
-        return Physics.Raycast(ray, out hitInfo, 100f, layerMask);
+        return Physics.Raycast(ray, out hitInfo, layerMask);
     }
 
     public bool CheckHitFromCamera(Vector3 point, LayerMask layerMask, out RaycastHit hitInfo)
     {
-        if (ActiveCamera == null)
-        {
-            hitInfo = default;
-            return false;
-        }
+        Ray ray = _mainCamera.ScreenPointToRay(point);
 
-        Ray ray = ActiveCamera.ScreenPointToRay(point);
-
-        return Physics.Raycast(ray, out hitInfo, 100f, layerMask);
+        return Physics.Raycast(ray, out hitInfo, layerMask);
     }
 
     public bool CheckHitFromPlane(Plane dragPlane, LayerMask layerMask, out RaycastHit hitInfo)
     {
-        if (ActiveCamera == null)
-        {
-            hitInfo = default;
-            return false;
-        }
-
-        Ray mouseRay = ActiveCamera.ScreenPointToRay(Input.mousePosition);
+        Ray mouseRay = _mainCamera.ScreenPointToRay(Input.mousePosition);
 
         if (dragPlane.Raycast(mouseRay, out float distance))
         {
@@ -74,16 +57,10 @@ public class ComponentRaycaster
 
     private bool CheckHit(Vector3 pointA, Vector3 pointB, LayerMask layerMask, out RaycastHit hitInfo)
     {
-        if (ActiveCamera == null)
-        {
-            hitInfo = default;
-            return false;
-        }
-
         var direction = (pointB - pointA).normalized;
-        var ray = new Ray(ActiveCamera.transform.position, direction);
+        var ray = new Ray(Camera.main.transform.position, direction);
 
-        return Physics.Raycast(ray, out hitInfo, 100f, layerMask);
+        return Physics.Raycast(ray, out hitInfo, layerMask);
     }
 
 
@@ -177,8 +154,6 @@ public class ComponentRaycaster
 
     public Plane CreatePlane(Vector3 point)
     {
-        var cam = ActiveCamera;
-        Vector3 fwd = cam != null ? cam.transform.forward : Vector3.forward;
-        return new Plane(point + fwd * 100, -fwd);
+        return new Plane(point + _mainCamera.transform.forward * 100, -_mainCamera.transform.forward);
     }
 }

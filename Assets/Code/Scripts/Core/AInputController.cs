@@ -47,17 +47,12 @@ public abstract class AInputController : MonoBehaviour
 
     public void DisableInput()
     {
-        if (Map == null)
-            return;
-
         Map.Disable();
 
         foreach(var (name, events) in _inputActionsEvents)
         {
             RemoveActionEvents(Map[name], events);
         }
-
-        _inputActionsEvents.Clear();
     }
 
     protected void RegisterInputAction(

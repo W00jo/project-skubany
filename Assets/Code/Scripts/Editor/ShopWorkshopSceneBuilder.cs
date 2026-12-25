@@ -5,6 +5,7 @@ using cherrydev;
 using TMPro;
 using Unity.Cinemachine;
 using UnityEditor;
+using UnityEditor.Events;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -21,12 +22,13 @@ public static class ShopWorkshopSceneBuilder
     private const string QuestNpcPrefabPath = "Assets/Prefabs/NPC/QuestClientNPC.prefab";
     private const string TemplateGraphPath = "Assets/DialogNodeBasedSystem/DialogGraphs/ClientQuestTemplate.asset";
     private const string PolishFontPath = "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans PL SDF.asset";
-    private const string MaterialsFolder = "Assets/Materials/Greybox";
+    private const string ShopMaterialsFolder = "Assets/Materials/Shop";
+    private const string WorkshopMaterialsFolder = "Assets/Materials/Workshop";
     private const string AnimalPartsFolder = "Assets/Scriptable Objects/Animal Parts";
     private const string BestiaryDbPath = "Assets/Scriptable Objects/Bestiary/BestiaryDatabase.asset";
     private const string QuestsFolder = "Assets/Scriptable Objects/Quests";
-    private const string OutlineMaskMatPath = "Assets/Materials/Greybox/Pickable_OutlineMask.mat";
-    private const string OutlineShellMatPath = "Assets/Materials/Greybox/Pickable_OutlineShell.mat";
+    private const string OutlineMaskMatPath = "Assets/Materials/Outline/Pickable_OutlineMask.mat";
+    private const string OutlineShellMatPath = "Assets/Materials/Outline/Pickable_OutlineShell.mat";
 
     private const string DuckHeadPartPath = AnimalPartsFolder + "/AP_H Duck.asset";
     private const string GooseWingsPartPath = AnimalPartsFolder + "/AP_W Goose.asset";
@@ -345,18 +347,18 @@ public static class ShopWorkshopSceneBuilder
     {
         var envRoot = new GameObject("Environment");
 
-        Material groundMat = GetOrCreateUrpLitMaterial($"{MaterialsFolder}/Shop_YardGround.mat", new Color(0.32f, 0.44f, 0.28f, 1f));
-        Material pathMat = GetOrCreateUrpLitMaterial($"{MaterialsFolder}/Shop_YardPath.mat", new Color(0.64f, 0.56f, 0.44f, 1f));
-        Material floorMat = GetOrCreateUrpLitMaterial($"{MaterialsFolder}/Shop_FloorWood.mat", new Color(0.48f, 0.36f, 0.25f, 1f));
-        Material wallMat = GetOrCreateUrpLitMaterial($"{MaterialsFolder}/Shop_WallPlaster.mat", new Color(0.84f, 0.81f, 0.74f, 1f));
-        Material roofMat = GetOrCreateUrpLitMaterial($"{MaterialsFolder}/Shop_RoofDark.mat", new Color(0.26f, 0.17f, 0.14f, 1f));
-        Material counterMat = GetOrCreateUrpLitMaterial($"{MaterialsFolder}/Shop_CounterWood.mat", new Color(0.36f, 0.24f, 0.16f, 1f));
-        Material counterTopMat = GetOrCreateUrpLitMaterial($"{MaterialsFolder}/Shop_CounterTop.mat", new Color(0.52f, 0.37f, 0.24f, 1f));
-        Material showcaseWoodMat = GetOrCreateUrpLitMaterial($"{MaterialsFolder}/Shop_ShowcaseWood.mat", new Color(0.30f, 0.22f, 0.17f, 1f));
-        Material doorMat = GetOrCreateUrpLitMaterial($"{MaterialsFolder}/Shop_WorkshopDoor.mat", new Color(0.40f, 0.25f, 0.15f, 1f));
-        Material brassMat = GetOrCreateUrpLitMaterial($"{MaterialsFolder}/Shop_Brass.mat", new Color(0.85f, 0.68f, 0.28f, 1f));
-        Material bookCoverMat = GetOrCreateUrpLitMaterial($"{MaterialsFolder}/Shop_BookCover.mat", new Color(0.45f, 0.13f, 0.14f, 1f));
-        Material bookPagesMat = GetOrCreateUrpLitMaterial($"{MaterialsFolder}/Shop_BookPages.mat", new Color(0.92f, 0.87f, 0.75f, 1f));
+        Material groundMat = GetOrCreateUrpLitMaterial($"{ShopMaterialsFolder}/Shop_YardGround.mat", new Color(0.32f, 0.44f, 0.28f, 1f));
+        Material pathMat = GetOrCreateUrpLitMaterial($"{ShopMaterialsFolder}/Shop_YardPath.mat", new Color(0.64f, 0.56f, 0.44f, 1f));
+        Material floorMat = GetOrCreateUrpLitMaterial($"{ShopMaterialsFolder}/Shop_FloorWood.mat", new Color(0.48f, 0.36f, 0.25f, 1f));
+        Material wallMat = GetOrCreateUrpLitMaterial($"{ShopMaterialsFolder}/Shop_WallPlaster.mat", new Color(0.84f, 0.81f, 0.74f, 1f));
+        Material roofMat = GetOrCreateUrpLitMaterial($"{ShopMaterialsFolder}/Shop_RoofDark.mat", new Color(0.26f, 0.17f, 0.14f, 1f));
+        Material counterMat = GetOrCreateUrpLitMaterial($"{ShopMaterialsFolder}/Shop_CounterWood.mat", new Color(0.36f, 0.24f, 0.16f, 1f));
+        Material counterTopMat = GetOrCreateUrpLitMaterial($"{ShopMaterialsFolder}/Shop_CounterTop.mat", new Color(0.52f, 0.37f, 0.24f, 1f));
+        Material showcaseWoodMat = GetOrCreateUrpLitMaterial($"{ShopMaterialsFolder}/Shop_ShowcaseWood.mat", new Color(0.30f, 0.22f, 0.17f, 1f));
+        Material doorMat = GetOrCreateUrpLitMaterial($"{ShopMaterialsFolder}/Shop_WorkshopDoor.mat", new Color(0.40f, 0.25f, 0.15f, 1f));
+        Material brassMat = GetOrCreateUrpLitMaterial($"{ShopMaterialsFolder}/Shop_Brass.mat", new Color(0.85f, 0.68f, 0.28f, 1f));
+        Material bookCoverMat = GetOrCreateUrpLitMaterial($"{ShopMaterialsFolder}/Shop_BookCover.mat", new Color(0.45f, 0.13f, 0.14f, 1f));
+        Material bookPagesMat = GetOrCreateUrpLitMaterial($"{ShopMaterialsFolder}/Shop_BookPages.mat", new Color(0.92f, 0.87f, 0.75f, 1f));
 
         // Yard
         var yard = new GameObject("Yard");
@@ -511,10 +513,10 @@ public static class ShopWorkshopSceneBuilder
         var backdrop = new GameObject("WorkshopRoomBackdrop");
         backdrop.transform.position = offset;
 
-        Material wallMat = GetOrCreateUrpLitMaterial($"{MaterialsFolder}/Workshop_WallDark.mat", new Color(0.28f, 0.24f, 0.21f, 1f));
-        Material ceilingMat = GetOrCreateUrpLitMaterial($"{MaterialsFolder}/Workshop_CeilingDark.mat", new Color(0.20f, 0.17f, 0.15f, 1f));
-        Material floorMat = GetOrCreateUrpLitMaterial($"{MaterialsFolder}/Workshop_FloorWood.mat", new Color(0.26f, 0.19f, 0.14f, 1f));
-        Material benchMat = GetOrCreateUrpLitMaterial($"{MaterialsFolder}/Workshop_BenchWood.mat", new Color(0.42f, 0.30f, 0.20f, 1f));
+        Material wallMat = GetOrCreateUrpLitMaterial($"{WorkshopMaterialsFolder}/Workshop_WallDark.mat", new Color(0.28f, 0.24f, 0.21f, 1f));
+        Material ceilingMat = GetOrCreateUrpLitMaterial($"{WorkshopMaterialsFolder}/Workshop_CeilingDark.mat", new Color(0.20f, 0.17f, 0.15f, 1f));
+        Material floorMat = GetOrCreateUrpLitMaterial($"{WorkshopMaterialsFolder}/Workshop_FloorWood.mat", new Color(0.26f, 0.19f, 0.14f, 1f));
+        Material benchMat = GetOrCreateUrpLitMaterial($"{WorkshopMaterialsFolder}/Workshop_BenchWood.mat", new Color(0.42f, 0.30f, 0.20f, 1f));
 
         // Fully enclosed 6-sided studio room (22m x 11m x 22m) far from the shop; camera ZoomMax=9 keeps camera >4.5m inside all walls!
         // Keep Layer 0 (Default) and no colliders so Layer 6 AnimalMaker raycasts never hit room geometry!
@@ -592,7 +594,7 @@ public static class ShopWorkshopSceneBuilder
         EditorSceneManager.CloseScene(partsScene, true);
 
         Camera workshopCam = null;
-        AnimalMaker animalMaker = null;
+        AnimalMakerCameraController makerCamCtrl = null;
 
         foreach (var go in movedRoots)
         {
@@ -616,10 +618,8 @@ public static class ShopWorkshopSceneBuilder
 
             if (go.name == "AnimalMakerController")
             {
-                animalMaker = go.GetComponent<AnimalMaker>();
-
                 // Clamp workshop camera zoom strictly inside the enclosed 22x11x22 box!
-                var makerCamCtrl = go.GetComponent<AnimalMakerCameraController>();
+                makerCamCtrl = go.GetComponent<AnimalMakerCameraController>();
                 if (makerCamCtrl != null)
                 {
                     var mcSo = new SerializedObject(makerCamCtrl);
@@ -640,7 +640,10 @@ public static class ShopWorkshopSceneBuilder
             }
         }
 
-        // Add AP_H Duck & AP_W Goose to AnimalMaker's DEBUGpartsToAdd pool so Bazyliszek is 100% craftable!
+        // Convert imported rig components cleanly onto isolated *Dawid classes (leaving original AnimalMaker files 100% untouched!)
+        AnimalMakerDawid animalMaker = ConvertImportedRigToDawid(rigRoot, makerCamCtrl);
+
+        // Add AP_H Duck & AP_W Goose to AnimalMakerDawid's DEBUGpartsToAdd pool so Bazyliszek is 100% craftable!
         if (animalMaker != null)
         {
             var amSo = new SerializedObject(animalMaker);
@@ -779,8 +782,213 @@ public static class ShopWorkshopSceneBuilder
         barCanvasGo.SetActive(false);
         baseSelectionOverlayRoot.SetActive(false);
 
-        report = $"Imported AnimalMaker rig ({movedRoots.Count} roots) into WorkshopRoom at {workshopOffset}; WorkshopCamera={(workshopCam != null ? workshopCam.name : "NULL")}; AnimalMaker={(animalMaker != null ? "OK" : "NULL")}.";
+        report = $"Imported AnimalMaker rig ({movedRoots.Count} roots) into WorkshopRoom at {workshopOffset}; WorkshopCamera={(workshopCam != null ? workshopCam.name : "NULL")}; AnimalMakerDawid={(animalMaker != null ? "OK" : "NULL")}.";
         return controller;
+    }
+
+    private static AnimalMakerDawid ConvertImportedRigToDawid(GameObject rigRoot, AnimalMakerCameraController makerCamCtrl)
+    {
+        var oldRot = rigRoot.GetComponentInChildren<ObjectRotationController>(true);
+        var oldAnimalCtrl = rigRoot.GetComponentInChildren<AnimalController>(true);
+        var oldInfoUi = rigRoot.GetComponentInChildren<AnimalInfoUI>(true);
+        var oldInfoCtrl = rigRoot.GetComponentInChildren<AnimalInfoController>(true);
+        var oldPreview = rigRoot.GetComponentInChildren<PreviewController>(true);
+        var oldStateMachine = rigRoot.GetComponentInChildren<MakerStateMachine>(true);
+        var oldMakerUi = rigRoot.GetComponentInChildren<MakerUI>(true);
+        var oldMaker = rigRoot.GetComponentInChildren<AnimalMaker>(true);
+        var oldInput = rigRoot.GetComponentInChildren<AnimalMakerInputController>(true);
+
+        // 1. ObjectRotationController -> ObjectRotationControllerDawid
+        ObjectRotationControllerDawid newRot = null;
+        if (oldRot != null)
+        {
+            newRot = oldRot.gameObject.AddComponent<ObjectRotationControllerDawid>();
+            var src = new SerializedObject(oldRot);
+            var dst = new SerializedObject(newRot);
+            dst.FindProperty("objTransform").objectReferenceValue = src.FindProperty("objTransform").objectReferenceValue;
+            dst.FindProperty("maxRotationSpeed").floatValue = src.FindProperty("maxRotationSpeed").floatValue;
+            dst.FindProperty("rotationDrag").floatValue = src.FindProperty("rotationDrag").floatValue;
+            dst.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        // 2. AnimalController -> AnimalControllerDawid
+        AnimalControllerDawid newAnimalCtrl = null;
+        if (oldAnimalCtrl != null)
+        {
+            newAnimalCtrl = oldAnimalCtrl.gameObject.AddComponent<AnimalControllerDawid>();
+            var src = new SerializedObject(oldAnimalCtrl);
+            var dst = new SerializedObject(newAnimalCtrl);
+            dst.FindProperty("objectRotationController").objectReferenceValue = newRot;
+            dst.FindProperty("rotationSpeed").floatValue = src.FindProperty("rotationSpeed").floatValue;
+            dst.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        // 3. AnimalInfoUI -> AnimalInfoUIDawid
+        AnimalInfoUIDawid newInfoUi = null;
+        if (oldInfoUi != null)
+        {
+            newInfoUi = oldInfoUi.gameObject.AddComponent<AnimalInfoUIDawid>();
+            var src = new SerializedObject(oldInfoUi);
+            var dst = new SerializedObject(newInfoUi);
+            dst.FindProperty("infoText").objectReferenceValue = src.FindProperty("infoText").objectReferenceValue;
+            dst.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        // 4. AnimalInfoController -> AnimalInfoControllerDawid
+        AnimalInfoControllerDawid newInfoCtrl = null;
+        if (oldInfoCtrl != null)
+        {
+            newInfoCtrl = oldInfoCtrl.gameObject.AddComponent<AnimalInfoControllerDawid>();
+            var src = new SerializedObject(oldInfoCtrl);
+            var dst = new SerializedObject(newInfoCtrl);
+            dst.FindProperty("uiController").objectReferenceValue = newInfoUi;
+            dst.FindProperty("infoMode").enumValueIndex = src.FindProperty("infoMode").enumValueIndex;
+            dst.FindProperty("changeInfoModeButton").objectReferenceValue = src.FindProperty("changeInfoModeButton").objectReferenceValue;
+            dst.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        // 5. PreviewController -> PreviewControllerDawid
+        PreviewControllerDawid newPreview = null;
+        if (oldPreview != null)
+        {
+            newPreview = oldPreview.gameObject.AddComponent<PreviewControllerDawid>();
+            var src = new SerializedObject(oldPreview);
+            var dst = new SerializedObject(newPreview);
+            dst.FindProperty("partPreview").objectReferenceValue = src.FindProperty("partPreview").objectReferenceValue;
+            dst.FindProperty("previewMaterial").objectReferenceValue = src.FindProperty("previewMaterial").objectReferenceValue;
+            dst.FindProperty("colors.normal").colorValue = src.FindProperty("colors.normal").colorValue;
+            dst.FindProperty("colors.wrongPlacement").colorValue = src.FindProperty("colors.wrongPlacement").colorValue;
+            dst.FindProperty("refreshRate").floatValue = src.FindProperty("refreshRate").floatValue;
+            dst.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        // 6. MakerStateMachine -> MakerStateMachineDawid
+        MakerStateMachineDawid newStateMachine = null;
+        if (oldStateMachine != null)
+        {
+            newStateMachine = oldStateMachine.gameObject.AddComponent<MakerStateMachineDawid>();
+            var src = new SerializedObject(oldStateMachine);
+            var dst = new SerializedObject(newStateMachine);
+            dst.FindProperty("stateName").objectReferenceValue = src.FindProperty("stateName").objectReferenceValue;
+            dst.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        // 7. MakerUI -> MakerUIDawid
+        MakerUIDawid newMakerUi = null;
+        if (oldMakerUi != null)
+        {
+            newMakerUi = oldMakerUi.gameObject.AddComponent<MakerUIDawid>();
+            var src = new SerializedObject(oldMakerUi);
+            var dst = new SerializedObject(newMakerUi);
+            dst.FindProperty("wrongPlacementColor").colorValue = src.FindProperty("wrongPlacementColor").colorValue;
+            dst.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        // 8. AnimalMaker -> AnimalMakerDawid
+        AnimalMakerDawid newMaker = null;
+        if (oldMaker != null)
+        {
+            newMaker = oldMaker.gameObject.AddComponent<AnimalMakerDawid>();
+            var src = new SerializedObject(oldMaker);
+            var dst = new SerializedObject(newMaker);
+            dst.FindProperty("previewController").objectReferenceValue = newPreview;
+            dst.FindProperty("partsBank").objectReferenceValue = src.FindProperty("partsBank").objectReferenceValue;
+            dst.FindProperty("filtersController").objectReferenceValue = src.FindProperty("filtersController").objectReferenceValue;
+            dst.FindProperty("animalInfoController").objectReferenceValue = newInfoCtrl;
+            dst.FindProperty("placementRules").objectReferenceValue = src.FindProperty("placementRules").objectReferenceValue;
+            dst.FindProperty("rootParent").objectReferenceValue = src.FindProperty("rootParent").objectReferenceValue;
+            dst.FindProperty("uiController").objectReferenceValue = newMakerUi;
+            dst.FindProperty("rootPart").objectReferenceValue = src.FindProperty("rootPart").objectReferenceValue;
+            dst.FindProperty("stateMachine").objectReferenceValue = newStateMachine;
+            dst.FindProperty("partLayer").intValue = src.FindProperty("partLayer").intValue;
+            dst.FindProperty("rotationValueModifier").floatValue = src.FindProperty("rotationValueModifier").floatValue;
+
+            var srcParts = src.FindProperty("DEBUGpartsToAdd");
+            var dstParts = dst.FindProperty("DEBUGpartsToAdd");
+            if (srcParts != null && dstParts != null)
+            {
+                dstParts.arraySize = srcParts.arraySize;
+                for (int i = 0; i < srcParts.arraySize; i++)
+                {
+                    dstParts.GetArrayElementAtIndex(i).objectReferenceValue = srcParts.GetArrayElementAtIndex(i).objectReferenceValue;
+                }
+            }
+
+            dst.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        // 9. AnimalMakerInputController -> AnimalMakerInputControllerDawid
+        if (oldInput != null)
+        {
+            var newInput = oldInput.gameObject.AddComponent<AnimalMakerInputControllerDawid>();
+            var src = new SerializedObject(oldInput);
+            var dst = new SerializedObject(newInput);
+            dst.FindProperty("inputActionAsset").objectReferenceValue = src.FindProperty("inputActionAsset").objectReferenceValue;
+            dst.FindProperty("mapName").stringValue = src.FindProperty("mapName").stringValue;
+            dst.FindProperty("placeObject").stringValue = src.FindProperty("placeObject").stringValue;
+            dst.FindProperty("rotateTrigger").stringValue = src.FindProperty("rotateTrigger").stringValue;
+            dst.FindProperty("rotateDelta").stringValue = src.FindProperty("rotateDelta").stringValue;
+            dst.FindProperty("scroll").stringValue = src.FindProperty("scroll").stringValue;
+            dst.FindProperty("modifyRotation").stringValue = src.FindProperty("modifyRotation").stringValue;
+            dst.ApplyModifiedPropertiesWithoutUndo();
+
+            if (newMaker != null)
+            {
+                UnityEventTools.AddPersistentListener(newInput.OnStartAction, newMaker.StartAction);
+                UnityEventTools.AddPersistentListener(newInput.OnEndAction, newMaker.EndAction);
+                UnityEventTools.AddPersistentListener(newInput.OnRotationModified, newMaker.ModifyRotation);
+            }
+
+            if (newAnimalCtrl != null)
+            {
+                UnityEventTools.AddPersistentListener(newInput.OnRotate, newAnimalCtrl.Rotate);
+            }
+
+            if (makerCamCtrl != null)
+            {
+                UnityEventTools.AddPersistentListener(newInput.OnScroll, makerCamCtrl.Zoom);
+            }
+
+            EditorUtility.SetDirty(newInput);
+        }
+
+        // 10. Rewire Add / Remove / Move mode buttons from old MakerStateMachine to MakerStateMachineDawid
+        if (oldStateMachine != null && newStateMachine != null)
+        {
+            foreach (var btn in rigRoot.GetComponentsInChildren<Button>(true))
+            {
+                for (int i = btn.onClick.GetPersistentEventCount() - 1; i >= 0; i--)
+                {
+                    if (btn.onClick.GetPersistentTarget(i) == oldStateMachine)
+                    {
+                        string methodName = btn.onClick.GetPersistentMethodName(i);
+                        UnityEventTools.RemovePersistentListener(btn.onClick, i);
+
+                        if (methodName == nameof(MakerStateMachine.SwitchToAddObject))
+                            UnityEventTools.AddPersistentListener(btn.onClick, newStateMachine.SwitchToAddObject);
+                        else if (methodName == nameof(MakerStateMachine.SwitchToRemoveObject))
+                            UnityEventTools.AddPersistentListener(btn.onClick, newStateMachine.SwitchToRemoveObject);
+                        else if (methodName == nameof(MakerStateMachine.SwitchToMoveObject))
+                            UnityEventTools.AddPersistentListener(btn.onClick, newStateMachine.SwitchToMoveObject);
+
+                        EditorUtility.SetDirty(btn);
+                    }
+                }
+            }
+        }
+
+        // 11. Remove the 9 original components from the cloned Workshop rig
+        if (oldInput != null) Object.DestroyImmediate(oldInput);
+        if (oldMaker != null) Object.DestroyImmediate(oldMaker);
+        if (oldMakerUi != null) Object.DestroyImmediate(oldMakerUi);
+        if (oldStateMachine != null) Object.DestroyImmediate(oldStateMachine);
+        if (oldPreview != null) Object.DestroyImmediate(oldPreview);
+        if (oldInfoCtrl != null) Object.DestroyImmediate(oldInfoCtrl);
+        if (oldInfoUi != null) Object.DestroyImmediate(oldInfoUi);
+        if (oldAnimalCtrl != null) Object.DestroyImmediate(oldAnimalCtrl);
+        if (oldRot != null) Object.DestroyImmediate(oldRot);
+
+        return newMaker;
     }
 
     private static void BuildWorkshopBaseSelectionCanvas(

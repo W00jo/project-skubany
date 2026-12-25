@@ -11,7 +11,7 @@ public class WorkshopStationController : MonoBehaviour
     [Header("Workshop Rig References")]
     [SerializeField] private Camera workshopCamera;
     [SerializeField] private GameObject workshopRigRoot;
-    [SerializeField] private AnimalMaker animalMaker;
+    [SerializeField] private AnimalMakerDawid animalMaker;
     [SerializeField] private GameObject workshopActionBarRoot;
 
     [Header("Action Bar Buttons")]
