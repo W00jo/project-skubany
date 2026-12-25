@@ -14,8 +14,8 @@ public class CrosshairData : ScriptableObject
         if (data == null || data.Length == 0)
             return defaultSprite;
 
-        return data.Any(d => d.item1 == type)
-            ? data.First(d => d.item1 == type).item2
+        return data.Any(d => d.key == type)
+            ? data.First(d => d.key == type).value
             : defaultSprite;
     }
 }

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class CameraController : MonoBehaviour
+public class AnimalMakerCameraController : MonoBehaviour
 {
     [SerializeField] private Transform cameraTransform;
     [field: SerializeField] public float ZoomMin { get; set; }
